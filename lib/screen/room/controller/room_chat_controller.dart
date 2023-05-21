@@ -1,0 +1,1090 @@
+import 'dart:async';
+import 'dart:developer' as de;
+import 'dart:math';
+
+import 'package:alma_chat/Model/luck_num.dart';
+import 'package:alma_chat/Model/message_text.dart';
+import 'package:alma_chat/Model/user.dart';
+import 'package:alma_chat/Model/user_settings.dart';
+import 'package:alma_chat/Repository/room_repo.dart';
+import 'package:alma_chat/Service/Config/urls.dart';
+import 'package:alma_chat/Service/Debug/print.dart';
+import 'package:alma_chat/app_controller.dart';
+import 'package:alma_chat/injections.dart';
+import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
+import 'package:alma_chat/screen/room/controller/gifts_room_controller.dart';
+import 'package:alma_chat/screen/room/controller/music_controller.dart';
+import 'package:alma_chat/screen/room/controller/music_library_controller.dart';
+import 'package:alma_chat/screen/room/controller/room_transaction_controller.dart';
+import 'package:alma_chat/screen/room/controller/room_user_operations.dart';
+import 'package:alma_chat/screen/room/controller/user_list_controller.dart';
+import 'package:alma_chat/screen/room/widgets/dice.dart';
+import 'package:alma_chat/screen/room/widgets/roshambo.dart';
+import 'package:alma_chat/widgets/loading_dialog.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_mentions/flutter_mentions.dart';
+import 'package:flutter_overlay_window/flutter_overlay_window.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:livekit_client/livekit_client.dart' as lk;
+import 'package:livekit_client/livekit_client.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:wakelock/wakelock.dart';
+
+import '../../../Model/public_gift.dart';
+import '../../../Model/room.dart' as m;
+import '../../../Model/room.dart';
+import '../../../Repository/room_gift_repository.dart';
+import '../../../Repository/telegram_repository.dart';
+import '../../../Service/util.dart';
+import '../../search/controller/search_controller.dart';
+import '../widgets/accpet_invite.dart';
+import '../widgets/profile_room_card.dart';
+import 'mixin/room_mixin.dart';
+
+class RoomChatController extends GetxController
+    with GetTickerProviderStateMixin, RoomMixin {
+  double lastScrollPostion = 0.0;
+  final appController = Get.find<AppController>();
+  late final MusicLibraryController musicLibraryController;
+  final telegramRepository = sl<TelegramRepository>();
+  final storage = GetStorage();
+  late Rx<m.Room?> room = Get.find<PartyController>().selectedRoom;
+  final roomGiftRepository = sl<RoomGiftRepository>();
+  late TabController tabController;
+  final player = AudioPlayer();
+  final RxBool _permissionsGranted = false.obs;
+  final RxString _sessionId = ''.obs;
+  final RxBool _onMic = false.obs;
+  final RxBool showEmoji = false.obs;
+  final RxBool _loading = true.obs;
+  late Timer timer;
+  final RxList<Uint8List> musicData = <Uint8List>[].obs;
+  final RxList<Map<String, dynamic>> mentions = <Map<String, dynamic>>[].obs;
+  final RxBool _showEditBox = false.obs;
+  final RxBool textRtl = false.obs;
+  RxList<PublicGift> bannerQueue = <PublicGift>[].obs;
+  late final ScrollController scrollController;
+
+  Rx<PublicGift?> activeBanner = Rxn<PublicGift>();
+  final RxString _token = ''.obs;
+  final RxBool showingJoins = false.obs;
+  final RxBool disabledGifs = false.obs;
+  final RxBool muteAllSound = false.obs;
+  final RxBool micMuted = false.obs;
+  final RxBool showMembers = false.obs;
+  final RxList<User> onMicUsers = <User>[].obs;
+  final RxBool _showLevelUp = false.obs;
+  final _uriCtrl = livekit_server;
+  final RxBool _playing = false.obs;
+  Rx<Offset> tapDownPosition = (TapDownDetails().globalPosition).obs;
+  final mentionKey = GlobalKey<FlutterMentionsState>();
+  final RxBool _loadingGif = false.obs;
+  final bool _simulcast = true;
+  final bool _adaptiveStream = true;
+  final bool _dynacast = true;
+  final bool _busy = false;
+  final bool _fastConnect = true;
+  bool allMacTap = true;
+
+  bool get loadingGif => _loadingGif.value;
+
+  bool get showLevelUp => _showLevelUp.value;
+
+  bool get loading => _loading.value;
+
+  bool get onMic => _onMic.value;
+
+  bool get showEditBox => _showEditBox.value;
+
+  String get token => _token.value;
+
+  set showEditBox(bool value) => _showEditBox.value = value;
+  RxList<Mic> mics = <Mic>[
+    ///owner Mics
+    Mic(index: 0),
+
+    ///user Mics
+    Mic(index: 1),
+    Mic(index: 2),
+    Mic(index: 3),
+    Mic(index: 4),
+    Mic(index: 5),
+    Mic(index: 6),
+    Mic(index: 7),
+    Mic(index: 8),
+  ].obs;
+
+  final RxList<MessageText?> messages = <MessageText?>[].obs;
+
+  // late RxBool ownerOnMic;
+
+  final RxBool _openComments = true.obs;
+
+  RxBool get openComments => _openComments;
+
+  bool isPlaying = false;
+  RxBool giftGifVisible = false.obs;
+  RxInt currentGifIndex = 0.obs;
+  final kitRoom = lk.Room();
+  late final EventsListener<RoomEvent> kitListener;
+  RxBool entranceVisible = false.obs;
+  RxList<String> entranceGifs = <String>[].obs;
+  RxList<User?> joiningMembers = <User?>[].obs;
+  RxBool isBlocked = false.obs;
+  final Rx<User?> _activeJoin = Rxn<User>();
+  User? get activeJoin => _activeJoin.value;
+
+  pickImage() async {
+    XFile? pickedFile = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1800,
+      maxHeight: 1800,
+    );
+    if (pickedFile != null) {
+      String tempPathImg = pickedFile.path;
+      Utils.openLoadingDialog();
+      var res = await RoomRepository().imageServerPath(filePath: tempPathImg);
+      Get.back();
+      res.fold((l) {
+        l.trim();
+        sendMessage(message: l, type: 'img');
+      }, (r) {
+        Utils.showToast(r.message.toString());
+      });
+    }
+  }
+
+  addSystemMessage({required String msg, User? userToShow, Function? onTap}) {
+    MessageText? systemMessage = MessageText(
+        id: 1,
+        text: msg,
+        systemMessage: true,
+        sender: userToShow ?? User(uID: -1, firstName: '', lastName: ''),
+        onTap: onTap);
+    messages.add(systemMessage);
+  }
+
+  clearComments() {
+    messages.clear();
+    update();
+  }
+
+  openHideComment() {
+    _openComments.toggle();
+    refresh();
+  }
+
+  chkFreeMic(index) {
+    if (index < 0) {
+      return true;
+    }
+    final user = room.value?.members?.firstWhereOrNull(
+        (element) => element.uID.toString() == mics[index].userUid);
+    if (mics[index].userUid != null && user != null) {
+      return false;
+    }
+    return true;
+  }
+
+  minimizeRoom() async {
+    final status = await FlutterOverlayWindow.isPermissionGranted();
+    if (status) {
+      if (await FlutterOverlayWindow.isActive()) {
+        keepInBackGround();
+        Utils.back();
+        return;
+      }
+
+      keepInBackGround();
+      Utils.back();
+    } else {
+      await FlutterOverlayWindow.requestPermission();
+    }
+  }
+
+  listener(data) {
+    MessageText? newMessage = MessageText.fromJson(data);
+    if (newMessage.sender == null) return;
+    final user = room.value?.members
+        ?.firstWhereOrNull((element) => element.id == newMessage.sender?.id);
+    if (user == null) return;
+    newMessage.sender = user;
+    if ((newMessage.type == MessageType.dice ||
+            newMessage.type == MessageType.roshambo ||
+            newMessage.type == MessageType.lucknum) &&
+        newMessage.payload != null) {
+      if (data['data']['status'] == 'finished') {
+        int index = -1;
+        for (int i = 0; i < messages.length; i++) {
+          if (messages[i]!.payload != null) {
+            if (messages[i]!.payload['id'] == data['data']['id']) {
+              index = i;
+              break;
+            }
+          }
+        }
+
+        if (index != -1) {
+          final message = messages[index];
+          if (message == null) return;
+          messages[index]?.payload = data['data'];
+          // messages.removeAt(index);
+          // message.payload = data['data'];
+          // messages.insert(index, message);
+          messages.refresh();
+        }
+      } else {
+        messages.add(newMessage);
+        messages.refresh();
+      }
+    } else {
+      messages.add(newMessage);
+      messages.refresh();
+    }
+  }
+
+  joinKitRoom() async {
+    try {
+      await kitRoom
+          .connect(
+            _uriCtrl,
+            token,
+            roomOptions: RoomOptions(
+                adaptiveStream: _adaptiveStream,
+                dynacast: _dynacast,
+                defaultVideoPublishOptions: VideoPublishOptions(
+                  simulcast: _simulcast,
+                ),
+                defaultScreenShareCaptureOptions:
+                    const ScreenShareCaptureOptions(
+                        useiOSBroadcastExtension: true,
+                        captureScreenAudio: true),
+                defaultAudioCaptureOptions: const AudioCaptureOptions(
+                  noiseSuppression: true,
+                  echoCancellation: true,
+                  autoGainControl: false,
+                  highPassFilter: true,
+                  typingNoiseDetection: true,
+                ),
+                defaultAudioPublishOptions:
+                    const AudioPublishOptions(dtx: true)),
+            fastConnectOptions: _fastConnect
+                ? FastConnectOptions(
+                    microphone: const TrackOption(enabled: false),
+                    camera: const TrackOption(enabled: false),
+                  )
+                : null,
+          )
+          .onError((error, stackTrace) => log('join room error $error'));
+    } catch (e) {
+      log('join $e');
+    }
+  }
+
+  keepInBackGround() {
+    appController.activeRoom = true;
+  }
+
+  _initKitRoom() {
+    kitListener = kitRoom.createListener(synchronized: true);
+    kitRoom.addListener(_initParitcipants);
+    kitListener.on<RoomDisconnectedEvent>((p0) => joinKitRoom());
+  }
+
+  @override
+  void onInit() {
+    _initKitRoom();
+    _showOverlay();
+    tabController = TabController(length: 3, vsync: this);
+    Wakelock.enable();
+    if (Get.arguments != null) {
+      room.value = Get.arguments;
+    }
+    join();
+    addSystemMessage(
+        msg: room.value?.welcomeMessage ?? 'welcome in alma chat'.tr);
+    initMusicController();
+    super.onInit();
+  }
+
+  initMusicController() async {
+    await Future.delayed(const Duration(milliseconds: 500),
+        () => musicLibraryController = Get.find<MusicLibraryController>());
+  }
+
+  _showOverlay() async {
+    final status = await FlutterOverlayWindow.isPermissionGranted();
+    if (!status) await FlutterOverlayWindow.requestPermission();
+    FlutterOverlayWindow.showOverlay(
+      enableDrag: true,
+      height: 1,
+      width: 1,
+      overlayTitle: room.value?.name ?? '',
+      flag: OverlayFlag.clickThrough,
+      alignment: OverlayAlignment.centerLeft,
+      visibility: NotificationVisibility.visibilitySecret,
+      positionGravity: PositionGravity.right,
+    );
+  }
+
+  _onSpeakingChange() {
+    // for (var item in mics) {
+    //   log('is speaking: ${item.speaking}');
+    //   log('is muted: ${item.muted}');
+    // }
+  }
+
+  _speakingListeners() {
+    for (var participant in kitRoom.participants.values) {
+      for (var t in participant.audioTracks) {
+        if (muteAllSound.value) {
+          t.unsubscribe();
+        }
+        final micIndex = mics
+            .indexWhere((element) => element.userUid == t.participant.identity);
+        if (micIndex != -1) {
+          mics[micIndex].speaking = t.participant.isSpeaking;
+          mics[micIndex].muted = t.participant.isMuted;
+          if (mics[micIndex].muted == true) {
+            mics[micIndex].speaking = false;
+          } else {
+            mics[micIndex].speaking = t.participant.isSpeaking;
+          }
+          mics.refresh();
+          refresh();
+        }
+        t.participant.removeListener(_onSpeakingChange);
+        t.participant.addListener(_onSpeakingChange);
+      }
+    }
+  }
+
+  _initParitcipants() {
+    _speakingListeners();
+  }
+
+  Future<void> closeConnection() async {
+    try {
+      await kitListener.dispose();
+      kitRoom.removeListener(_initParitcipants);
+      _token.value = '';
+      await kitRoom.dispose();
+    } catch (e) {
+      sendTelegramMessage(e.toString());
+      log('cant close connection\n$e');
+    }
+  }
+
+  disposeRoom() {
+    removeListeners();
+    FlutterOverlayWindow.closeOverlay()
+        .then((value) => log('STOPPED overlay: $value'));
+    Get.delete<RoomChatController>(force: true);
+    Get.delete<MusicController>(force: true);
+    Get.delete<GiftsRoomController>(force: true);
+    Get.delete<MusicLibraryController>(force: true);
+    Get.delete<RoomUserOperationsController>(force: true);
+    Get.delete<UserListController>(force: true);
+    Get.delete<RoomTransactionController>(force: true);
+  }
+
+  Future<bool> leave() async {
+    Wakelock.disable();
+    showLoadingDialog(message: 'جار مغادرة الروم');
+    await player.dispose();
+
+    appController.room = null;
+    await closeConnection();
+    appController.leaveRoom(room.value!.uID);
+
+    appController.activeRoom = false;
+    Get.back();
+    disposeRoom();
+    if (Get.isDialogOpen!) {
+      Get.back();
+    }
+    return true;
+  }
+
+  _onLeaveMic(data) async {
+    int? micIndex = Utils.parse(data['mic']);
+    final user = User.fromJson(data['user']);
+    await _removeAfterChangeMic(micIndex: micIndex!, userUid: user.uID!);
+  }
+
+  leaveMic() async {
+    _removeUserFromMic(
+        userUid: appController.user!.uID!.toString(), sendEvent: true);
+    mics.refresh();
+    refresh();
+    try {
+      muteMic();
+    } catch (e) {
+      sendTelegramMessage(e.toString());
+      log('mute mice exception');
+      log(e);
+    }
+  }
+
+  leaveMicAfterKick({required String userUid}) async {
+    _removeUserFromMic(userUid: userUid, sendEvent: true);
+    mics.refresh();
+    refresh();
+    if (appController.user!.uID!.toString() == userUid) {
+      muteMic();
+    }
+  }
+
+  _removeAfterChangeMic({required int userUid, int? micIndex}) async {
+    if (micIndex != null) {
+      if (mics[micIndex].userUid == userUid.toString()) {
+        onMicUsers.removeWhere((element) =>
+            element.uID.toString() == mics[micIndex].userUid.toString());
+        mics[micIndex].userUid = null;
+        mics[micIndex].muted = false;
+
+        onMicUsers.refresh();
+        mics.refresh();
+        refresh();
+      }
+    } else {
+      _removeUserFromMic(userUid: userUid.toString(), sendEvent: false);
+    }
+  }
+
+  _removeUserFromMic({required String userUid, required bool sendEvent}) {
+    final micIndex = mics.indexWhere((element) => element.userUid == userUid);
+    if (micIndex != -1) {
+      mics[micIndex].userUid = null;
+      mics[micIndex].muted = false;
+      if (userUid == _sessionId.value && sendEvent) {
+        appController.leaveMic(mics[micIndex].index, room.value!.uID);
+        _onMic.value = false;
+      }
+      mics.refresh();
+    }
+    onMicUsers.removeWhere((element) => element.uID.toString() == userUid);
+    onMicUsers.refresh();
+    refresh();
+  }
+
+  jumpOnMic({required int micIndex}) async {
+    if (_loading.value) return;
+    if (!_permissionsGranted.value) {
+      if (await Permission.microphone.status.isGranted) {
+        _permissionsGranted.value = true;
+      } else if (await Permission.microphone.request().isGranted) {
+        _permissionsGranted.value = true;
+      }
+    }
+    if (_permissionsGranted.value) {
+      appController.jumpOnMic(micIndex, room.value!.uID);
+    } else {
+      log('permissions not granted');
+    }
+  }
+
+  checkSelfJumpOnMicsView({required int micIndex}) async {
+    User? tempUser = room.value?.members?.firstWhereOrNull(
+        (element) => element.uID.toString() == mics[micIndex].userUid);
+    if (tempUser?.uID != null) {
+      displayProfileBottom(tempUser!);
+    }
+    refresh();
+  }
+
+  // handling jump on mic event
+  _proccessJumpMic(data) async {
+    if (data['status'] == 'error') {
+    } else {
+      switch (data['message']) {
+        case 'full':
+          break;
+        case 'reserverd':
+          break;
+        case 'success_move':
+          log('successfully moved from the mic');
+
+          break;
+        case 'success':
+          try {
+            _onMic.value = true;
+            unMute();
+          } catch (e) {
+            sendTelegramMessage(e.toString());
+            log('um mute my mic error:$e');
+          }
+          break;
+      }
+    }
+  }
+
+  join() async {
+    log('joining room');
+    appController.client.on('join', joinListener);
+    appController.client.on('message', listener);
+    appController.client.on('jumpOnMic', _proccessJumpMic);
+    appController.client.on('self_join', selfJoinListener);
+    appController.client.on('jumpMic', _userJumpedOnMic);
+    appController.client.on('leave', _onLeaveRoomHandler);
+    appController.client.on('leave_mic', _onLeaveMic);
+    appController.client.on('members', _initMembers);
+    appController.client.on('join_error', _onErrorJoin);
+    appController.client
+        .on('room_gift_response', _onSendRoomGiftResponseHandler);
+    appController.client.on('kick_mic', _onKickMicResponse);
+    appController.client.on('blockOrKick', _onBlockOrKickUserResponse);
+    appController.client.on('give_admin', _onGiveUserAdminResponse);
+    appController.client.on('lock_mic', _onLockMicResponse);
+    appController.client.on('invite_mic', _onInviteMicResponse);
+    appController.client.on('accept_invite', _onAcceptInviteMicResponse);
+    appController.client.on('level_up', _onLevelUp);
+    appController.client.on('public_gift', _onPublicGif);
+    appController.joinRoom(room.value!.uID);
+  }
+
+  removeListeners() {
+    appController.client.off('join');
+    appController.client.off('message');
+    appController.client.off('jumpOnMic');
+    appController.client.off('self_join');
+    appController.client.off('jumpMic');
+    appController.client.off('leave');
+    appController.client.off('leave_mic');
+    appController.client.off('members');
+    appController.client.off('join_error');
+    appController.client.off('room_gift_response');
+    appController.client.off('kick_mic');
+    appController.client.off('blockOrKick');
+    appController.client.off('give_admin');
+    appController.client.off('lock_mic');
+    appController.client.off('invite_mic');
+    appController.client.off('accept_invite');
+    appController.client.off('level_up');
+    appController.client.off('public_gift');
+  }
+
+  onMuteResponse(data) {
+    int? micIndex = Utils.parse(data['index']);
+    String? status = data['status'];
+    if (micIndex != null) {
+      if ((status ?? '') == 'mute') {
+        mics[micIndex].muted = true;
+        mics[micIndex].speaking = false;
+      } else if ((status ?? '') == 'unMute') {
+        mics[micIndex].muted = false;
+      }
+      mics.refresh();
+      refresh();
+    }
+  }
+
+  buildMentionItem(User user) {
+    final data = user.toJson();
+    data['id'] = user.uID?.toString();
+    data['display'] = '${user.firstName} ${user.lastName}';
+    return data;
+  }
+
+  _onLeaveRoomHandler(data) async {
+    String userUId = data['user']['UID'].toString();
+    await _removeUserFromMic(userUid: userUId, sendEvent: true);
+    mentions.removeWhere((element) => element['id'] == userUId);
+    mentions.refresh();
+    refresh();
+    _changeLiveOnLeave(userUId);
+  }
+
+  _changeLiveOnLeave(uid) {
+    onMicUsers
+        .removeWhere((element) => element.uID.toString() == uid.toString());
+    room.value?.members!
+        .removeWhere((element) => element.uID.toString() == uid.toString());
+  }
+
+  muteMic() {
+    kitRoom.localParticipant?.setMicrophoneEnabled(false);
+    final index = mics.indexWhere(
+        (element) => element.userUid == appController.user?.uID.toString());
+    if (index != -1) {
+      mics[index].muted = true;
+      micMuted.value = true;
+      mics.refresh();
+      refresh();
+    }
+  }
+
+  unMute() async {
+    await Future.delayed(const Duration(milliseconds: 100));
+    final index = mics.indexWhere(
+        (element) => element.userUid == appController.user?.uID.toString());
+    if (index != -1) {
+      mics[index].muted = false;
+      micMuted.value = false;
+      if (!kitRoom.localParticipant!.isMicrophoneEnabled()) {
+        kitRoom.localParticipant?.setMicrophoneEnabled(true);
+      }
+      mics.refresh();
+      refresh();
+    }
+  }
+
+  muteOrUnMuteAllSound({required bool muteBool}) async {
+    if (muteBool) {
+      kitRoom.participants.forEach((key, value) {
+        for (var element in value.audioTracks) {
+          element.unsubscribe();
+        }
+      });
+      muteAllSound.value = true;
+      refresh();
+    } else {
+      kitRoom.participants.forEach((key, value) {
+        for (var element in value.audioTracks) {
+          element.subscribe();
+        }
+      });
+      muteAllSound.value = false;
+      refresh();
+    }
+  }
+
+  User? getUserByUid({String? uid}) {
+    final user = room.value?.members!
+        .firstWhereOrNull((element) => element.uID.toString() == uid);
+    return user;
+  }
+
+  String getFullNameByUid(uid) {
+    String res = '';
+    room.value?.members?.forEach((element) {
+      if (element.uID.toString() == uid) {
+        res = '${element.firstName} ${element.lastName}';
+      }
+    });
+    return res;
+  }
+
+  _userJumpedOnMic(data) async {
+    final micIndex = mics.indexWhere((element) => element.index == data['mic']);
+    if (micIndex != -1) {
+      if (mics[micIndex].userUid == null) {
+        mics[micIndex].userUid = data['user']['UID'].toString();
+        final User? user = getUserByUid(uid: mics[micIndex].userUid);
+
+        if (user != null &&
+            (onMicUsers.indexWhere((element) => element.uID == user.uID) ==
+                -1)) {
+          onMicUsers.add(user);
+        }
+      }
+    }
+
+    if (muteAllSound.value) {
+      muteOrUnMuteAllSound(muteBool: true);
+    }
+    onMicUsers.refresh();
+    mics.refresh();
+    refresh();
+  }
+
+  _initMembers(data) {
+    if (!loading) return;
+    room.value!.members = [];
+    mentions.value = [];
+    for (var item in data['data']['members']) {
+      User user = User.fromJson(item);
+      user.role = item['role'] != null ? item['role']['guard_name'] : null;
+      room.value!.members!.add(user);
+      final data = buildMentionItem(user);
+      mentions.add(data);
+    }
+
+    room.refresh();
+    List<Mic?> micList = <Mic?>[];
+
+    for (var item in data['data']['mic_list']) {
+      Mic? micItem = Mic.fromJson(item);
+      micList.add(micItem);
+      for (var mic in mics) {
+        if (mic.index == micItem.index) {
+          mic.deepCopy(micItem);
+          if (micItem.userUid != null) {
+            final User? user = getUserByUid(uid: micItem.userUid);
+            final check = onMicUsers.firstWhereOrNull(
+                (element) => element.uID.toString() == micItem.userUid);
+            if (check == null && user != null) {
+              onMicUsers.add(user);
+            }
+
+            mic.userUid = micItem.userUid;
+          }
+        }
+      }
+    }
+    for (var setting in data['data']['locked_mics']) {
+      int? micLocked = Utils.parse(setting['mic_index']);
+      for (int i = 0; i < mics.length; i++) {
+        if (mics[i].index == micLocked) {
+          mics[i].isLockedFromOwner = true;
+        }
+      }
+    }
+    onMicUsers.refresh();
+    mics.refresh();
+    refresh();
+
+    _onMic.value = false;
+    _loading.value = false;
+    refresh();
+  }
+
+  selfJoinListener(data) async {
+    if (!loading) return;
+    if (data['settings'] != null && data['settings'].isNotEmpty) {
+      room.value?.owner?.settings = [];
+      for (var item in data['settings']) {
+        room.value?.owner?.settings?.add(UserSetting.fromJson(item));
+      }
+    }
+    updateBGRoom();
+    appController.room = room.value;
+    if (loading) {
+      if (data['sid'] != null) {
+        _sessionId.value = data['sid'];
+      }
+      if (data['token'] != null) {
+        _token.value = data['token'];
+        await joinKitRoom();
+      }
+    }
+    refresh();
+  }
+
+  sendTelegramMessage(message) {
+    telegramRepository.sendMessage(user: appController.user!, message: message);
+  }
+
+  joinListener(data) async {
+    _addMemberIfNotExist(data['data'], int.tryParse(data['sid']),
+        withMessage: true);
+  }
+
+  myUpdateRole() {
+    for (int i = 0; i < (room.value?.members?.length)!; i++) {
+      if (room.value?.members?[i].uID.toString() ==
+          appController.user?.uID.toString()) {
+        appController.user?.role = room.value?.members?[i].role;
+      }
+    }
+  }
+
+  updateBGRoom() {
+    UserSetting? tempUserSettings = room.value?.owner?.settings
+        ?.firstWhereOrNull((element) => element.key == 'background');
+    room.value?.bgImage = tempUserSettings?.value;
+  }
+
+  _addEntranceToGifQueue(String value) {
+    try {
+      final gifController = Get.find<GiftsRoomController>();
+      gifController.addGifToQueue(value);
+    } catch (e) {}
+  }
+
+  _addMemberIfNotExist(userMap, sid, {bool withMessage = false}) async {
+    User user = User.fromJson(userMap);
+    user.role = userMap['role'] != null ? userMap['role']['guard_name'] : null;
+    final index = room.value?.members?.indexWhere(
+        (element) => element.uID.toString() == userMap['UID'].toString());
+    if (index != -1) {
+      room.value?.members?.removeAt(index!);
+    }
+    if (userMap == null || sid == null) return;
+    if (user.isEmpty()) {
+      return;
+    }
+    if (user.uID == room.value?.owner?.uID) {
+      //update background for exist members
+      room.value?.owner = user;
+      updateBGRoom();
+    }
+
+    UserSetting? userEntrance = user.settings
+        ?.firstWhereOrNull((element) => element.key == 'enterance');
+    if (userEntrance != null && withMessage) {
+      _addEntranceToGifQueue(userEntrance.value!);
+    }
+    user.sid = sid!;
+    user.live = 1;
+    room.value!.members!.add(user);
+    mentions.insert(0, buildMentionItem(user));
+    mentions.refresh();
+    room.refresh();
+
+    myUpdateRole();
+    sendPlayToJoinedMember();
+    if (withMessage) {
+      addSystemMessage(
+          msg: '${Utils.fullName(user: user)} ${"joined the room".tr}',
+          onTap: () {
+            displayProfileBottom(user);
+          });
+      // joiningMembers.add(user);
+      // if (!showingJoins.value) {
+      //   initJoiningTimer();
+      //   showingJoins.value = true;
+      // }
+    }
+    refresh();
+    musicLibraryController.sendPlayForNewMember();
+  }
+
+  displayProfileBottom(User user) {
+    showModalBottomSheet(
+        backgroundColor: Colors.transparent,
+        context: Get.context!,
+        builder: (context) {
+          return ProfileRoomCard(
+            member: (user),
+            micIndex: -1,
+          );
+        });
+  }
+
+  sendMessage(
+      {BuildContext? context,
+      String? message,
+      Map? data,
+      String? type,
+      bool clearMessage = true}) {
+    final textController = mentionKey.currentState?.controller;
+    String? msg = message ?? textController?.text;
+
+    if (msg != null && (msg != '' || data != null)) {
+      appController.sendMessage(
+        message: msg,
+        roomId: room.value!.uID!,
+        data: data,
+        type: type,
+      );
+      if (clearMessage) textController?.clear();
+    }
+  }
+
+  _onErrorJoin(data) {
+    if (data['status'] == 'blocked') {
+      isBlocked.value = true;
+      return;
+    } else {
+      //TODO handle another types of error in join (locked)
+    }
+  }
+
+  _onSendRoomGiftResponseHandler(data) {
+    if (data['status'] == 'success') {
+      appController.user?.coins = Utils.parse(data['coins']);
+      appController.updateUser(newUser: appController.user);
+    }
+  }
+
+  _onKickMicResponse(data) async {
+    User? kickedUser = User.fromJson(data['kicked_user']);
+    User? admin = User.fromJson(data['admin']);
+    int micIndex = data['mic_index'];
+    await leaveMicAfterKick(userUid: kickedUser.uID.toString());
+    addSystemMessage(
+        msg: '${admin.firstName ?? ''} ${admin.lastName ?? ''} ${"kicked".tr} '
+            '${kickedUser.firstName ?? ''} ${kickedUser.lastName ?? ''} '
+            '${"from mic".tr} $micIndex');
+  }
+
+  kickUserFromMic({required String userUid, required int index}) async {
+    appController.client
+        .emit('kick_mic', {'mic_index': index, 'room_uid': room.value!.uID});
+    // await _removeUserFromMic(userUid: userUid, sendEvent: true);
+    // _changeLiveOnLeave(userUid);
+  }
+
+  _onBlockOrKickUserResponse(data) async {
+    User? kickedUser = User.fromJson(data['user']);
+    String userUid = (kickedUser.uID)!.toString();
+    if (data['type'] == 'kick') {
+      addSystemMessage(
+          msg: '${"user".tr}: ${kickedUser.firstName ?? ''} '
+              '${kickedUser.lastName ?? ''} ${"kicked".tr}');
+    } else {
+      addSystemMessage(
+          msg: '${"user".tr}: ${kickedUser.firstName ?? ''} '
+              '${kickedUser.lastName ?? ''} ${"blocked".tr}');
+    }
+
+    if (appController.user?.uID.toString() == userUid) {
+      leaveMic();
+      leave();
+      Utils.back();
+      if (data['type'] == 'kick') {
+        Get.snackbar(
+          'Kicked:',
+          'you have been kicked from this room',
+          snackPosition: SnackPosition.BOTTOM,
+          duration: const Duration(seconds: 2),
+        );
+      } else {
+        Get.snackbar(
+          'Blocked:',
+          'you have been Blocked from this room',
+          snackPosition: SnackPosition.BOTTOM,
+          duration: const Duration(seconds: 2),
+        );
+      }
+    }
+  }
+
+  _onGiveUserAdminResponse(data) {
+    User? tempUser = User.fromJson(data['user']);
+    String userUid = tempUser.uID.toString();
+    UserListController userListController = Get.find<UserListController>();
+
+    if (data['type'] == 'give') {
+      if (userUid == appController.user?.uID.toString()) {
+        appController.user?.role = 'admin';
+      }
+      addSystemMessage(
+          msg: '${"user".tr}: ${tempUser.firstName ?? ''} '
+              '${tempUser.lastName ?? ''} ${"promoted to admin".tr}');
+    } else {
+      if (userUid == appController.user?.uID.toString()) {
+        appController.user?.role = null;
+      }
+      addSystemMessage(
+          msg: '${"user".tr}: ${tempUser.firstName ?? ''} '
+              '${tempUser.lastName ?? ''} ${"demoted to user".tr}');
+    }
+
+    for (int i = 0; i < (room.value?.members?.length)!; i++) {
+      if (room.value?.members?[i].uID.toString() == userUid) {
+        if (data['type'] == 'give') {
+          room.value?.members?[i].role = 'admin';
+          userListController.adminsList.add(room.value?.members?[i]);
+        } else {
+          room.value?.members?[i].role = null;
+          userListController.adminsList.removeWhere(
+              (element) => element?.uID == room.value?.members?[i].uID);
+        }
+      }
+    }
+    userListController.adminsList.refresh();
+  }
+
+  _onLockMicResponse(data) {
+    int micIndex = data['mic'];
+    final mic = mics.firstWhereOrNull((element) => element.index == micIndex);
+    if (mic != null) {
+      if (data['type'] == 'lock') {
+        mic.isLockedFromOwner = true;
+      } else {
+        mic.isLockedFromOwner = false;
+      }
+      mics.refresh();
+      refresh();
+    }
+  }
+
+  _onInviteMicResponse(data) {
+    int micIndex = data['mic'];
+    User? invitedUser = User.fromJson(data['invited_user']);
+    if (invitedUser.uID == appController.user?.uID) {
+      if (!(Get.isDialogOpen ?? false)) {
+        Get.dialog(acceptInviteToMic(micIndex: micIndex, room: (room.value)!));
+      }
+    }
+  }
+
+  _onAcceptInviteMicResponse(data) {
+    log('on accept invite: $data');
+  }
+
+  _onLevelUp(data) async {
+    _showLevelUp.value = true;
+    refresh();
+    Future.delayed(const Duration(seconds: 3), () {
+      _showLevelUp.value = false;
+      refresh();
+    });
+  }
+
+  goToRoomFromPublicGift({String? roomUid}) async {
+    if (room.value?.uID.toString() != roomUid && roomUid != null) {
+      leave();
+      SearchController searchController = SearchController();
+      await searchController.searchRoomById(roomUid);
+    }
+  }
+
+  _onPublicGif(data) {
+    final gift = PublicGift.fromJson(data);
+    if (activeBanner.value == null) {
+      activeBanner.value = gift;
+    } else {
+      bannerQueue.add(gift);
+      bannerQueue.refresh();
+    }
+    getNextBanner();
+  }
+
+  Future<void> getNextBanner() async {
+    if (disabledGifs.value) {
+      bannerQueue.clear();
+      bannerQueue.refresh();
+      activeBanner = Rxn(PublicGift());
+      refresh();
+      return;
+    }
+    await Future.delayed(const Duration(seconds: (6)), () async {
+      activeBanner = Rxn<PublicGift>();
+      refresh();
+      await Future.delayed(const Duration(milliseconds: 200));
+      if (bannerQueue.isEmpty) return;
+      activeBanner.value = bannerQueue[0];
+      bannerQueue.removeAt(0);
+      bannerQueue.refresh();
+      refresh();
+      getNextBanner();
+    });
+  }
+
+  showBottomBox() {
+    _showEditBox.value = true;
+    refresh();
+  }
+
+  hideBottomBox(BuildContext context) {
+    _showEditBox.value = false;
+    FocusScope.of(context).unfocus();
+    refresh();
+  }
+
+  mentionSomeOne(String name) {
+    mentionKey.currentState?.controller?.text = '@$name \n';
+
+    refresh();
+  }
+
+  initJoiningTimer() async {
+    if (joiningMembers.isNotEmpty) {
+      _activeJoin.value = joiningMembers[0];
+      joiningMembers.removeAt(0);
+      await Future.delayed(const Duration(seconds: 2));
+      initJoiningTimer();
+    } else {
+      _activeJoin.value = null;
+      showingJoins.value = false;
+    }
+    refresh();
+  }
+}

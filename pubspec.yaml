@@ -1,0 +1,157 @@
+name: alma_chat
+description: A new Flutter project.
+
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+version: 1.2.15+31
+
+environment:
+  sdk: ">=2.19.0 <3.0.0"
+
+dependencies:
+  carousel_slider: ^4.1.1
+  audioplayers: ^1.1.1
+  cached_network_image: ^3.2.3
+  clipboard: ^0.1.3
+  cupertino_icons: ^1.0.2
+  dartz: ^0.10.1
+  datepicker_dropdown: ^0.0.2
+  dio: ^5.1.1
+  draggable_expandable_fab: ^1.0.0
+  draggable_fab: ^0.1.4
+  dropdown_button2: ^1.7.2
+  emoji_picker_flutter: ^1.3.1
+  file_picker: ^5.2.2
+  firebase_auth: ^4.4.2
+  firebase_core: ^2.10.0
+  flutter:
+    sdk: flutter
+  flutter_branch_sdk: ^6.3.0
+  flutter_facebook_auth: ^5.0.6
+  flutter_html: ^3.0.0-alpha.6
+  flutter_local_notifications: ^13.0.0
+  flutter_mentions: ^2.0.1
+  flutter_native_splash: ^2.2.16
+  flutter_overlay_window: any
+  flutter_staggered_grid_view: ^0.6.2
+  flutter_svg: ^1.1.5
+  flutter_webrtc: ^0.9.25
+  fluttertoast: ^8.2.1
+  font_awesome_flutter: ^10.1.0
+  get: ^4.6.5
+  get_it: ^7.2.0
+  get_storage: ^2.0.3
+  google_sign_in: ^5.4.3
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  image: ^3.2.0
+  image_picker: ^0.8.5+3
+  internet_connection_checker: ^1.0.0+1
+  intl: any
+  livekit_client: ^1.2.0
+  marquee: ^2.2.3
+  overlay_support: ^2.1.0
+  percent_indicator: ^4.2.2
+  permission_handler: ^10.0.0
+  photo_view: ^0.14.0
+  pin_code_fields: ^7.4.0
+  pull_to_refresh: ^2.0.0
+  simple_ripple_animation: ^0.0.7
+  socket_io_client: ^2.0.0
+  unique_identifier: ^0.3.0
+  url_launcher: ^6.1.6
+  wakelock: ^0.6.2
+  path_provider: ^2.0.11
+  lottie: ^2.3.2
+  flutter_chat_bubble: ^2.0.2
+  timeago: ^3.3.0
+  in_app_purchase: ^3.1.5
+  svgaplayer_flutter: ^2.2.0
+
+flutter_native_splash:
+  color: "#503494"
+  image: assets/images/splash_logo.png
+  android: true
+  ios: true
+  android_12:
+    image: assets/images/splash_logo.png
+    icon_background_color: "#503494"
+    image_dark: assets/images/splash_logo.png
+    icon_background_color_dark: "#503494"
+#  syncfusion_flutter_xlsio: ^20.3.57-beta
+#  open_file: ^3.2.1
+dev_dependencies:
+  flutter_launcher_icons: ^0.10.0
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^2.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/homecats/logo.png"
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+# The following section is specific to Flutter packages.
+flutter:
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/images/
+    - assets/images/charctars/
+    - assets/homecats/
+    - assets/rooms/
+    - assets/rooms/share/
+    - assets/font/
+    - assets/
+    - assets/mic-trophy/
+    - assets/wallet/
+    - assets/charge-sys/
+    - assets/temp/
+    - assets/temp/Vector.png
+    - assets/user_profile/
+    - assets/chats/
+    - assets/level_frames/
+    - assets/rooms/dice/
+    - assets/rooms/roshambo/
+    - assets/rooms/luck_num/
+
+  #   - images/a_dot_ham.jpeg
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/assets-and-images/#resolution-aware
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/assets-and-images/#from-packages
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/font/Almarai.ttf
+
+    - family: Aviny
+      fonts:
+        - asset: assets/font/Aviny.ttf
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding fonts from package dependencies,
+  # see https://flutter.dev/custom-fonts/#from-packages

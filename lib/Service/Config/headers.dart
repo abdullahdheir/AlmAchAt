@@ -1,0 +1,19 @@
+import '../../Service/storage_controller.dart';
+
+class AppHeaders {
+  static Map<String, dynamic> headers({Map<String, dynamic>? extra}) {
+    Map<String, dynamic> heads = {
+      'Accept': 'application/json',
+      'x-localization': 'ar',
+    };
+    if (extra != null) heads.addAll(extra);
+    return heads;
+  }
+
+  static Map<String, dynamic> authHeaders({Map<String, dynamic>? extra}) {
+    String token = StorageController().accessToken;
+    Map<String, dynamic> heads = {'Accept': 'application/json', 'Authorization': 'Bearer $token'};
+    if (extra != null) heads.addAll(extra);
+    return heads;
+  }
+}

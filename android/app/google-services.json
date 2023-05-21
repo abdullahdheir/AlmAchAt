@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "78341509814",
+    "project_id": "watchful-scope-382609",
+    "storage_bucket": "watchful-scope-382609.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78341509814:android:eea092b5ae0c09b83b8c17",
+        "android_client_info": {
+          "package_name": "com.alma.alma_chat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "78341509814-6hpic7gl9ofpl4m55iop53kthtk7pc67.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.alma.alma_chat",
+            "certificate_hash": "24f5b7453d3e14606fde1989b0b540b311f41b13"
+          }
+        },
+        {
+          "client_id": "78341509814-s3c1dmplbsidvtk74u51ot7ikg7ourhu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.alma.alma_chat",
+            "certificate_hash": "c40c8dcf1ca5112ab88dda304882f039ba99d287"
+          }
+        },
+        {
+          "client_id": "78341509814-akru03h2k9b32maef0g00828saeqh57p.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDePICbBR2zBxVv4YbFGPQ6AwIyUQ5neZY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "78341509814-akru03h2k9b32maef0g00828saeqh57p.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,45 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "alma",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "alma (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "alma (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "circular_menu-master",
+            "cwd": "circular_menu-master",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "circular_menu-master (profile mode)",
+            "cwd": "circular_menu-master",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "circular_menu-master (release mode)",
+            "cwd": "circular_menu-master",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}

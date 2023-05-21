@@ -1,0 +1,88 @@
+import 'dart:io';
+
+import 'package:alma_chat/Model/user.dart';
+import 'package:alma_chat/Service/util.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../Service/Debug/print.dart';
+import '../app_controller.dart';
+import '../screen/user_profile/profile/binding/visit_profile_binding.dart';
+import '../screen/user_profile/profile/controller/profile_controller.dart';
+import '../screen/user_profile/profile/screens/visit_user.dart';
+import 'my_image.dart';
+
+class ProfileImageWithGifFrame extends GetView<ProfileController> {
+  final User? user;
+  final bool ifEdited;
+  final String? productFrame;
+  final double? width;
+  final double? height;
+  const ProfileImageWithGifFrame(
+      {required this.user,
+      required this.ifEdited,
+      this.width,
+      this.height,
+      this.productFrame,
+      Key? key})
+      : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onDoubleTap: () {
+        log('visit user');
+        AppController appController = Get.find<AppController>();
+        if (appController.user?.id != user?.id) {
+          // Get.offNamed(AppRoute.VisitUser, arguments: userItems?[index]?.id);
+          Get.to(() => const VisitUser(),
+              binding: VisitProfileBinding(), arguments: user?.id);
+        }
+      },
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          Container(
+            height: (width ?? 50) + 20,
+            width: (height ?? 50) + 20,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(100),
+              image: DecorationImage(
+                fit: BoxFit.cover,
+                image: ifEdited
+                    ? FileImage(
+                        File(controller.image.value!),
+                      )
+                    : MyImage(
+                        path: user?.profileImage,
+                      ).myImageProvider(),
+              ),
+            ),
+          ),
+          Positioned(
+            top: -12,
+            bottom: -9,
+            left: -10,
+            right: -11,
+            child: SizedBox(
+              width: width ?? 50,
+              height: height ?? 50,
+              child: Image(
+                fit: BoxFit.cover,
+                image: productFrame == null
+                    ? MyImage(
+                        path: Utils.detectFrame(user: user!),
+                        defaultPath: Utils.detectFrame(user: user!),
+                      ).myImageProvider()
+                    : MyImage(
+                        path: productFrame,
+                        defaultPath: Utils.detectFrame(user: user!),
+                      ).myImageProvider(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
