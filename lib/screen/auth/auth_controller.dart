@@ -19,14 +19,17 @@ import '../../Service/storage_controller.dart';
 class AuthController extends GetxController {
   final AuthRepository authRepository;
   final StorageController storageController;
-  AuthController({required this.authRepository, required this.storageController});
+  AuthController(
+      {required this.authRepository, required this.storageController});
 
   Future<Either<User, Failure>> login(phone, password) async {
     return await authRepository.login(phone, password);
   }
 
-  Future<Either<User, Failure>> signup(firstName, lastName, password, countryId, phone, gender) async {
-    return await authRepository.signup(firstName, lastName, password, countryId, phone, gender);
+  Future<Either<User, Failure>> signup(
+      firstName, lastName, password, countryId, phone, gender) async {
+    return await authRepository.signup(
+        firstName, lastName, password, countryId, phone, gender);
   }
 
   Future<Either<String, Failure>> _getRefreshToken() async {
@@ -39,7 +42,8 @@ class AuthController extends GetxController {
       socialToken = await GoogleAuth().signInWithGoogle();
       log('google:$socialToken');
     } else {
-      final LoginResult result = await FacebookAuth.instance.login(permissions: ['public_profile']);
+      final LoginResult result =
+          await FacebookAuth.instance.login(permissions: ['public_profile']);
 
       if (result.status == LoginStatus.success) {
         // you are logged
@@ -56,24 +60,33 @@ class AuthController extends GetxController {
       Utils.showToast('error in social media entrance'.tr);
     } else {
       Utils.openLoadingDialog();
-      final res = await authRepository.getInfoFromSocialToken(socialToken: socialToken, socialProvider: socialProvider, auth: false);
+      final res = await authRepository.getInfoFromSocialToken(
+          socialToken: socialToken,
+          socialProvider: socialProvider,
+          auth: false);
+      print(res);
       Get.back();
-      res.fold((l) async {
-        log('${l?.id} ${l?.country?.nameEn}');
+      res.fold((userData) async {
+        log('${userData?.id} ${userData?.country?.nameEn}');
         AppController appCont = Get.find<AppController>();
-        appCont.updateUser(newUser: l);
-        storageController.accessToken = l!.accessToken!;
-        appCont.token.value = l.accessToken!;
+        appCont.updateUser(newUser: userData);
+        storageController.accessToken = userData!.accessToken!;
+        appCont.token.value = userData.accessToken!;
         await appCont.closeConnection();
         await appCont.connect();
         await di.sl.reset(dispose: true);
         await initInjections();
-        if (l.countryId != null) {
+        if (userData.countryId != null) {
           Get.offAllNamed(AppRoute.MAIN_HOME);
         } else {
-          Get.offAllNamed(AppRoute.COMPLETE_INFO);
+          Get.offAllNamed(AppRoute.COMPLETE_INFO, arguments: [
+            userData.firstName,
+            userData.lastName,
+          ]);
         }
       }, (r) {
+        print(r.type);
+        if (r.message == null) return;
         Utils.showToast(r.message!);
       });
     }

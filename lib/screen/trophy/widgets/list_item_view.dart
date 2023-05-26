@@ -1,6 +1,6 @@
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/screen/trophy/controller/trophy_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide SearchController;
 import 'package:get/get.dart';
 
 import '../../../Service/Debug/print.dart';

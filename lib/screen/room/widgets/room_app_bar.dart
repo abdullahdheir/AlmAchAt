@@ -63,12 +63,13 @@ class RoomAppBar extends StatelessWidget {
                                 ),
                                 GestureDetector(
                                     onTap: () {
+                                      if (controller?.room == null) return;
                                       Clipboard.setData(ClipboardData(
-                                          text: controller?.room.value?.uID
+                                          text: controller!.room.value!.uID
                                               .toString()));
                                       Utils.openSnackBar(
                                           title: 'copied'.tr,
-                                          message: controller?.room.value?.uID
+                                          message: controller.room.value?.uID
                                                   .toString() ??
                                               '');
                                     },

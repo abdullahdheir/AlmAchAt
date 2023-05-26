@@ -23,7 +23,7 @@ import 'package:alma_chat/screen/room/widgets/roshambo.dart';
 import 'package:alma_chat/widgets/loading_dialog.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide SearchController;
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:get/get.dart';

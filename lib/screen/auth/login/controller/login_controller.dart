@@ -18,7 +18,8 @@ class LoginController extends GetxController {
   final AuthRepository authRepository;
   final StorageController storageController;
   final LocalUserDataSource localUserDataSource;
-  LoginController(this.authRepository, this.storageController, this.localUserDataSource);
+  LoginController(
+      this.authRepository, this.storageController, this.localUserDataSource);
   @override
   Future<void> onInit() async {
     _initCountries();
@@ -91,7 +92,7 @@ class LoginController extends GetxController {
       appController.setUser = User();
       appController.token.value = '';
       StorageController().removeAll();
-      Utils.openSnackBar(title: l);
+      Utils.openSnackBar(title: l.tr);
     }, (r) {
       appController.setUser = User();
       storageController.removeAll();

@@ -1,9 +1,16 @@
 // ignore_for_file: constant_identifier_names
 
-const String server_url = 'http://199.192.16.129:8080';
+import 'package:alma_chat/Service/Config/server.dart';
+
+const String server_url =
+    isDebug ? 'http://199.192.16.129:8081' : 'http://199.192.16.129:8080';
 const String livekit_server = 'http://199.192.16.129:7880';
-const String API_URL = 'https://back.alma-chat.com/api';
-const String STORAGE_URL = 'https://back.alma-chat.com/storage/';
+const String API_URL = isDebug
+    ? 'https://test.alma-chat.com/api'
+    : 'https://back.alma-chat.com/api';
+const String STORAGE_URL = isDebug
+    ? 'https://test.alma-chat.com/storage/'
+    : 'https://back.alma-chat.com/api';
 const String COUNTRIES = '$API_URL/countries';
 
 const String loginApi = '$API_URL/login';

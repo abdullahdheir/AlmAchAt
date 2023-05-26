@@ -36,7 +36,10 @@ class ChatScreen extends GetView<InnerChatController> {
             child: Obx(() => Column(
                   children: [
                     ChatAppBar(
-                      user: controller.appCont.user?.id == controller.selectedChat.senderId ? controller.selectedChat.receiver! : controller.selectedChat.sender!,
+                      user: controller.appCont.user?.id ==
+                              controller.selectedChat.senderId
+                          ? controller.selectedChat.receiver!
+                          : controller.selectedChat.sender!,
                     ),
                     Expanded(
                       child: Container(
@@ -71,24 +74,38 @@ class ChatScreen extends GetView<InnerChatController> {
                                     : ListView.builder(
                                         shrinkWrap: true,
                                         reverse: true,
-                                        padding: const EdgeInsets.only(bottom: 10),
-                                        itemCount: controller.allMessages.length,
+                                        padding:
+                                            const EdgeInsets.only(bottom: 10),
+                                        itemCount:
+                                            controller.allMessages.length,
                                         controller: controller.scrollController,
-                                        itemBuilder: (BuildContext context, int index) {
+                                        itemBuilder:
+                                            (BuildContext context, int index) {
                                           return GestureDetector(
                                             onTap: () {
-                                              if (controller.allMessages[index]!.type == 'image') {
+                                              if (controller.allMessages[index]!
+                                                      .type ==
+                                                  'image') {
                                                 Get.to(() => ImageViewWScreen(
-                                                      imageUrl: controller.allMessages[index]!.message!.trim(),
+                                                      imageUrl: controller
+                                                          .allMessages[index]!
+                                                          .message!
+                                                          .trim(),
                                                     ));
                                               }
                                             },
                                             onLongPress: () {
-                                              Clipboard.setData(ClipboardData(text: controller.allMessages[index]!.message));
+                                              if (controller.allMessages[index]?.message ==
+                                                  null) return;
+                                              Clipboard.setData(ClipboardData(
+                                                  text: controller
+                                                      .allMessages[index]!
+                                                      .message!));
                                               Utils.showToast('copied'.tr);
                                             },
                                             child: MessageItem(
-                                              message: controller.allMessages[index]!,
+                                              message: controller
+                                                  .allMessages[index]!,
                                             ),
                                           );
                                         },
@@ -97,7 +114,8 @@ class ChatScreen extends GetView<InnerChatController> {
                       ),
                     ),
                     bottomBar(),
-                    buildEmojis(!controller.showEmoji.value, controller.messageTFCont),
+                    buildEmojis(
+                        !controller.showEmoji.value, controller.messageTFCont),
                   ],
                 )),
           ),

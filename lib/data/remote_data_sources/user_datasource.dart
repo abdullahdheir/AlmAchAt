@@ -25,17 +25,22 @@ class UserDataSource extends BaseDataSource {
 
   Future<String> refreshToken() async {
     final data = await get(refreshApi);
+    print(data);
     return data['token'];
   }
 
   Future<User> login(String phone, String password) async {
     final mac = await getDeviceId();
 
-    final result = await postWithoutAuth(loginApi, {'phone': phone, 'password': password, 'device_id': mac});
+    final result = await postWithoutAuth(
+        loginApi, {'phone': phone, 'password': password, 'device_id': mac});
     final user = User.fromJson(result['data']['user']['profile_with_rooms']);
     user.accessToken = result['data']['token'];
-    storageController.user = jsonEncode(result['data']['user']['profile_with_rooms']);
+    storageController.user =
+        jsonEncode(result['data']['user']['profile_with_rooms']);
     storageController.accessToken = result['data']['token'];
+
+    print(user);
 
     return user;
   }
