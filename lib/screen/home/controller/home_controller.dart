@@ -3,6 +3,7 @@ import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/injections.dart';
 import 'package:alma_chat/screen/auth/auth_controller.dart';
+import 'package:alma_chat/screen/home/controller/bottom_bar_controller.dart';
 import 'package:alma_chat/screen/home/screens/follow.dart';
 import 'package:alma_chat/screen/home/screens/party/screen/party.dart';
 import 'package:flutter/cupertino.dart';
@@ -48,9 +49,9 @@ class HomeController extends GetxController {
 
     response.fold((l) {
       if (l != null) {
-        final appController = Get.find<AppController>();
-        appController.unreadMessagesCount = l.obs;
-        appController.update();
+        final bottomController = Get.find<BottomController>();
+        bottomController.unreadMessagesCount.value = l;
+        bottomController.update();
       }
       log(l);
     }, (r) => {});

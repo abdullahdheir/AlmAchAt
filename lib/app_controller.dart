@@ -8,6 +8,7 @@ import 'package:alma_chat/Service/Config/server.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/storage_controller.dart';
 import 'package:alma_chat/screen/direct_support/controllers/direct_support_controller.dart';
+import 'package:alma_chat/screen/home/controller/bottom_bar_controller.dart';
 import 'package:alma_chat/screen/private_messages/outer/controller/chats_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -31,7 +32,6 @@ class AppController extends GetxController {
       {required this.roomRepository, required this.storageController});
   final Rx<User?> _user = User().obs;
   final messageController = TextEditingController();
-  RxInt? unreadMessagesCount;
 
   set setUser(User? value) {
     _user.value = value;
@@ -59,14 +59,6 @@ class AppController extends GetxController {
 
   RxList<Country?> allCountries = <Country?>[].obs;
   RxList<RoomType?> allRoomTypes = <RoomType?>[].obs;
-
-  bool noUnreadMessages() =>
-      unreadMessagesCount == null || unreadMessagesCount?.value == 0;
-
-  String getUnreadMessagesCount() {
-    if (unreadMessagesCount!.value > 99) return '+99';
-    return '${unreadMessagesCount!.value}';
-  }
 
   FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
@@ -100,9 +92,14 @@ class AppController extends GetxController {
     if (data == null) return;
     Utils.printAll(data.toString());
     if (data['unreadMessagesCount'] != null) {
-      unreadMessagesCount?.value = data['unreadMessagesCount'];
-      update();
-      log("This is unread messages count: ${unreadMessagesCount?.value}");
+      final bottomController = Get.find<BottomController>();
+      if (bottomController.initialized) {
+        bottomController.unreadMessagesCount.value =
+            data['unreadMessagesCount'];
+        log("This is unread messages count: ${bottomController.unreadMessagesCount.value}");
+        bottomController.update();
+      }
+      // update();
 
       final chatsController = Get.find<ChatsController>();
       if (chatsController.initialized) {

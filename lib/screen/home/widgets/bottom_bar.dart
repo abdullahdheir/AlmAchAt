@@ -1,6 +1,4 @@
-import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/app_controller.dart';
-import 'package:alma_chat/screen/private_messages/outer/controller/chats_controller.dart';
 import 'package:alma_chat/screen/user_profile/profile/controller/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -275,36 +273,61 @@ class BottomBar extends GetView<BottomController> {
                     ),
                   ],
                 ),
-                GetBuilder<AppController>(
-                  init: appController,
-                  builder: (controller) {
-                    log("Update this controller:");
-                    if (controller.unreadMessagesCount != null) {
-                      log("Count is: ${controller.unreadMessagesCount}");
-                    }
-                    return controller.noUnreadMessages()
-                        ? const SizedBox()
-                        : Positioned(
-                            top: 0,
-                            right: 0,
-                            child: Container(
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Colors.red,
-                              ),
-                              padding: const EdgeInsets.all(6),
-                              child: Text(
-                                controller
-                                    .getUnreadMessagesCount(), // Replace with the actual count of unread messages
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 11,
-                                ),
+
+                Obx(
+                  () => controller.noUnreadMessages()
+                      ? const SizedBox()
+                      : Positioned(
+                          top: 0,
+                          right: 0,
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.red,
+                            ),
+                            padding: const EdgeInsets.all(6),
+                            child: Text(
+                              controller
+                                  .getUnreadMessagesCount(), // Replace with the actual count of unread messages
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
                               ),
                             ),
-                          );
-                  },
+                          ),
+                        ),
                 ),
+
+                // GetBuilder<AppController>(
+                //   init: appController,
+                //   builder: (controller) {
+                //     log("Update this controller:");
+                //     if (controller.unreadMessagesCount != null) {
+                //       log("Count is: ${controller.unreadMessagesCount}");
+                //     }
+                //     return controller.noUnreadMessages()
+                //         ? const SizedBox()
+                //         : Positioned(
+                //             top: 0,
+                //             right: 0,
+                //             child: Container(
+                //               decoration: const BoxDecoration(
+                //                 shape: BoxShape.circle,
+                //                 color: Colors.red,
+                //               ),
+                //               padding: const EdgeInsets.all(6),
+                //               child: Text(
+                //                 controller
+                //                     .getUnreadMessagesCount(), // Replace with the actual count of unread messages
+                //                 style: const TextStyle(
+                //                   color: Colors.white,
+                //                   fontSize: 11,
+                //                 ),
+                //               ),
+                //             ),
+                //           );
+                //   },
+                // ),
               ],
             ),
           ),
