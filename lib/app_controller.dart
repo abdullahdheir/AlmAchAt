@@ -8,6 +8,7 @@ import 'package:alma_chat/Service/Config/server.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/storage_controller.dart';
 import 'package:alma_chat/screen/direct_support/controllers/direct_support_controller.dart';
+import 'package:alma_chat/screen/private_messages/outer/controller/chats_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
@@ -30,6 +31,7 @@ class AppController extends GetxController {
       {required this.roomRepository, required this.storageController});
   final Rx<User?> _user = User().obs;
   final messageController = TextEditingController();
+  RxInt? unreadMessagesCount;
 
   set setUser(User? value) {
     _user.value = value;
@@ -58,6 +60,14 @@ class AppController extends GetxController {
   RxList<Country?> allCountries = <Country?>[].obs;
   RxList<RoomType?> allRoomTypes = <RoomType?>[].obs;
 
+  bool noUnreadMessages() =>
+      unreadMessagesCount == null || unreadMessagesCount?.value == 0;
+
+  String getUnreadMessagesCount() {
+    if (unreadMessagesCount!.value > 99) return '+99';
+    return '${unreadMessagesCount!.value}';
+  }
+
   FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
@@ -77,11 +87,31 @@ class AppController extends GetxController {
 
   var connectionStatus = 0.obs;
   late StreamSubscription<InternetConnectionStatus> _listener;
+
   onSystemMessage(data) {
     final message = data['message'];
     final action = data['action'];
     final callback = SystemMessage.getActionCallback(action);
     showInAppNotification(message: message, action: callback);
+  }
+
+  unreadMessagesCountEmitter(data) {
+    print("Unread messages count: ");
+    if (data == null) return;
+    Utils.printAll(data.toString());
+    if (data['unreadMessagesCount'] != null) {
+      unreadMessagesCount?.value = data['unreadMessagesCount'];
+      update();
+      log("This is unread messages count: ${unreadMessagesCount?.value}");
+
+      final chatsController = Get.find<ChatsController>();
+      if (chatsController.initialized) {
+        chatsController.pageNumber.value = 1;
+        chatsController.isLoadingListChats.value = true;
+        chatsController.getListChatPagination();
+        chatsController.update();
+      }
+    }
   }
 
   void initInternetConnectionListener() {
@@ -138,30 +168,44 @@ class AppController extends GetxController {
     client.onConnect((data) {
       log('connected to server');
 
+      client.emit('update_session', {'token': token.value});
+
       ///reConnectToRoom
       try {
         log('rejoining the room');
         log(room?.name);
-        if (room != null) {
-          client.emit('rejoin', {'room_uid': room!.uID});
-          if (Get.currentRoute != AppRoute.ROOM_CHAT) {
-            Get.toNamed(AppRoute.ROOM_CHAT);
-          }
-          log('reJoin Room');
+
+        if (room == null) return;
+
+        client.emit('rejoin', {'room_uid': room!.uID});
+        if (Get.currentRoute != AppRoute.ROOM_CHAT) {
+          Get.toNamed(AppRoute.ROOM_CHAT);
         }
+        log('reJoin Room');
       } catch (e) {
         log('no room to join $e');
       }
+
+      // TODO: add emit to uodate_session
     });
+
     client.onConnectError((data) => log('connection failed $data'));
 
     client.on('connect_success', (data) {
+      log(data);
+    });
+
+    client.on('update_session', (data) {
+      log("This is a new session");
       log(data);
     });
     // log('when connect user token:\n${token.value}');
 
     client.on('system_message', onSystemMessage);
     client.on('support_chat', onSupportChatMessage);
+
+    // add a listener to the unread messages count
+    client.on('unread_messages_count', unreadMessagesCountEmitter);
   }
 
   Future<List<Country?>> fetchCountries() async {

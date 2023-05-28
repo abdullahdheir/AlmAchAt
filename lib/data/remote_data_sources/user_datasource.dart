@@ -23,10 +23,9 @@ class UserDataSource extends BaseDataSource {
     }
   }
 
-  Future<String> refreshToken() async {
+  Future<Map<dynamic, dynamic>> refreshToken() async {
     final data = await get(refreshApi);
-    print(data);
-    return data['token'];
+    return data;
   }
 
   Future<User> login(String phone, String password) async {

@@ -3,7 +3,7 @@
 import 'package:alma_chat/Service/Config/server.dart';
 
 const String server_url =
-    isDebug ? 'http://199.192.16.129:8081' : 'http://199.192.16.129:8080';
+    isDebug ? 'http://199.192.16.129:9090' : 'http://199.192.16.129:8080';
 const String livekit_server = 'http://199.192.16.129:7880';
 const String API_URL = isDebug
     ? 'https://test.alma-chat.com/api'
@@ -11,7 +11,11 @@ const String API_URL = isDebug
 const String STORAGE_URL = isDebug
     ? 'https://test.alma-chat.com/storage/'
     : 'https://back.alma-chat.com/api';
+
+
 const String COUNTRIES = '$API_URL/countries';
+
+const String unreadMessagesCountApi = '$API_URL/user/unread-messages-count';
 
 const String loginApi = '$API_URL/login';
 

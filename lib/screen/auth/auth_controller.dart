@@ -7,6 +7,7 @@ import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/injections.dart';
 import 'package:alma_chat/injections.dart' as di;
+import 'package:alma_chat/screen/private_messages/outer/controller/chats_controller.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:get/get.dart';
@@ -32,7 +33,7 @@ class AuthController extends GetxController {
         firstName, lastName, password, countryId, phone, gender);
   }
 
-  Future<Either<String, Failure>> _getRefreshToken() async {
+  Future<Either<Map<dynamic, dynamic>, Failure>> _getRefreshToken() async {
     return await authRepository.refreshToken();
   }
 
@@ -95,7 +96,7 @@ class AuthController extends GetxController {
   refreshToken() async {
     final res = await _getRefreshToken();
     res.fold((l) {
-      StorageController().accessToken = l;
+      StorageController().accessToken = l['token'];
     }, (r) {
       //Utils.openSnackBar(title: 'refresh token error', message: r.message!);
     });

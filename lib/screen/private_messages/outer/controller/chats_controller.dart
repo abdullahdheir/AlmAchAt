@@ -53,11 +53,15 @@ class ChatsController extends GetxController {
 
   blockUser({required int userId}) async {
     Utils.openLoadingDialog();
-    Either<BlockedUser?, Failure> res = await UserRepository().blockUser(userId);
+    Either<BlockedUser?, Failure> res =
+        await UserRepository().blockUser(userId);
     Get.back();
     res.fold((l) {
       BlockedUser? blockedUser = l;
-      blockedUsers.add(listChats.firstWhere((element) => element?.receiverId == blockedUser?.blockedId)?.receiver);
+      blockedUsers.add(listChats
+          .firstWhere(
+              (element) => element?.receiverId == blockedUser?.blockedId)
+          ?.receiver);
       Utils.openSnackBar(title: 'success'.tr, message: 'blocked'.tr);
     }, (r) {
       Utils.openSnackBar(title: 'error'.tr);
@@ -70,7 +74,8 @@ class ChatsController extends GetxController {
     Get.back();
     res.fold((l) {
       blockedUsers.removeWhere((element) => element?.id == userId);
-      Utils.openSnackBar(title: 'success'.tr, message: 'unblocked successfully'.tr);
+      Utils.openSnackBar(
+          title: 'success'.tr, message: 'unblocked successfully'.tr);
       // return true;
     }, (r) {
       Utils.openSnackBar(title: 'failure'.tr, message: 'try again later'.tr);
@@ -91,8 +96,10 @@ class ChatsController extends GetxController {
     }
   }
 
+
   getListChatPagination() async {
-    final res = await repository.getOuterPrivateChatPaginate(pageIdx: pageNumber.value);
+    final res =
+        await repository.getOuterPrivateChatPaginate(pageIdx: pageNumber.value);
     res.fold(
       (l) {
         if (l.isEmpty) {
@@ -132,9 +139,16 @@ class ChatsController extends GetxController {
       }
     }
 
-    outerChat ??= OuterPrivateChat(sender: appCont.user, senderId: appCont.user?.id, receiver: receiver, receiverId: receiver?.id, id: -1, lMessage: PrivateMessage());
+    outerChat ??= OuterPrivateChat(
+        sender: appCont.user,
+        senderId: appCont.user?.id,
+        receiver: receiver,
+        receiverId: receiver?.id,
+        id: -1,
+        lMessage: PrivateMessage());
 
-    Get.to(() => const ChatScreen(), binding: ChatsBinding(), arguments: outerChat);
+    Get.to(() => const ChatScreen(),
+        binding: ChatsBinding(), arguments: outerChat);
   }
 
   receiveMessage(data) {
@@ -159,7 +173,8 @@ class ChatsController extends GetxController {
     if (chatNew) {
       listChats.insert(0, outerChat);
     } else {
-      final index = listChats.indexWhere((element) => element?.id == outerChat.id);
+      final index =
+          listChats.indexWhere((element) => element?.id == outerChat.id);
       if (index != -1) {
         final chat = listChats[index];
         listChats.removeAt(index);
@@ -204,17 +219,31 @@ class ChatsController extends GetxController {
     }
   }
 
-  _notificationMessage(OuterPrivateChat? outerChat, PrivateMessage privateMessage) {
+  _notificationMessage(
+      OuterPrivateChat? outerChat, PrivateMessage privateMessage) {
     bool important = true;
-    if (Get.currentRoute == AppRoute.INNER_CHAT || (Get.currentRoute == AppRoute.MAIN_HOME && _bottomController.selectedIndex.value == 3)) {
+    if (Get.currentRoute == AppRoute.INNER_CHAT ||
+        (Get.currentRoute == AppRoute.MAIN_HOME &&
+            _bottomController.selectedIndex.value == 3)) {
       important = false;
     }
     try {
       if (privateMessage.type == 'text') {
         InitNotification.showFlutterNotification(
-            outerChat!.id!, privateMessage.id!, Utils.fullName(user: outerChat.sender), privateMessage.message!, outerChat.toJson(), important);
+            outerChat!.id!,
+            privateMessage.id!,
+            Utils.fullName(user: outerChat.sender),
+            privateMessage.message!,
+            outerChat.toJson(),
+            important);
       } else {
-        InitNotification.showFlutterNotification(outerChat!.id!, privateMessage.id!, Utils.fullName(user: outerChat.sender), 'photo'.tr, outerChat.toJson(), important);
+        InitNotification.showFlutterNotification(
+            outerChat!.id!,
+            privateMessage.id!,
+            Utils.fullName(user: outerChat.sender),
+            'photo'.tr,
+            outerChat.toJson(),
+            important);
       }
     } catch (e) {
       log(e);

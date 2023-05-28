@@ -494,4 +494,22 @@ class UserRepository extends BaseRepository {
     final result = await datasource!.metrics(userId);
     return result;
   }
+
+  Future<Either<int?, Failure>> getUnreadMessagesCount() async {
+    Failure failure = Failure();
+    final response =
+        await ApiRequest.get(unreadMessagesCountApi, withAuth: true);
+    if (response == null) {
+      failure = Failure(message: 'network error', type: FailureType.network);
+      return Right(failure);
+    }
+    if (response.data['status'] == 'success') {
+      var count = response.data['data']['unreadMessagesCount'];
+      return Left(count);
+    }
+    failure = Failure(
+        type: FailureType.response,
+        message: response.data['message'] ?? 'server error');
+    return Right(failure);
+  }
 }
