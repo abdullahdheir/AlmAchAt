@@ -1021,7 +1021,7 @@ class RoomChatController extends GetxController
   goToRoomFromPublicGift({String? roomUid}) async {
     if (room.value?.uID.toString() != roomUid && roomUid != null) {
       leave();
-      SearchController searchController = SearchController();
+      SearchPageController searchController = SearchPageController();
       await searchController.searchRoomById(roomUid);
     }
   }

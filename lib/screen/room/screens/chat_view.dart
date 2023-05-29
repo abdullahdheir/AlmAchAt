@@ -221,7 +221,7 @@ class _RoomChatViewState extends State<RoomChatView> {
                                             child: _micSeat(context, 0),
                                           ),
                                         if (!controller.showEditBox)
-                                          GridView.builder(
+                                        GridView.builder(
                                               physics:
                                                   const NeverScrollableScrollPhysics(),
                                               shrinkWrap: true,
@@ -253,6 +253,7 @@ class _RoomChatViewState extends State<RoomChatView> {
                                                 return _micSeat(
                                                     context, index + 1);
                                               }),
+                                        _clearButton(),
                                         Expanded(
                                             //^ room chat event
                                             child: ListView.builder(
@@ -294,7 +295,7 @@ class _RoomChatViewState extends State<RoomChatView> {
                     ),
                   ),
                 ),
-                _clearButton(),
+                //_clearButton(),
                 if (!controller.disabledGifs.value) ...[
                   GifGiftsScreen(),
                   GifEntranceScreen(),
@@ -395,33 +396,73 @@ class _RoomChatViewState extends State<RoomChatView> {
             )),
     );
   }
+_clearButton() {
+  return controller.showEditBox
+      ? const SizedBox()
+      : Row(
+    mainAxisAlignment: MainAxisAlignment.start,
+    children: [
+      IconButton(onPressed: (){
+        controller.messages.clear();
 
-  _clearButton() {
-    return controller.showEditBox
-        ? const SizedBox()
-        : Positioned(
-            bottom: 250,
-            left: 0,
-            child: GestureDetector(
-              onTap: () {
-                controller.messages.clear();
-              },
-              child: Material(
-                elevation: 0,
-                color: Colors.transparent,
-                child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                        border: Border.all(width: 1, color: Colors.white54),
-                        borderRadius: BorderRadius.only(
-                            bottomRight: Radius.circular(35),
-                            topRight: Radius.circular(35))),
-                    child: Text(
-                      'clear messages'.tr,
-                      style: const TextStyle(color: Colors.white),
-                    )),
-              ),
-            ));
-  }
+      }, icon: Icon(
+        Icons.delete_rounded,
+        size: 20,
+        color: Colors.white,
+      ),
+      ),
+      Text('حائط التعليقات',
+        style: TextStyle(
+            color: Colors.white,
+            fontSize: 16
+        ),),
+      SizedBox(width: 4,),
+      Expanded(
+        flex: 2,
+        child: Divider(
+          color: Colors.white,
+          thickness: 2,
+          height:1,
+        ),
+      ),
+      IconButton(onPressed: (){
+
+      }, icon: Icon(
+        Icons.arrow_downward,
+        size: 20,
+        color: Colors.white,
+      ),
+      ),
+    ],
+  ) ;
+}
+
+  // _clearButton() {
+  //   return controller.showEditBox
+  //       ? const SizedBox()
+  //       : Positioned(
+  //           bottom: 250,
+  //           left: 0,
+  //           child: GestureDetector(
+  //             onTap: () {
+  //               controller.messages.clear();
+  //             },
+  //             child: Material(
+  //               elevation: 0,
+  //               color: Colors.transparent,
+  //               child: Container(
+  //                   padding:
+  //                       const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+  //                   decoration: BoxDecoration(
+  //                       border: Border.all(width: 1, color: Colors.white54),
+  //                       borderRadius: BorderRadius.only(
+  //                           bottomRight: Radius.circular(35),
+  //                           topRight: Radius.circular(35))),
+  //                   child: Text(
+  //                     'clear messages'.tr,
+  //                     style: const TextStyle(color: Colors.white),
+  //                   )),
+  //             ),
+  //           ));
+  // }
 }

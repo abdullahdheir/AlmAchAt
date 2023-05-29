@@ -84,7 +84,7 @@ class ChatScreen extends GetView<InnerChatController> {
                                               }
                                             },
                                             onLongPress: () {
-                                              Clipboard.setData(ClipboardData(text: controller.allMessages[index]!.message));
+                                              Clipboard.setData(ClipboardData(text: controller.allMessages[index]!.message??''));
                                               Utils.showToast('copied'.tr);
                                             },
                                             child: MessageItem(

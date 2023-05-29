@@ -2,7 +2,7 @@ import 'package:alma_chat/screen/search/controller/search_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class SearchTextField extends GetView<SearchController> {
+class SearchTextField extends GetView<SearchPageController> {
   const SearchTextField({Key? key}) : super(key: key);
 
   @override

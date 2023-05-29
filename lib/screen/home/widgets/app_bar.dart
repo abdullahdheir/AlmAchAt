@@ -141,7 +141,7 @@ class MyAppBar extends GetView<AppController> {
                                           ),
                                         ),
                                         onTap: () {
-                                          Clipboard.setData(ClipboardData(text: controller.user?.uID.toString()));
+                                          Clipboard.setData(ClipboardData(text: controller.user?.uID.toString()??''));
                                           Utils.showToast(
                                             'copied'.tr,
                                           );

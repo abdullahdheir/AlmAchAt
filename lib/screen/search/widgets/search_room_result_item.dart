@@ -8,7 +8,7 @@ import '../../../Service/util.dart';
 import '../../../widgets/my_image.dart';
 import '../../home/screens/party/controller/party_controller.dart';
 
-class SearchRoomResultItem extends GetView<SearchController> {
+class SearchRoomResultItem extends GetView<SearchPageController> {
   final Room? room;
 
   const SearchRoomResultItem({required this.room, Key? key}) : super(key: key);

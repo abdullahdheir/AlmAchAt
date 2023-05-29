@@ -65,7 +65,7 @@ class RoomAppBar extends StatelessWidget {
                                     onTap: () {
                                       Clipboard.setData(ClipboardData(
                                           text: controller?.room.value?.uID
-                                              .toString()));
+                                              .toString()??''));
                                       Utils.openSnackBar(
                                           title: 'copied'.tr,
                                           message: controller?.room.value?.uID
@@ -181,8 +181,8 @@ class RoomAppBar extends StatelessWidget {
 
   _roomImage(RoomChatController? controller) {
     return Container(
-        width: 50,
-        height: 50,
+        width: 75,
+        height: 75,
         padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
           gradient: profileImage,

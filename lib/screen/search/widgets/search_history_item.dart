@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../Service/util.dart';
 
-class SearchHistoryItem extends GetView<SearchController> {
+class SearchHistoryItem extends GetView<SearchPageController> {
   final String searchHistory;
 
   const SearchHistoryItem({required this.searchHistory, Key? key})

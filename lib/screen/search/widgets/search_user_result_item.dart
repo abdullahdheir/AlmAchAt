@@ -9,7 +9,7 @@ import '../../../Service/Debug/print.dart';
 import '../../../Service/util.dart';
 import '../../../widgets/profile_online_flag.dart';
 
-class SearchUserResultItem extends GetView<SearchController> {
+class SearchUserResultItem extends GetView<SearchPageController> {
   final User? user;
 
   const SearchUserResultItem({required this.user, Key? key}) : super(key: key);

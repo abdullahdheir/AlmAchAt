@@ -4,7 +4,10 @@ import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/screen/home/controller/bottom_bar_controller.dart';
 import 'package:alma_chat/screen/home/controller/home_controller.dart';
+import 'package:alma_chat/screen/home/screens/follow.dart';
 import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
+import 'package:alma_chat/screen/home/screens/party/screen/party.dart';
+import 'package:alma_chat/screen/home/widgets/room_type.dart';
 import 'package:alma_chat/screen/host_management/style.dart';
 import 'package:alma_chat/screen/room/widgets/user_badges.dart';
 import 'package:alma_chat/widgets/my_image.dart';
@@ -16,8 +19,9 @@ import 'package:get/get.dart';
 import 'adds_banner_widget.dart';
 
 homeAppBar(BuildContext context, User user) {
+  HomeController homeController = Get.put(HomeController());
   return PreferredSize(
-    preferredSize: const Size.fromHeight(180),
+    preferredSize: const Size.fromHeight(270),
     child: AppBar(
       foregroundColor: Colors.white,
       backgroundColor: Colors.transparent,
@@ -27,19 +31,63 @@ homeAppBar(BuildContext context, User user) {
             child: Stack(
           clipBehavior: Clip.none,
           children: [
-            SizedBox(width: MediaQuery.of(context).size.width, child: addsBanner()),
-            IgnorePointer(
-              ignoring: true,
-              child: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Colors.black45, Colors.black38, Colors.black12],
-                  ),
-                ),
-              ),
+            //SizedBox(width: MediaQuery.of(context).size.width, child: addsBanner()),
+
+            Column(
+              children: [
+                const SizedBox(height: 50,),
+                SizedBox(width: MediaQuery.of(context).size.width,
+                    child: Image.asset('assets/images/unt.png',
+                      width: double.infinity,
+                      fit: BoxFit.fill,
+                    )),
+              ],
             ),
+            // IgnorePointer(
+            //   ignoring: true,
+            //   child: Container(
+            //     decoration: const BoxDecoration(
+            //       gradient: LinearGradient(
+            //         begin: Alignment.topCenter,
+            //         end: Alignment.bottomCenter,
+            //         colors: [Colors.black45, Colors.black38, Colors.black12],
+            //       ),
+            //     ),
+            //   ),
+            // ),
+            SizedBox(width: MediaQuery.of(context).size.width,
+                child: Container(
+                  width: double.infinity,
+                  height: 125,
+
+                  decoration: const BoxDecoration(
+                    color: Color(0xffffffff),
+                    boxShadow: [
+                      BoxShadow(color: Colors.purple,offset: Offset(0, 2),
+                        blurRadius:60
+                      )
+                    ],
+                    borderRadius: BorderRadius.only(bottomLeft: Radius.circular(15),
+                        bottomRight: Radius.circular(15)),
+                  ),
+                )),
+            SizedBox(width: MediaQuery.of(context).size.width,
+                child: Container(
+                  width: double.infinity,
+                  height: 120,
+
+                  decoration: const BoxDecoration(
+
+                    gradient: LinearGradient(colors: [
+                      Color(0xcd7a05f8),
+                      Color(0xcddf02f8),
+                    ]),
+
+                    borderRadius: BorderRadius.only(bottomLeft: Radius.circular(15),
+                        bottomRight: Radius.circular(15)),
+                  ),
+                )),
+
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -186,32 +234,69 @@ homeAppBar(BuildContext context, User user) {
                 ),
               ],
             ),
+            const Positioned(
+                top: 260,
+                child: RoomTypeWidget()),
+            Positioned(
+                top: 140,
+                child: GetBuilder<HomeController>(
+                  builder: (homeController){
+                    return Row(
+                      children: [
+
+                        CustomButton(txt:'live'.tr,
+                          onTap: (){
+                            //Get.to(()=>const Party());
+
+                            homeController.btnColorSelect(0);
+                            homeController.tabController.index=0;
+
+                          },
+                          btnColor: homeController.btnColors[0],
+                        ),
+                        CustomButton(txt:'following'.tr,
+
+                          onTap: (){
+                            //Get.to(()=>const Follow());
+
+                            homeController.btnColorSelect(1);
+                            homeController.tabController.index=1;
+                          },
+                          btnColor: homeController.btnColors[1],
+                        ),
+
+                      ],
+                    );
+                  },
+                )),
+
           ],
         )),
       ),
-      bottom: PreferredSize(
-        preferredSize: const Size.fromHeight(50),
-        child: Container(
-          decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.transparent, Colors.white10, Colors.white12, Colors.white24, Colors.white])),
-          child: TabBar(
-              dividerColor: Colors.transparent,
-              labelColor: Colors.white,
-              unselectedLabelColor: Colors.white,
-              labelStyle: const TextStyle(fontWeight: FontWeight.bold),
-              tabs: [
-                Tab(
-                  text: 'live'.tr,
-                ),
-                Tab(
-                  text: "following".tr,
-                ),
-              ]),
-        ),
-      ),
+      // bottom: PreferredSize(
+      //   preferredSize: const Size.fromHeight(50),
+      //   child: Container(
+      //     decoration: const BoxDecoration(
+      //         gradient: LinearGradient(
+      //             begin: Alignment.topCenter,
+      //             end: Alignment.bottomCenter,
+      //             colors: [Colors.transparent, Colors.transparent, Colors.white10, Colors.white12, Colors.white24, Colors.white])),
+      //     child: TabBar(
+      //         dividerColor: Colors.transparent,
+      //         labelColor: Colors.white,
+      //         unselectedLabelColor: Colors.white,
+      //         labelStyle: const TextStyle(fontWeight: FontWeight.bold),
+      //         tabs: [
+      //           Tab(
+      //             text: 'live'.tr,
+      //           ),
+      //           Tab(
+      //             text: "following".tr,
+      //           ),
+      //         ]),
+      //   ),
+      // ),
+
     ),
   );
 }
@@ -488,3 +573,39 @@ homeAppBar1(BuildContext context, User user) {
     ),
   );
 }
+
+class CustomButton extends StatelessWidget {
+   final String txt;
+   void Function()? onTap;
+   final Color btnColor;
+
+    CustomButton({
+    required this.txt,
+    required this.btnColor,
+    this.onTap
+}) ;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 10),
+        width: 80,
+        height:40,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+            color:btnColor,
+            borderRadius: BorderRadius.circular(10)
+        ),
+        child: Text(txt,
+          style: const TextStyle(
+              color: Colors.white,
+              fontSize: 17,
+              fontWeight: FontWeight.w700
+          ),),
+      ),
+    );
+  }
+}
+

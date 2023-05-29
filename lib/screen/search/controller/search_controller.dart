@@ -11,7 +11,7 @@ import '../../../Service/box.dart';
 import '../../../Service/util.dart';
 import '../widgets/search_history_item.dart';
 
-class SearchController extends GetxController {
+class SearchPageController extends GetxController {
   var box = Boxes.getSearchHistory();
   RxList<String>? searchHistoryItems = <String>[].obs;
   final searchTextFieldController = TextEditingController();
