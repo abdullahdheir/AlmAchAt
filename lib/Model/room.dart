@@ -171,4 +171,9 @@ class Mic {
     userUid = newMic?.userUid;
     muted = newMic?.muted;
   }
+
+  @override
+  String toString() {
+    return 'Mic(index: $index, userUid: $userUid, isLockedFromOwner: $isLockedFromOwner, muted: $muted, speaking: $speaking)';
+  }
 }

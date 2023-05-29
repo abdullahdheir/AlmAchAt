@@ -56,10 +56,12 @@ class MusicLibraryController extends GetxController {
 
   onMusicEvent(data) async {
     log('================music================');
+    log(data);
     if (data['music'] != null) {
       Music song = Music.fromJson(data['music']);
       String url = '$STORAGE_URL${data["music"]["music"]}';
-      if (song.id == _playingNow.value?.id) return;
+      log(song.id == _playingNow.value?.id);
+      // if (song.id == _playingNow.value?.id) return;
       _playingNow.value = song;
       _playingNow.value?.playing = true;
       final index = music.indexWhere((element) => element.id == song.id);
@@ -71,6 +73,7 @@ class MusicLibraryController extends GetxController {
       await player.play(UrlSource(url),
           mode: PlayerMode.mediaPlayer,
           position: Duration(milliseconds: data['position'] ?? 0));
+      // position: Duration(milliseconds: data['position'] ?? 0));
     }
   }
 
@@ -113,7 +116,7 @@ class MusicLibraryController extends GetxController {
       'room_uid': roomChatController.room.value?.uID.toString(),
       'type': 'pause'
     });
-    await Future.delayed(const Duration(milliseconds: 600));
+    await Future.delayed(const Duration(milliseconds: 300));
   }
 
   play() {
@@ -234,7 +237,13 @@ class MusicLibraryController extends GetxController {
     music.refresh();
     refresh();
     final result = await repository.deleteMusic(id);
-    result.fold((l) => log('music item delete $id'), (r) {
+    result.fold((l) {
+      log('music item delete $id');
+      appController.client.emit('playPause', {
+        'room_uid': roomChatController.room.value?.uID.toString(),
+        'type': 'stop'
+      });
+    }, (r) {
       Utils.showToast(r.message!);
       fetchMusic();
     });

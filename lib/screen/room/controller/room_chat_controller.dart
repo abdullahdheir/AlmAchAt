@@ -1,8 +1,5 @@
 import 'dart:async';
-import 'dart:developer' as de;
-import 'dart:math';
 
-import 'package:alma_chat/Model/luck_num.dart';
 import 'package:alma_chat/Model/message_text.dart';
 import 'package:alma_chat/Model/user.dart';
 import 'package:alma_chat/Model/user_settings.dart';
@@ -18,8 +15,6 @@ import 'package:alma_chat/screen/room/controller/music_library_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_transaction_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_user_operations.dart';
 import 'package:alma_chat/screen/room/controller/user_list_controller.dart';
-import 'package:alma_chat/screen/room/widgets/dice.dart';
-import 'package:alma_chat/screen/room/widgets/roshambo.dart';
 import 'package:alma_chat/widgets/loading_dialog.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
@@ -87,7 +82,7 @@ class RoomChatController extends GetxController
   final bool _adaptiveStream = true;
   final bool _dynacast = true;
   final bool _busy = false;
-  final bool _fastConnect = true;
+  final bool _fastConnect = false;
   bool allMacTap = true;
 
   bool get loadingGif => _loadingGif.value;
@@ -507,8 +502,10 @@ class RoomChatController extends GetxController
         case 'reserverd':
           break;
         case 'success_move':
-          log('successfully moved from the mic');
-
+          log('successfully moved from the mic: $data}');
+          micMuted.value = micMuted.value;
+          log("${mics}");
+          update();
           break;
         case 'success':
           try {
@@ -591,6 +588,7 @@ class RoomChatController extends GetxController
   }
 
   _onLeaveRoomHandler(data) async {
+    log("Leave room $data");
     String userUId = data['user']['UID'].toString();
     await _removeUserFromMic(userUid: userUId, sendEvent: true);
     mentions.removeWhere((element) => element['id'] == userUId);
@@ -672,8 +670,10 @@ class RoomChatController extends GetxController
   _userJumpedOnMic(data) async {
     final micIndex = mics.indexWhere((element) => element.index == data['mic']);
     if (micIndex != -1) {
+      log("_userJumpedOnMic $micIndex");
       if (mics[micIndex].userUid == null) {
         mics[micIndex].userUid = data['user']['UID'].toString();
+        mics[micIndex].muted = micMuted.value;
         final User? user = getUserByUid(uid: mics[micIndex].userUid);
 
         if (user != null &&

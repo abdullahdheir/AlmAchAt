@@ -322,11 +322,13 @@ class RoomBottomBar extends StatelessWidget {
             controller.muteMic();
           }
         },
-        child: Icon(
-          controller.micMuted.value
-              ? CupertinoIcons.mic_slash_fill
-              : CupertinoIcons.mic_fill,
-          color: Colors.white70,
+        child: Obx(
+          () => Icon(
+            controller.micMuted.value
+                ? CupertinoIcons.mic_slash_fill
+                : CupertinoIcons.mic_fill,
+            color: Colors.white70,
+          ),
         ));
   }
 
