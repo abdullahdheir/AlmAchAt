@@ -70,7 +70,8 @@ class Login extends GetView<LoginController> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              SizedBox(
+                              Container(
+                                decoration: BoxDecoration(color: Colors.white,borderRadius: BorderRadius.circular(10),),
                                 //color: Colors.red,
                                 //height: 60,
                                 width: 90,
@@ -212,12 +213,14 @@ class Login extends GetView<LoginController> {
         .toList();
     return Center(
       child: items.isNotEmpty
-          ? DropDownList(
+          ? DropdownButton(
+        underline: SizedBox(),
               items: items,
               onChanged: ((value) {
                 controller.selectCountry(value);
               }),
-              hint: 'country'.tr,
+              menuMaxHeight: 225,
+              hint:Text( 'country'.tr),
               value: controller.countryId.toString(),
             )
           : const SizedBox(),
