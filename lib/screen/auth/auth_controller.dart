@@ -38,7 +38,7 @@ class AuthController extends GetxController {
   }
 
   socialEntry({required String socialProvider}) async {
-    late String? socialToken;
+    String? socialToken;
     if (socialProvider == 'google') {
       socialToken = await GoogleAuth().signInWithGoogle();
       log('google:$socialToken');

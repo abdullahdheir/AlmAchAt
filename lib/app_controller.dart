@@ -101,13 +101,13 @@ class AppController extends GetxController {
       }
       // update();
 
-      final chatsController = Get.find<ChatsController>();
-      if (chatsController.initialized) {
-        chatsController.pageNumber.value = 1;
-        chatsController.isLoadingListChats.value = true;
-        chatsController.getListChatPagination();
-        chatsController.update();
-      }
+      // final chatsController = Get.find<ChatsController>();
+      // if (chatsController.initialized) {
+      //   chatsController.pageNumber.value = 1;
+      //   chatsController.isLoadingListChats.value = true;
+      //   chatsController.getListChatPagination();
+      //   chatsController.update();
+      // }
     }
   }
 

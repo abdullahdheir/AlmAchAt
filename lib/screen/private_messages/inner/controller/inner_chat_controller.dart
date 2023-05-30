@@ -180,9 +180,12 @@ class InnerChatController extends GetxController {
         bool chatNew = true;
         ChatsController chatsCont = Get.find<ChatsController>();
         for (var chat in chatsCont.listChats) {
+          log("ChatId: ${chat?.id}, selectedChat: ${selectedChat.id}");
+          log("message: $message");
           if (chat?.id == selectedChat.id) {
             chat?.lMessage = message;
             chatNew = false;
+            break;
           }
         }
         if (chatNew) {

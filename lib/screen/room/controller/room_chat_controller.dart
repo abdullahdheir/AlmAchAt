@@ -82,7 +82,7 @@ class RoomChatController extends GetxController
   final bool _adaptiveStream = true;
   final bool _dynacast = true;
   final bool _busy = false;
-  final bool _fastConnect = false;
+  final bool _fastConnect = true;
   bool allMacTap = true;
 
   bool get loadingGif => _loadingGif.value;
@@ -249,24 +249,25 @@ class RoomChatController extends GetxController
             _uriCtrl,
             token,
             roomOptions: RoomOptions(
-                adaptiveStream: _adaptiveStream,
-                dynacast: _dynacast,
-                defaultVideoPublishOptions: VideoPublishOptions(
-                  simulcast: _simulcast,
-                ),
-                defaultScreenShareCaptureOptions:
-                    const ScreenShareCaptureOptions(
-                        useiOSBroadcastExtension: true,
-                        captureScreenAudio: true),
-                defaultAudioCaptureOptions: const AudioCaptureOptions(
-                  noiseSuppression: true,
-                  echoCancellation: true,
-                  autoGainControl: false,
-                  highPassFilter: true,
-                  typingNoiseDetection: true,
-                ),
-                defaultAudioPublishOptions:
-                    const AudioPublishOptions(dtx: true)),
+              adaptiveStream: _adaptiveStream,
+              dynacast: _dynacast,
+              defaultVideoPublishOptions: VideoPublishOptions(
+                simulcast: _simulcast,
+              ),
+              defaultScreenShareCaptureOptions: const ScreenShareCaptureOptions(
+                  useiOSBroadcastExtension: true, captureScreenAudio: true),
+              defaultAudioCaptureOptions: const AudioCaptureOptions(
+                noiseSuppression: true,
+                echoCancellation: true,
+                autoGainControl: false,
+                highPassFilter: true,
+                typingNoiseDetection: true,
+              ),
+              defaultAudioPublishOptions: const AudioPublishOptions(
+                dtx: true,
+                stopMicTrackOnMute: true,
+              ),
+            ),
             fastConnectOptions: _fastConnect
                 ? FastConnectOptions(
                     microphone: const TrackOption(enabled: false),
@@ -326,10 +327,26 @@ class RoomChatController extends GetxController
     );
   }
 
-  _onSpeakingChange() {
-    // for (var item in mics) {
-    //   log('is speaking: ${item.speaking}');
-    //   log('is muted: ${item.muted}');
+  void _onSpeakingChange() {
+    // for (var participant in kitRoom.participants.values) {
+    //   final micIndex =
+    //       mics.indexWhere((element) => element.userUid == participant.identity);
+
+    //   log("_onSpeakingChange $micIndex");
+
+    //   if (micIndex != -1) {
+    //     mics[micIndex].speaking = participant.isSpeaking;
+    //     mics[micIndex].muted = participant.isMuted;
+
+    //     if (mics[micIndex].muted!) {
+    //       mics[micIndex].speaking = false;
+    //     } else {
+    //       mics[micIndex].speaking = participant.isSpeaking;
+    //     }
+
+    //     mics.refresh();
+    //     refresh();
+    //   }
     // }
   }
 
@@ -344,6 +361,7 @@ class RoomChatController extends GetxController
         if (micIndex != -1) {
           mics[micIndex].speaking = t.participant.isSpeaking;
           mics[micIndex].muted = t.participant.isMuted;
+          log("_speakingListeners {t.participant} ${t.participant} isSpeaking ${t.participant.isSpeaking} isMuted ${t.participant.isMuted}");
           if (mics[micIndex].muted == true) {
             mics[micIndex].speaking = false;
           } else {
@@ -671,9 +689,16 @@ class RoomChatController extends GetxController
     final micIndex = mics.indexWhere((element) => element.index == data['mic']);
     if (micIndex != -1) {
       log("_userJumpedOnMic $micIndex");
+      log("_userJumpedOnMic $data");
       if (mics[micIndex].userUid == null) {
         mics[micIndex].userUid = data['user']['UID'].toString();
         mics[micIndex].muted = micMuted.value;
+        if (micMuted.value) {
+          mics[micIndex].speaking = !micMuted.value;
+        }
+        _speakingListeners();
+        _resetEmptyMics();
+
         final User? user = getUserByUid(uid: mics[micIndex].userUid);
 
         if (user != null &&
@@ -690,6 +715,16 @@ class RoomChatController extends GetxController
     onMicUsers.refresh();
     mics.refresh();
     refresh();
+  }
+
+  _resetEmptyMics() {
+    for (var mic in mics) {
+      if (mic.userUid == null) {
+        mic.muted = null;
+        mic.speaking = null;
+        mic.isLockedFromOwner = null;
+      }
+    }
   }
 
   _initMembers(data) {
@@ -841,6 +876,7 @@ class RoomChatController extends GetxController
       // }
     }
     refresh();
+    // if (musicLibraryController.initialized)
     musicLibraryController.sendPlayForNewMember();
   }
 

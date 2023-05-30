@@ -45,4 +45,9 @@ class PrivateMessage {
     data['updated_at'] = updatedAt;
     return data;
   }
+
+  @override
+  String toString() {
+    return 'PrivateMessage(id: $id, senderId: $senderId, chatId: $chatId, type: $type, message: $message, readBySender: $readBySender, readByReciever: $readByReciever, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
 }
