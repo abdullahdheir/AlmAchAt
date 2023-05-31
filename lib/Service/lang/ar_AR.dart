@@ -439,5 +439,7 @@ const Map<String, String> arAR = {
   'roshambo': 'حجرة ورقة',
   'lucky numbers': 'ارقام الحظ',
   'music': 'موسيقى',
-  'photo': 'صورة'
+  'photo': 'صورة',
+  'sorry': 'عذراً',
+  'only_on_mic_users_run_music': 'يجب أن تكون على المايك لتشغيل الموسيقى',
 };
