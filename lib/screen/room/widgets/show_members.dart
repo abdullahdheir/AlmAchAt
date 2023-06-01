@@ -7,7 +7,67 @@ import '../../../Service/Config/widgets.dart';
 import '../controller/room_chat_controller.dart';
 import 'members_list.dart';
 
-showMembers(BuildContext context, RoomChatController chatController) {
+showAdminMembers(BuildContext context, RoomChatController chatController) {
+  showModalBottomSheet(
+      isScrollControlled: true,
+      backgroundColor: Colors.black.withOpacity(0.9),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(15), topRight: Radius.circular(15))),
+      context: context,
+      builder: (context) {
+        return SizedBox(
+          height: Get.height / 1.4,
+          child: Column(
+            children: [
+              const SizedBox(
+                height: 5,
+              ),
+              Container(
+                width: Get.width / 4,
+                height: 10,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    color: Colors.white24),
+              ),
+              const SizedBox(
+                height: 15,
+              ),
+              TabBar(
+                  controller: chatController.tabController,
+                  dividerColor: Colors.transparent,
+                  tabs: [
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(
+                    //       vertical: 15, horizontal: 8),
+                    //   child: Text('Users'.tr),
+                    // ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 15, horizontal: 8),
+                      child: Text('Admins'.tr),
+                    ),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(
+                    //       vertical: 15, horizontal: 8),
+                    //   child: Text('Room'.tr),
+                    // ),
+                  ]),
+              Flexible(
+                child: TabBarView(
+                    controller: chatController.tabController,
+                    children: [
+                      // MembersList(type: 'users'),
+                      MembersList(type: 'admin'),
+                      //const RoomDetalis(),
+                    ]),
+              )
+            ],
+          ),
+        );
+      });
+}
+showUserMembers(BuildContext context, RoomChatController chatController) {
   showModalBottomSheet(
       isScrollControlled: true,
       backgroundColor: Colors.black.withOpacity(0.9),
@@ -42,24 +102,74 @@ showMembers(BuildContext context, RoomChatController chatController) {
                           vertical: 15, horizontal: 8),
                       child: Text('Users'.tr),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 15, horizontal: 8),
-                      child: Text('Admins'.tr),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 15, horizontal: 8),
-                      child: Text('Room'.tr),
-                    ),
+
                   ]),
               Flexible(
                 child: TabBarView(
                     controller: chatController.tabController,
                     children: [
                       MembersList(type: 'users'),
+
+                    ]),
+              )
+            ],
+          ),
+        );
+      });
+}
+showMembers(BuildContext context, RoomChatController chatController) {
+  showModalBottomSheet(
+      isScrollControlled: true,
+      backgroundColor: Colors.black.withOpacity(0.9),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(15), topRight: Radius.circular(15))),
+      context: context,
+      builder: (context) {
+        return SizedBox(
+          height: Get.height / 1.4,
+          child: Column(
+            children: [
+              const SizedBox(
+                height: 5,
+              ),
+              Container(
+                width: Get.width / 4,
+                height: 10,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    color: Colors.white24),
+              ),
+              const SizedBox(
+                height: 15,
+              ),
+              TabBar(
+                  controller: chatController.tabController,
+                  dividerColor: Colors.transparent,
+                  tabs: [
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(
+                    //       vertical: 15, horizontal: 8),
+                    //   child: Text('Users'.tr),
+                    // ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 15, horizontal: 8),
+                      child: Text('Admins'.tr),
+                    ),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(
+                    //       vertical: 15, horizontal: 8),
+                    //   child: Text('Room'.tr),
+                    // ),
+                  ]),
+              Flexible(
+                child: TabBarView(
+                    controller: chatController.tabController,
+                    children: [
+                     // MembersList(type: 'users'),
                       MembersList(type: 'admin'),
-                      const RoomDetalis(),
+                      //const RoomDetalis(),
                     ]),
               )
             ],

@@ -15,8 +15,8 @@ class HomeController extends GetxController with GetSingleTickerProviderStateMix
   final roomRepository = sl<RoomRepository>();
   late TabController tabController;
   int j =0;
-  List<Color> btnColors = [const Color(0xffFF23B0),
-    const Color(0xffee7dc5)];
+  List<Color> btnColors = [const Color(0xcd7a05f8),
+    const Color(0xcda357f5)];
 
   // final Rx<InternetConnectionStatus> connectionStatus =
   //     (InternetConnectionStatus.connected).obs;
@@ -34,14 +34,14 @@ class HomeController extends GetxController with GetSingleTickerProviderStateMix
   btnColorSelect(int i){
     if(i ==0){
       j=0;
-      btnColors[0] = const Color(0xffFF23B0);
-      btnColors[1] = const Color(0xffee7dc5);
+      btnColors[0] = const Color(0xcd7a05f8);
+      btnColors[1] = const Color(0xcda357f5);
       update();
     }
     else{
       j =1;
-      btnColors[1] = const Color(0xffFF23B0);
-      btnColors[0] = const Color(0xffee7dc5);
+      btnColors[1] = const Color(0xcd7a05f8);
+      btnColors[0] = const Color(0xcda357f5);
       update();
     }
   }

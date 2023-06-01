@@ -14,6 +14,7 @@ class Follow extends GetView<PartyController> {
     return Obx(
       () => Column(
         children: [
+
           SizedBox(
             height: MediaQuery.of(context).size.height - 345,
             child: controller.isLoadingFollowingRooms

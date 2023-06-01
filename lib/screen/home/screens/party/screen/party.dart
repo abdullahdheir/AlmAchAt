@@ -17,7 +17,7 @@ class Party extends GetView<PartyController> {
       () => SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 50,),
+            const SizedBox(height: 30,),
             //const RoomTypeWidget(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10),

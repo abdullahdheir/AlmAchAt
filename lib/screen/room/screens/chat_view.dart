@@ -119,37 +119,37 @@ class _RoomChatViewState extends State<RoomChatView> {
                                 opacity: 0.5)),
                     child: Scaffold(
                       resizeToAvoidBottomInset: true,
-                      floatingActionButtonLocation:
-                          FloatingActionButtonLocation.endFloat,
-                      floatingActionButton:
-                          MediaQuery.of(context).viewInsets.bottom == 0
-                              ? GestureDetector(
-                                  onTap: () {
-                                    controller.disabledGifs.value =
-                                        !controller.disabledGifs.value;
-                                    controller.update();
-                                  },
-                                  child: Container(
-                                      margin: const EdgeInsets.only(bottom: 70),
-                                      height: 40,
-                                      width: 40,
-                                      decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Colors.black45,
-                                          border: Border.all(
-                                              width: 1,
-                                              color:
-                                                  controller.disabledGifs.value
-                                                      ? Colors.white
-                                                      : Colors.white30)),
-                                      child: Center(
-                                          child: Icon(
-                                        FontAwesomeIcons.wandMagicSparkles,
-                                        color: Colors.white,
-                                        size: 18,
-                                      ))),
-                                )
-                              : const SizedBox(),
+                      // floatingActionButtonLocation:
+                      //     FloatingActionButtonLocation.endFloat,
+                      // floatingActionButton:
+                      //     MediaQuery.of(context).viewInsets.bottom == 0
+                      //         ? GestureDetector(
+                      //             onTap: () {
+                      //               controller.disabledGifs.value =
+                      //                   !controller.disabledGifs.value;
+                      //               controller.update();
+                      //             },
+                      //             child: Container(
+                      //                 margin: const EdgeInsets.only(bottom: 70),
+                      //                 height: 40,
+                      //                 width: 40,
+                      //                 decoration: BoxDecoration(
+                      //                     shape: BoxShape.circle,
+                      //                     color: Colors.black45,
+                      //                     border: Border.all(
+                      //                         width: 1,
+                      //                         color:
+                      //                             controller.disabledGifs.value
+                      //                                 ? Colors.white
+                      //                                 : Colors.white30)),
+                      //                 child: Center(
+                      //                     child: Icon(
+                      //                   FontAwesomeIcons.wandMagicSparkles,
+                      //                   color: Colors.white,
+                      //                   size: 18,
+                      //                 ))),
+                      //           )
+                      //         : const SizedBox(),
                       backgroundColor: Colors.transparent,
                       appBar: const PreferredSize(
                           preferredSize: Size.fromHeight(120),
@@ -166,48 +166,48 @@ class _RoomChatViewState extends State<RoomChatView> {
                               height: MediaQuery.of(context).size.height,
                               child: Stack(
                                 children: [
-                                  Positioned(
-                                      left: 0,
-                                      top: 35,
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          //^ show memebers in chat
-                                          showMembers(context, controller);
-                                        },
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 5, vertical: 5),
-                                          decoration: BoxDecoration(
-                                              color:
-                                                  Colors.black.withOpacity(0.7),
-                                              borderRadius:
-                                                  const BorderRadius.only(
-                                                      topRight:
-                                                          Radius.circular(30),
-                                                      bottomRight:
-                                                          Radius.circular(30)),
-                                              border: Border.all(
-                                                  width: 1,
-                                                  color: Colors.white)),
-                                          child: Row(children: [
-                                            const SizedBox(
-                                              width: 5,
-                                            ),
-                                            Text(
-                                                '${controller.room.value?.members?.length}',
-                                                style: const TextStyle(
-                                                    color: Colors.white)),
-                                            const SizedBox(
-                                              width: 5,
-                                            ),
-                                            const Icon(
-                                              CupertinoIcons.person_2,
-                                              color: Colors.white,
-                                              size: 15,
-                                            ),
-                                          ]),
-                                        ),
-                                      )),
+                                  // Positioned(
+                                  //     left: 0,
+                                  //     top: 35,
+                                  //     child: GestureDetector(
+                                  //       onTap: () {
+                                  //         //^ show memebers in chat
+                                  //      //  showMembers(context, controller);
+                                  //       },
+                                  //       child: Container(
+                                  //         padding: const EdgeInsets.symmetric(
+                                  //             horizontal: 5, vertical: 5),
+                                  //         decoration: BoxDecoration(
+                                  //             color:
+                                  //                 Colors.black.withOpacity(0.7),
+                                  //             borderRadius:
+                                  //                 const BorderRadius.only(
+                                  //                     topRight:
+                                  //                         Radius.circular(30),
+                                  //                     bottomRight:
+                                  //                         Radius.circular(30)),
+                                  //             border: Border.all(
+                                  //                 width: 1,
+                                  //                 color: Colors.white)),
+                                  //         child: Row(children: [
+                                  //           const SizedBox(
+                                  //             width: 5,
+                                  //           ),
+                                  //           Text(
+                                  //               '${controller.room.value?.members?.length}',
+                                  //               style: const TextStyle(
+                                  //                   color: Colors.white)),
+                                  //           const SizedBox(
+                                  //             width: 5,
+                                  //           ),
+                                  //           const Icon(
+                                  //             CupertinoIcons.person_2,
+                                  //             color: Colors.white,
+                                  //             size: 15,
+                                  //           ),
+                                  //         ]),
+                                  //       ),
+                                  //     )),
                                   Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
@@ -309,8 +309,7 @@ class _RoomChatViewState extends State<RoomChatView> {
       ),
     );
   }
-
-  _micSeat(context, index) {
+_micSeat(context, index) {
     User? user = controller.getUserByUid(uid: controller.mics[index].userUid);
 
     return GestureDetector(
@@ -399,42 +398,47 @@ class _RoomChatViewState extends State<RoomChatView> {
 _clearButton() {
   return controller.showEditBox
       ? const SizedBox()
-      : Row(
+      : Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: Row(
     mainAxisAlignment: MainAxisAlignment.start,
     children: [
-      IconButton(onPressed: (){
-        controller.messages.clear();
+        InkWell(onTap: (){
+          controller.messages.clear();
 
-      }, icon: Icon(
-        Icons.delete_rounded,
-        size: 20,
-        color: Colors.white,
-      ),
-      ),
-      Text('حائط التعليقات',
-        style: TextStyle(
-            color: Colors.white,
-            fontSize: 16
-        ),),
-      SizedBox(width: 4,),
-      Expanded(
-        flex: 2,
-        child: Divider(
-          color: Colors.white,
-          thickness: 2,
-          height:1,
+        }, child: Container(
+          margin: EdgeInsets.only(bottom: 10),
+          child: Image.asset('assets/rooms/delete_icon.gif',
+                    width: 30,
+                    height:30 ,
+          ),
+        )
         ),
-      ),
-      IconButton(onPressed: (){
+        Text('Comments wall'.tr,
+          style: TextStyle(
+              color: Colors.white,
+              fontSize: 14
+          ),),
+        SizedBox(width: 9,),
+        Container(
+          width: 150,
+          child: Divider(
+            color: Colors.white,
+            thickness: 1,
+            height:1,
+          ),
+        ),
+        IconButton(onPressed: (){
 
-      }, icon: Icon(
-        Icons.arrow_downward,
-        size: 20,
-        color: Colors.white,
-      ),
-      ),
+        }, icon: Icon(
+          Icons.arrow_downward,
+          size: 18,
+          color: Colors.white,
+        ),
+        ),
     ],
-  ) ;
+  ),
+      ) ;
 }
 
   // _clearButton() {

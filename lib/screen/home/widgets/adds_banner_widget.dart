@@ -7,23 +7,26 @@ import 'package:get/get.dart';
 Widget addsBanner() {
   PartyController partyController = Get.find<PartyController>();
   return partyController.allAddsBanner.isNotEmpty
-      ? CarouselSlider.builder(
-          itemCount: partyController.allAddsBanner.length,
-          itemBuilder: (BuildContext context, int index, int pageViewIndex) =>
-              SizedBox(
-                  width: Get.width,
-                  child: GestureDetector(
-                    onTap: () async => await partyController.bannerActions(
-                        banner: partyController.allAddsBanner[index]),
-                    child: MyImage(
-                      path: partyController.allAddsBanner[index]!.image!,
-                      fit: BoxFit.cover,
-                    ),
-                  )),
-          options: CarouselOptions(
-            viewportFraction: 1,
-            autoPlay: true,
+      ? Container(
+        height: 180,
+        child: CarouselSlider.builder(
+            itemCount: partyController.allAddsBanner.length,
+            itemBuilder: (BuildContext context, int index, int pageViewIndex) =>
+                SizedBox(
+                    width: Get.width,
+                    child: GestureDetector(
+                      onTap: () async => await partyController.bannerActions(
+                          banner: partyController.allAddsBanner[index]),
+                      child: MyImage(
+                        path: partyController.allAddsBanner[index]!.image!,
+                        fit: BoxFit.cover,
+                      ),
+                    )),
+            options: CarouselOptions(
+              viewportFraction: 1,
+              autoPlay: true,
+            ),
           ),
-        )
+      )
       : const SizedBox();
 }

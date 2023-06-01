@@ -45,6 +45,7 @@ class MyImage extends StatelessWidget {
             !asset
                 ? defaultPath ?? 'assets/images/charctars/Group_1321317292.png'
                 : 'assets/images/charctars/Group_1321317292.png',
+
           );
         },
         progressIndicatorBuilder: (context, url, progress) => Center(

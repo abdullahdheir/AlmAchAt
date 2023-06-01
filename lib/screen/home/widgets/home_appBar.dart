@@ -31,30 +31,24 @@ homeAppBar(BuildContext context, User user) {
             child: Stack(
           clipBehavior: Clip.none,
           children: [
-            //SizedBox(width: MediaQuery.of(context).size.width, child: addsBanner()),
-
-            Column(
-              children: [
-                const SizedBox(height: 50,),
-                SizedBox(width: MediaQuery.of(context).size.width,
-                    child: Image.asset('assets/images/unt.png',
-                      width: double.infinity,
-                      fit: BoxFit.fill,
-                    )),
-              ],
+            Positioned(
+              top: 120,
+              child: SizedBox(
+                  width: MediaQuery.of(context).size.width, child: addsBanner()),
             ),
-            // IgnorePointer(
-            //   ignoring: true,
-            //   child: Container(
-            //     decoration: const BoxDecoration(
-            //       gradient: LinearGradient(
-            //         begin: Alignment.topCenter,
-            //         end: Alignment.bottomCenter,
-            //         colors: [Colors.black45, Colors.black38, Colors.black12],
-            //       ),
-            //     ),
-            //   ),
+
+            // Column(
+            //   children: [
+            //     const SizedBox(height: 50,),
+            //     SizedBox(width: MediaQuery.of(context).size.width,
+            //         child: Image.asset('assets/images/unt.png',
+            //           width: double.infinity,
+            //           fit: BoxFit.fill,
+            //         )),
+            //   ],
             // ),
+
+
             SizedBox(width: MediaQuery.of(context).size.width,
                 child: Container(
                   width: double.infinity,
@@ -87,6 +81,18 @@ homeAppBar(BuildContext context, User user) {
                         bottomRight: Radius.circular(15)),
                   ),
                 )),
+            // IgnorePointer(
+            //   ignoring: true,
+            //   child: Container(
+            //     decoration: const BoxDecoration(
+            //       gradient: LinearGradient(
+            //         begin: Alignment.topCenter,
+            //         end: Alignment.bottomCenter,
+            //         colors: [Colors.black45, Colors.black38, Colors.black12],
+            //       ),
+            //     ),
+            //   ),
+            // ),
 
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,7 +141,42 @@ homeAppBar(BuildContext context, User user) {
                     UserBadges(user: user),
                   ],
                 ),
+                GetBuilder<HomeController>(
+                  builder: (homeController){
+                    return Column(
+                      children: [
+                        const SizedBox(height: 40,),
+                        CustomButton(txt:'live'.tr,
+                          onTap: (){
+                            //Get.to(()=>const Party());
+
+                            homeController.btnColorSelect(0);
+                            homeController.tabController.index=0;
+
+                          },
+                          btnColor: homeController.btnColors[0],
+                        ),
+                        const SizedBox(height: 5,),
+                        CustomButton(txt:'following'.tr,
+
+                          onTap: (){
+                            //Get.to(()=>const Follow());
+
+                            homeController.btnColorSelect(1);
+                            homeController.tabController.index=1;
+                          },
+                          btnColor: homeController.btnColors[1],
+                        ),
+
+                      ],
+                    );
+                  },
+                ),
                 const Spacer(),
+                Container(
+                    height: 62,
+                    margin:const  EdgeInsets.only(top: 40,left: 10),
+                    child: const VerticalDivider(thickness: 1,width: 1,)),
                 Container(
                   height: 90,
                   margin: const EdgeInsets.symmetric(vertical: 20),
@@ -146,6 +187,7 @@ homeAppBar(BuildContext context, User user) {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
+
                           Flexible(
                             child: InkWell(
                               onTap: () {
@@ -227,6 +269,8 @@ homeAppBar(BuildContext context, User user) {
                               ),
                             ),
                           ),
+
+
                         ],
                       ),
                     ),
@@ -235,40 +279,40 @@ homeAppBar(BuildContext context, User user) {
               ],
             ),
             const Positioned(
-                top: 260,
+                top: 275,
                 child: RoomTypeWidget()),
-            Positioned(
-                top: 140,
-                child: GetBuilder<HomeController>(
-                  builder: (homeController){
-                    return Row(
-                      children: [
-
-                        CustomButton(txt:'live'.tr,
-                          onTap: (){
-                            //Get.to(()=>const Party());
-
-                            homeController.btnColorSelect(0);
-                            homeController.tabController.index=0;
-
-                          },
-                          btnColor: homeController.btnColors[0],
-                        ),
-                        CustomButton(txt:'following'.tr,
-
-                          onTap: (){
-                            //Get.to(()=>const Follow());
-
-                            homeController.btnColorSelect(1);
-                            homeController.tabController.index=1;
-                          },
-                          btnColor: homeController.btnColors[1],
-                        ),
-
-                      ],
-                    );
-                  },
-                )),
+            // Positioned(
+            //     top: 140,
+            //     child: GetBuilder<HomeController>(
+            //       builder: (homeController){
+            //         return Row(
+            //           children: [
+            //
+            //             CustomButton(txt:'live'.tr,
+            //               onTap: (){
+            //                 //Get.to(()=>const Party());
+            //
+            //                 homeController.btnColorSelect(0);
+            //                 homeController.tabController.index=0;
+            //
+            //               },
+            //               btnColor: homeController.btnColors[0],
+            //             ),
+            //             CustomButton(txt:'following'.tr,
+            //
+            //               onTap: (){
+            //                 //Get.to(()=>const Follow());
+            //
+            //                 homeController.btnColorSelect(1);
+            //                 homeController.tabController.index=1;
+            //               },
+            //               btnColor: homeController.btnColors[1],
+            //             ),
+            //
+            //           ],
+            //         );
+            //       },
+            //     )),
 
           ],
         )),
@@ -591,17 +635,17 @@ class CustomButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 10),
-        width: 80,
-        height:40,
+        width: 82,
+        height:30,
         alignment: Alignment.center,
         decoration: BoxDecoration(
             color:btnColor,
-            borderRadius: BorderRadius.circular(10)
+            borderRadius: BorderRadius.circular(15)
         ),
         child: Text(txt,
           style: const TextStyle(
               color: Colors.white,
-              fontSize: 17,
+              fontSize: 14,
               fontWeight: FontWeight.w700
           ),),
       ),
