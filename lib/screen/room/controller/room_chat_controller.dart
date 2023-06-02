@@ -308,7 +308,7 @@ class RoomChatController extends GetxController
   }
 
   initMusicController() async {
-    await Future.delayed(const Duration(milliseconds: 500),
+    await Future.delayed(const Duration(milliseconds: 250),
         () => musicLibraryController = Get.find<MusicLibraryController>());
   }
 
@@ -1057,7 +1057,7 @@ class RoomChatController extends GetxController
   goToRoomFromPublicGift({String? roomUid}) async {
     if (room.value?.uID.toString() != roomUid && roomUid != null) {
       leave();
-      SearchController searchController = SearchController();
+      SearchPageController searchController = SearchPageController();
       await searchController.searchRoomById(roomUid);
     }
   }

@@ -19,9 +19,16 @@ class ButtonsView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const ModalScrollButton(),
+          const SizedBox(height: 20,),
           GridView.builder(
               shrinkWrap: true,
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 110, childAspectRatio: 1, crossAxisSpacing: 20, mainAxisSpacing: 20),
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 110,
+                  childAspectRatio: 1,
+                  crossAxisSpacing: 20,
+                  mainAxisSpacing: 10,
+                mainAxisExtent: 100
+              ),
               itemCount: childs.length,
               itemBuilder: (BuildContext ctx, index) {
                 return childs[index];

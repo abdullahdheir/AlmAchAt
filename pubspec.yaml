@@ -94,10 +94,10 @@ dev_dependencies:
     sdk: flutter
   
 dependency_overrides:
-  flutter_webrtc:
-    git:
-      url: https://github.com/ahmadjalaraby/flutter-webrtc.git
-      ref: main
+  # flutter_webrtc:
+  #   git:
+  #     url: https://github.com/ahmadjalaraby/flutter-webrtc.git
+  #     ref: main
   wakelock_windows:
     git:
       url: https://github.com/timsneath/wakelock

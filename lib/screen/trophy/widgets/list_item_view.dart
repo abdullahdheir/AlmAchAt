@@ -81,8 +81,8 @@ class ListItemView extends GetView<TrophyController> {
                                 diamonds: list[index].totalDiamonds,
                                 onPressed: () {
                                   log('go to room');
-                                  SearchController searchController =
-                                      SearchController();
+                                  SearchPageController searchController =
+                                  SearchPageController();
                                   searchController.searchRoomById(
                                       list[index]?.uID?.toString() ?? '0');
                                 },

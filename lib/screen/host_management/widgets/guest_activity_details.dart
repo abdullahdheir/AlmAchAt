@@ -193,10 +193,10 @@ class HostActivity extends GetView<HostsListController> {
                 onTap: () {
                   if(host?.user == null) return;
                   Clipboard.setData(
-                      ClipboardData(text: host!.user!.uID!.toString()));
+                      ClipboardData(text: host?.user?.uID.toString()??''));
                   Utils.openSnackBar(
                       title: 'copied'.tr,
-                      message: host.user?.uID.toString() ?? '');
+                      message: host?.user?.uID.toString() ?? '');
                 },
                 child: Material(
                   color: Colors.transparent,

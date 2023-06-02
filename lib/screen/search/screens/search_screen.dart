@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 import '../../../widgets/my_elevated_btn.dart';
 import '../widgets/search_room_result_item.dart';
 
-class SearchResultsScreen extends GetView<SearchController> {
+class SearchResultsScreen extends GetView<SearchPageController> {
   const SearchResultsScreen({Key? key}) : super(key: key);
 
   @override

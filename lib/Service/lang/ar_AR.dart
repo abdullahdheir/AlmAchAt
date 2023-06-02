@@ -442,4 +442,6 @@ const Map<String, String> arAR = {
   'photo': 'صورة',
   'sorry': 'عذراً',
   'only_on_mic_users_run_music': 'يجب أن تكون على المايك لتشغيل الموسيقى',
+  'Comments wall':'حائط التعليقات',
+  'Support record':'سجل الدعم'
 };

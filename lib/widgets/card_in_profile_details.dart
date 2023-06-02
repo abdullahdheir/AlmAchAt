@@ -148,7 +148,7 @@ class CardInProfileDetails extends StatelessWidget {
                 arguments: userItems?[index]?.id);
           }
         } else {
-          SearchController searchController = SearchController();
+          SearchPageController searchController = SearchPageController();
           searchController
               .searchRoomById(roomsItems?[index]?.uID?.toString() ?? '0');
         }

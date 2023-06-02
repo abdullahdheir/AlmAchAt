@@ -105,7 +105,7 @@ class PartyController extends GetxController {
   bannerActions({required AddsBanner? banner}) async {
     if (banner?.type == 'room') {
       log('click room banner');
-      SearchController searchController = SearchController();
+      SearchPageController searchController = SearchPageController();
       await searchController.searchRoomById(banner!.data.toString());
     } else {
       log('click on url');
