@@ -79,6 +79,8 @@ class BaseDataSource {
       }
       return data;
     } on DioError catch (e) {
+      log(e.message);
+      log(e.response?.statusCode);
       if (e.response == null) {
         throw NetworkException();
       }
