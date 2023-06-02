@@ -191,6 +191,7 @@ class HostActivity extends GetView<HostsListController> {
               alignment: Alignment.center,
               child: GestureDetector(
                 onTap: () {
+                  if(host?.user == null) return;
                   Clipboard.setData(
                       ClipboardData(text: host?.user?.uID.toString()??''));
                   Utils.openSnackBar(

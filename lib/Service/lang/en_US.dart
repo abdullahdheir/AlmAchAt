@@ -435,5 +435,7 @@ const Map<String, String> enUS = {
   'roshambo': 'Roshambo',
   'lucky numbers': 'Lcuk Numbers',
   'photo': 'photo',
-  'music': 'music'
+  'music': 'music',
+  'sorry': 'Sorry',
+  'only_on_mic_users_run_music': 'Must be on mic to play music!'
 };

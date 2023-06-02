@@ -4,7 +4,7 @@ import 'package:alma_chat/screen/search/screens/no_search_results_screen.dart';
 import 'package:alma_chat/screen/search/widgets/app_bar.dart';
 import 'package:alma_chat/screen/search/widgets/search_user_result_item.dart';
 import 'package:alma_chat/screen/search/widgets/search_text_field.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide SearchController;
 import 'package:get/get.dart';
 
 import '../../../widgets/my_elevated_btn.dart';

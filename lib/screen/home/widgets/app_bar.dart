@@ -24,7 +24,8 @@ class MyAppBar extends GetView<AppController> {
 
   // Country country = Country.fromJson(jsonDecode(StorageController().country));
 
-  const MyAppBar({required this.height, required this.sizedBox, Key? key}) : super(key: key);
+  const MyAppBar({required this.height, required this.sizedBox, Key? key})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +80,8 @@ class MyAppBar extends GetView<AppController> {
                       children: [
                         GestureDetector(
                           onTap: () async {
-                            BottomController bottomController = Get.find<BottomController>();
+                            BottomController bottomController =
+                                Get.find<BottomController>();
                             bottomController.selectedIndex.value = 4;
                           },
                           child: ProfileImageWithGifFrame(
@@ -170,7 +172,8 @@ class MyAppBar extends GetView<AppController> {
                                               fit: BoxFit.fill,
                                               scale: 0.5,
                                               image: MyImage(
-                                                path: '${controller.user?.country?.flag}',
+                                                path:
+                                                    '${controller.user?.country?.flag}',
                                               ).myImageProvider(),
                                             )),
                                       ),
@@ -231,8 +234,11 @@ class MyAppBar extends GetView<AppController> {
                                   children: [
                                     Image.asset(
                                       'assets/mic-trophy/support.gif',
-                                      width: MediaQuery.of(context).size.width / 10.4,
-                                      height: MediaQuery.of(context).size.width / 10.4,
+                                      width: MediaQuery.of(context).size.width /
+                                          10.4,
+                                      height:
+                                          MediaQuery.of(context).size.width /
+                                              10.4,
                                     ),
                                     // SizedBox(
                                     //   height:
@@ -272,11 +278,17 @@ class MyAppBar extends GetView<AppController> {
                                     children: [
                                       Image.asset(
                                         'assets/mic-trophy/كأس.gif',
-                                        width: MediaQuery.of(context).size.width / 10.4,
-                                        height: MediaQuery.of(context).size.width / 10.4,
+                                        width:
+                                            MediaQuery.of(context).size.width /
+                                                10.4,
+                                        height:
+                                            MediaQuery.of(context).size.width /
+                                                10.4,
                                       ),
                                       SizedBox(
-                                        height: MediaQuery.of(context).size.width / 40,
+                                        height:
+                                            MediaQuery.of(context).size.width /
+                                                40,
                                       ),
                                       Text(
                                         'trophy'.tr,
@@ -295,12 +307,14 @@ class MyAppBar extends GetView<AppController> {
                                 child: InkWell(
                                   onTap: () async {
                                     var controller = Get.find<HomeController>();
-                                    final partyController = Get.find<PartyController>();
+                                    final partyController =
+                                        Get.find<PartyController>();
                                     if (controller.hasRoom.value) {
                                       // partyController.selectedRoom.value =
                                       // controller.myRoom.value;
                                       // Get.toNamed(AppRoute.ROOM_CHAT);
-                                      await partyController.joinToRoom(room: controller.myRoom.value);
+                                      await partyController.joinToRoom(
+                                          room: controller.myRoom.value);
                                     } else {
                                       Get.toNamed(AppRoute.CREATE_ROOM);
                                     }
@@ -309,11 +323,17 @@ class MyAppBar extends GetView<AppController> {
                                     children: [
                                       Image.asset(
                                         'assets/mic-trophy/mic.gif',
-                                        width: MediaQuery.of(context).size.width / 10.4,
-                                        height: MediaQuery.of(context).size.width / 10.4,
+                                        width:
+                                            MediaQuery.of(context).size.width /
+                                                10.4,
+                                        height:
+                                            MediaQuery.of(context).size.width /
+                                                10.4,
                                       ),
                                       SizedBox(
-                                        height: MediaQuery.of(context).size.width / 40,
+                                        height:
+                                            MediaQuery.of(context).size.width /
+                                                40,
                                       ),
                                       Text(
                                         'room'.tr,

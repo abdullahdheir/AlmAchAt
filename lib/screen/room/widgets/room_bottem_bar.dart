@@ -114,6 +114,22 @@ class RoomBottomBar extends StatelessWidget {
   }
 
   _showMusicMenu() {
+    log("Is in mic: ${controller.onMic}");
+    if (!controller.onMic) {
+      // Get.showSnackbar(GetSnackBar(
+      //   message: 'only_on_mic_users_run_music'.tr,
+      // ));
+      Get.snackbar(
+        'sorry'.tr,
+        'only_on_mic_users_run_music'.tr,
+        snackPosition: SnackPosition.TOP,
+        borderRadius: 8.0,
+        backgroundColor: Colors.black.withOpacity(0.7),
+        colorText: Colors.white,
+        duration: const Duration(seconds: 2),
+      );
+      return;
+    }
     return Get.dialog(const MusicLibrary());
   }
 
@@ -340,11 +356,13 @@ class RoomBottomBar extends StatelessWidget {
             controller.muteMic();
           }
         },
-        child: Icon(
-          controller.micMuted.value
-              ? CupertinoIcons.mic_slash_fill
-              : CupertinoIcons.mic_fill,
-          color: Colors.white70,
+        child: Obx(
+          () => Icon(
+            controller.micMuted.value
+                ? CupertinoIcons.mic_slash_fill
+                : CupertinoIcons.mic_fill,
+            color: Colors.white70,
+          ),
         ));
   }
 

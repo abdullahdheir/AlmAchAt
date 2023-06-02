@@ -1,5 +1,5 @@
 import 'package:alma_chat/screen/search/controller/search_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide SearchController;
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 

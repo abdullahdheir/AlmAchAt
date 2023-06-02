@@ -2,9 +2,9 @@ import 'package:alma_chat/Service/Config/urls.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../Model/music.dart';
@@ -21,8 +21,8 @@ class MusicLibraryController extends GetxController {
   final RxBool _loading = true.obs;
   final RxDouble _uploadProgress = 0.0.obs;
   AudioPlayer player = AudioPlayer();
-  final Rxn<Music> _playingNow = Rxn();
-
+  Rxn<Music> _playingNow = Rxn();
+  final RxString _musicUrl = ''.obs;
   double get uploadProgress => _uploadProgress.value;
   bool get loading => _loading.value;
   Music? get playingNow => _playingNow.value;
@@ -32,49 +32,65 @@ class MusicLibraryController extends GetxController {
     fetchMusic();
     appController.client.on('play_music', onMusicEvent);
     appController.client.on('playPause', onPlayPause);
-    player.onPlayerComplete.listen((event) {
-      _playingNow.value = null;
-      for (Music item in music) {
-        item.playing = false;
-      }
-      update();
-    });
 
     super.onInit();
   }
 
   @override
-  Future<void> onClose() async {
-    super.onClose();
-    await player.stop();
-    await player.dispose();
+  void onClose() {
+    // player.stop();
+    player.dispose();
     appController.client.off('play_music');
     appController.client.off('playPause');
     log('============= music player disposed============');
     super.onClose();
   }
 
-  onMusicEvent(data) async {
+  void onMusicEvent(data) async {
     log('================music================');
+    log(data);
     if (data['music'] != null) {
       Music song = Music.fromJson(data['music']);
       String url = '$STORAGE_URL${data["music"]["music"]}';
-      if (song.id == _playingNow.value?.id) return;
-      _playingNow.value = song;
-      _playingNow.value?.playing = true;
-      final index = music.indexWhere((element) => element.id == song.id);
-      if (index != -1) {
-        music[index].playing = true;
+      log("Check if: ${song.id == _playingNow.value?.id}");
+      if (song.id == _playingNow.value?.id) {
+        log("Check if player is playing: ${_playingNow.value?.playing}");
+        // if (_playingNow.value?.playing == true) {
+        //   return;
+        // }
+        _playingNow.value?.playing = true;
+        final index = music.indexWhere((element) => element.id == song.id);
+        if (index != -1) {
+          music[index].playing = true;
+        }
+        refresh();
+        await player.play();
+      } else {
+        _playingNow.value = song;
+        _playingNow.value?.playing = true;
+        final index = music.indexWhere((element) => element.id == song.id);
+        if (index != -1) {
+          music[index].playing = true;
+        }
+        refresh();
+        log("Music Url: $url");
+        _musicUrl.value = url;
+        try {
+          await player.setUrl(
+            url,
+            initialPosition: Duration(milliseconds: data['position'] ?? 0),
+          );
+          await player.pause();
+          await player.play();
+        } on PlayerInterruptedException catch (_, stacktrace) {
+          log(stacktrace);
+          player.dispose();
+        }
       }
-      refresh();
-      await player.stop();
-      await player.play(UrlSource(url),
-          mode: PlayerMode.mediaPlayer,
-          position: Duration(milliseconds: data['position'] ?? 0));
     }
   }
 
-  pickMp3() async {
+  void pickMp3() async {
     if (!await Permission.storage.status.isGranted) {
       await Permission.storage.request();
     }
@@ -108,69 +124,87 @@ class MusicLibraryController extends GetxController {
     }
   }
 
-  pause() async {
-    appController.client.emit('playPause', {
-      'room_uid': roomChatController.room.value?.uID.toString(),
-      'type': 'pause'
-    });
-    await Future.delayed(const Duration(milliseconds: 600));
+  void pause() async {
+    appController.client.emit(
+      'playPause',
+      {
+        'room_uid': roomChatController.room.value?.uID.toString(),
+        'type': 'pause',
+      },
+    );
+    await Future.delayed(const Duration(milliseconds: 100));
   }
 
-  play() {
-    appController.client.emit('playPause', {
-      'room_uid': roomChatController.room.value?.uID.toString(),
-      'type': 'play'
-    });
+  void play() {
+    appController.client.emit(
+      'playPause',
+      {
+        'room_uid': roomChatController.room.value?.uID.toString(),
+        'type': 'play',
+      },
+    );
   }
 
-  fetchMusic() async {
+  void fetchMusic() async {
     _loading.value = true;
     refresh();
     final result = await repository.music();
-    result.fold((l) {
-      music.value = l;
-      music.refresh();
-    },
-        (r) => Get.showSnackbar(GetSnackBar(
-              message: r.message,
-            )));
+    result.fold(
+      (l) {
+        music.value = l;
+        music.refresh();
+      },
+      (r) => Get.showSnackbar(GetSnackBar(
+        message: r.message,
+      )),
+    );
     _loading.value = false;
     refresh();
   }
 
-  onUploadProgress(int count, int total) {
+  void onUploadProgress(int count, int total) {
     _uploadProgress.value = (count * 100) / total;
     refresh();
   }
 
-  playMusic(int id) async {
-    if (player.state == PlayerState.stopped || id != playingNow?.id) {
-      appController.client.emit('play_music', {
-        'music_id': id,
-        'room_uid': roomChatController.room.value?.uID.toString()
-      });
-    } else if (player.state == PlayerState.paused) {
+  void playMusic(int id) async {
+    if (!player.playing || id != playingNow?.id) {
+      appController.client.emit(
+        'play_music',
+        {
+          'music_id': id,
+          'room_uid': roomChatController.room.value?.uID.toString(),
+          'position': player.position.inMilliseconds,
+        },
+      );
+    } else if (_musicUrl.value.isNotEmpty) {
       play();
     }
   }
 
-  sendPlayForNewMember() async {
+  void sendPlayForNewMember() async {
     if (playingNow != null) {
-      final position = await player.getCurrentPosition();
-      appController.client.emit('play_music', {
-        'music_id': playingNow?.id,
-        'room_uid': roomChatController.room.value?.uID.toString(),
-        'position': position?.inMilliseconds,
-      });
+      if (!player.playing) return;
+      final position = player.position;
+      appController.client.emit(
+        'play_music',
+        {
+          'music_id': playingNow?.id,
+          'room_uid': roomChatController.room.value?.uID.toString(),
+          'position': position.inMilliseconds,
+          'playing': player.playing,
+        },
+      );
     }
   }
 
-  onPlayPause(data) {
+  void onPlayPause(data) {
+    log("onPlayPause: $data");
     final index = music.indexWhere((element) => element.id == playingNow?.id);
     switch (data['type']) {
       case 'play':
-        if (player.state == PlayerState.paused) {
-          player.resume();
+        if (!player.playing) {
+          player.pause();
           if (index != -1) {
             music[index].playing = true;
             _playingNow.value?.playing = true;
@@ -178,7 +212,7 @@ class MusicLibraryController extends GetxController {
         }
         break;
       case 'pause':
-        if (player.state == PlayerState.playing) {
+        if (player.playing) {
           player.pause();
           if (index != -1) {
             music[index].playing = false;
@@ -187,9 +221,10 @@ class MusicLibraryController extends GetxController {
         }
         break;
       case 'stop':
-        if (player.state == PlayerState.playing ||
-            player.state == PlayerState.paused) {
+        if (player.playing || !player.playing) {
           player.stop();
+          player = AudioPlayer();
+          _playingNow.value?.id = null;
           if (index != -1) {
             _playingNow.value?.playing = false;
             music[index].playing = false;
@@ -201,7 +236,7 @@ class MusicLibraryController extends GetxController {
     refresh();
   }
 
-  canPlay() {
+  bool canPlay() {
     final member = roomChatController.room.value?.members
         ?.firstWhere((element) => element.id == appController.user?.id);
     if (member?.role == 'admin' || member?.role == 'owner') {
@@ -211,8 +246,7 @@ class MusicLibraryController extends GetxController {
   }
 
   Future<String> playDurationInfo() async {
-    Duration? currentDuration = await player.getCurrentPosition();
-    currentDuration.toString();
+    Duration? currentDuration = player.duration;
     return currentDuration != null ? currentDuration.toString() : '';
   }
 
@@ -224,19 +258,31 @@ class MusicLibraryController extends GetxController {
     hours = int.parse(time[0]);
     minutes = int.parse(time[1]);
     seconds = double.parse(time[2]).toInt();
-    // print(double.parse(time[2]).toInt());
     return Duration(hours: hours, minutes: minutes, seconds: seconds);
   }
 
-  deleteMusic(int? id) async {
+  void deleteMusic(int? id) async {
     if (id == null) return;
     music.removeWhere((element) => element.id == id);
+    _playingNow = Rxn();
     music.refresh();
     refresh();
     final result = await repository.deleteMusic(id);
-    result.fold((l) => log('music item delete $id'), (r) {
-      Utils.showToast(r.message!);
-      fetchMusic();
-    });
+    result.fold(
+      (l) {
+        log('music item delete $id');
+        appController.client.emit(
+          'playPause',
+          {
+            'room_uid': roomChatController.room.value?.uID.toString(),
+            'type': 'stop',
+          },
+        );
+      },
+      (r) {
+        Utils.showToast(r.message!);
+        fetchMusic();
+      },
+    );
   }
 }

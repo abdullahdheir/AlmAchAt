@@ -1,3 +1,4 @@
+import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/screen/user_profile/profile/controller/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,7 @@ import '../controller/bottom_bar_controller.dart';
 
 class BottomBar extends GetView<BottomController> {
   final ProfileController profileController = Get.find<ProfileController>();
+  final AppController appController = Get.find<AppController>();
 
   BottomBar({Key? key}) : super(key: key);
 
@@ -88,7 +90,7 @@ class BottomBar extends GetView<BottomController> {
         InkWell(
           onTap: () => controller.selectedIndex.value = 0,
           child: SizedBox(
-            height: MediaQuery.of(context).size.height / 11,
+            height: MediaQuery.of(context).size.height / 10,
             width: MediaQuery.of(context).size.width / 7,
             child: Column(
               children: [
@@ -227,50 +229,159 @@ class BottomBar extends GetView<BottomController> {
           child: SizedBox(
             height: MediaQuery.of(context).size.height / 10,
             width: MediaQuery.of(context).size.width / 7,
-            child: Column(
+            child: Stack(
               children: [
-                Container(
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(
-                        100,
+                Column(
+                  children: [
+                    Container(
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(
+                            100,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  height: MediaQuery.of(context).size.height / 18.5,
-                  width: MediaQuery.of(context).size.height / 18.5,
-                  child: ClipRect(
-                    child: Image.asset(
-                      "assets/images/messages.png",
-                      width: MediaQuery.of(context).size.height / 18.5,
                       height: MediaQuery.of(context).size.height / 18.5,
-                      fit: BoxFit.fill,
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: Utils.iphoneSize(10, height: true),
-                ),
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      "messages".tr,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 10,
+                      width: MediaQuery.of(context).size.height / 18.5,
+                      child: ClipRect(
+                        child: Image.asset(
+                          "assets/images/messages.png",
+                          width: MediaQuery.of(context).size.height / 18.5,
+                          height: MediaQuery.of(context).size.height / 18.5,
+                          fit: BoxFit.fill,
+                        ),
                       ),
                     ),
-                  ),
+                    SizedBox(
+                      height: Utils.iphoneSize(10, height: true),
+                    ),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          "messages".tr,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
+
+                Obx(
+                  () => controller.noUnreadMessages()
+                      ? const SizedBox()
+                      : Positioned(
+                          top: 0,
+                          right: 0,
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.red,
+                            ),
+                            padding: const EdgeInsets.all(6),
+                            child: Text(
+                              controller
+                                  .getUnreadMessagesCount(), // Replace with the actual count of unread messages
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ),
+                        ),
+                ),
+
+                // GetBuilder<AppController>(
+                //   init: appController,
+                //   builder: (controller) {
+                //     log("Update this controller:");
+                //     if (controller.unreadMessagesCount != null) {
+                //       log("Count is: ${controller.unreadMessagesCount}");
+                //     }
+                //     return controller.noUnreadMessages()
+                //         ? const SizedBox()
+                //         : Positioned(
+                //             top: 0,
+                //             right: 0,
+                //             child: Container(
+                //               decoration: const BoxDecoration(
+                //                 shape: BoxShape.circle,
+                //                 color: Colors.red,
+                //               ),
+                //               padding: const EdgeInsets.all(6),
+                //               child: Text(
+                //                 controller
+                //                     .getUnreadMessagesCount(), // Replace with the actual count of unread messages
+                //                 style: const TextStyle(
+                //                   color: Colors.white,
+                //                   fontSize: 11,
+                //                 ),
+                //               ),
+                //             ),
+                //           );
+                //   },
+                // ),
               ],
             ),
           ),
         ),
+
+        // InkWell(
+        //   onTap: () => controller.selectedIndex.value = 3,
+        //   child: SizedBox(
+        //     height: MediaQuery.of(context).size.height / 10,
+        //     width: MediaQuery.of(context).size.width / 7,
+        //     child: Column(
+        //       children: [
+        //         Container(
+        //           decoration: const BoxDecoration(
+        //             borderRadius: BorderRadius.all(
+        //               Radius.circular(
+        //                 100,
+        //               ),
+        //             ),
+        //           ),
+        //           height: MediaQuery.of(context).size.height / 18.5,
+        //           width: MediaQuery.of(context).size.height / 18.5,
+        //           child: ClipRect(
+        //             child: Image.asset(
+        //               "assets/images/messages.png",
+        //               width: MediaQuery.of(context).size.height / 18.5,
+        //               height: MediaQuery.of(context).size.height / 18.5,
+        //               fit: BoxFit.fill,
+        //             ),
+        //           ),
+        //         ),
+        //         SizedBox(
+        //           height: Utils.iphoneSize(10, height: true),
+        //         ),
+        //         Flexible(
+        //           child: FittedBox(
+        //             fit: BoxFit.scaleDown,
+        //             child: Text(
+        //               "messages".tr,
+        //               maxLines: 2,
+        //               overflow: TextOverflow.ellipsis,
+        //               textAlign: TextAlign.center,
+        //               style: const TextStyle(
+        //                 color: Colors.white,
+        //                 fontWeight: FontWeight.bold,
+        //                 fontSize: 10,
+        //               ),
+        //             ),
+        //           ),
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
         InkWell(
           onTap: () {
             controller.selectedIndex.value = 4;

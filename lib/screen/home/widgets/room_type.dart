@@ -13,38 +13,39 @@ class RoomTypeWidget extends GetView<PartyController> {
       () => Container(
         width: Get.width,
         height: 50,
-        padding: const EdgeInsets.symmetric(horizontal: 10,
-           // vertical: 10
+        padding: const EdgeInsets.symmetric(
+          horizontal: 10,
+          // vertical: 10
         ),
-
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10,),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 10,
+          ),
           decoration: BoxDecoration(
               color: const Color(0xffD656BA),
-            borderRadius: BorderRadius.circular(30),
-
-                  boxShadow: const [
-                    BoxShadow(offset: Offset(0,2),
-                        color: Colors.black26,
-                        blurRadius: 5)
-                  ],
-
-            border: Border.all(color: Colors.white,width: 4)
-          ),
+              borderRadius: BorderRadius.circular(30),
+              boxShadow: const [
+                BoxShadow(
+                    offset: Offset(0, 2), color: Colors.black26, blurRadius: 5)
+              ],
+              border: Border.all(color: Colors.white, width: 4)),
           child: Row(
             //mainAxisAlignment: MainAxisAlignment.spaceAround,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               //const SizedBox(width: 2,),
               _titleText(),
-              const SizedBox(width: 8,),
+              const SizedBox(
+                width: 8,
+              ),
               _categories(),
-              const SizedBox(width: 20,),
+              const SizedBox(
+                width: 20,
+              ),
               Row(
-                children: [
-                  _search(), _notifications()
-                ],
-              )],
+                children: [_search(), _notifications()],
+              )
+            ],
           ),
         ),
       ),
@@ -64,32 +65,38 @@ class RoomTypeWidget extends GetView<PartyController> {
   // }
   _notifications() {
     return InkWell(
-        onTap: () {
-          Get.toNamed(
-            AppRoute.NOTIFICATIONS,
-          );
-        },
-        child: Container(
-          margin: const EdgeInsets.only(top: 6),
-          child: Image.asset('assets/images/notify.png',
+      onTap: () {
+        Get.toNamed(
+          AppRoute.NOTIFICATIONS,
+        );
+      },
+      child: Container(
+        margin: const EdgeInsets.only(top: 6),
+        child: Image.asset(
+          'assets/images/notify.png',
           alignment: Alignment.center,
           width: 52,
-          height: 52,),
+          height: 52,
         ),
+      ),
     );
   }
+
   _search() {
     return InkWell(
-        onTap: () {
-          Get.toNamed(
-            AppRoute.SEARCH_RESULTS,
-          );
-        },
-        child: Image.asset('assets/images/search.png',
+      onTap: () {
+        Get.toNamed(
+          AppRoute.SEARCH_RESULTS,
+        );
+      },
+      child: Image.asset(
+        'assets/images/search.png',
         width: 22,
         height: 22,
-        ),);
+      ),
+    );
   }
+
   // _search() {
   //   return IconButton(
   //       onPressed: () {
@@ -102,65 +109,60 @@ class RoomTypeWidget extends GetView<PartyController> {
   //       ));
   // }
   _outlinedBorder() {
-    return  OutlineInputBorder(
-        borderSide:const  BorderSide(width: 1, color: Colors.white),
-    borderRadius: BorderRadius.circular(11));
+    return OutlineInputBorder(
+        borderSide: const BorderSide(width: 1, color: Colors.white),
+        borderRadius: BorderRadius.circular(11));
   }
-  _categories() {
-    return SizedBox(
-      width: Get.width - 225,
-      height: 30,
-      child:DropdownButtonFormField<String>(
-              borderRadius: BorderRadius.circular(15),
-            value: controller.selectedRoomTypeId.toString(),
-            
-            icon: Container(
 
+  _categories() {
+    return Expanded(
+      child: SizedBox(
+        // width: Get.width - 225,
+        height: 30,
+        child: DropdownButtonFormField<String>(
+            borderRadius: BorderRadius.circular(15),
+            value: controller.selectedRoomTypeId.toString(),
+            icon: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                gradient: LinearGradient(
-                  colors: [
+                  borderRadius: BorderRadius.circular(10),
+                  gradient: LinearGradient(colors: [
                     Colors.yellow.shade200,
                     Colors.yellow.shade700
-                  ]
-                )
-              ),
+                  ])),
               child: const Icon(
                 Icons.arrow_drop_down,
-
               ),
             ),
-            decoration: InputDecoration(contentPadding: const EdgeInsets.symmetric(horizontal: 7),
-                enabledBorder: _outlinedBorder(), focusedBorder: _outlinedBorder(),
+            decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 7),
+                enabledBorder: _outlinedBorder(),
+                focusedBorder: _outlinedBorder(),
                 fillColor: Colors.white,
-                filled: true
-            ),
+                filled: true),
             items: controller.allRoomTypes
                 .map(
                   (item) => DropdownMenuItem<String>(
-
                     value: item.id!.toString(),
                     child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Get.locale == const Locale('ar')
-                              ? Text(
-                                  item.nameAr!.toString(),
-                                  textScaleFactor: 0.8,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                  ),
-                                )
-                              : Text(
-                                  item.nameEn!.toString(),
-                                  textScaleFactor: 0.8,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                  ),
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Get.locale == const Locale('ar')
+                            ? Text(
+                                item.nameAr!.toString(),
+                                textScaleFactor: 0.8,
+                                style: const TextStyle(
+                                  fontSize: 14,
                                 ),
-                        ],
-                      ),
-
+                              )
+                            : Text(
+                                item.nameEn!.toString(),
+                                textScaleFactor: 0.8,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                ),
+                              ),
+                      ],
+                    ),
                   ),
                 )
                 .toList(),
@@ -176,20 +178,20 @@ class RoomTypeWidget extends GetView<PartyController> {
                 controller.countries = controller.appController.allCountries;
               }
             }),
-
+      ),
     );
   }
+
   _titleText() {
-    return  SizedBox(
-     // width: Get.width - 180,
+    return SizedBox(
+      // width: Get.width - 180,
       height: 21,
 
-      child: Text('choose type'.tr,
-      style: const TextStyle(
-        color: Colors.white,
-        fontWeight: FontWeight.w600,
-        fontSize: 13
-      ),),
+      child: Text(
+        'choose type'.tr,
+        style: const TextStyle(
+            color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+      ),
     );
   }
 }

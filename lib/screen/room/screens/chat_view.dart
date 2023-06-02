@@ -353,22 +353,24 @@ _micSeat(context, index) {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 if (controller.mics[index].userUid != null)
-                  SizedBox(
-                    child: !(controller.mics[index].isLockedFromOwner ?? false)
-                        ? MicSeat(
-                            speaking: controller.mics[index].speaking,
-                            muted: controller.mics[index].muted,
-                            height: Utils.mySize(context, 80, height: true),
-                            width: Utils.mySize(context, 80, height: false),
-                            user: user)
-                        : MicSeat(
-                            height: Utils.mySize(context, 100, height: true),
-                            width: Utils.mySize(context, 100, height: false),
-                          ).freeMic(
-                            number: index,
-                            ifLocked:
-                                controller.mics[index].isLockedFromOwner ??
-                                    false),
+                  Obx(() => 
+                    SizedBox(
+                      child: !(controller.mics[index].isLockedFromOwner ?? false)
+                          ? MicSeat(
+                              speaking: controller.mics[index].speaking,
+                              muted: controller.mics[index].muted,
+                              height: Utils.mySize(context, 80, height: true),
+                              width: Utils.mySize(context, 80, height: false),
+                              user: user)
+                          : MicSeat(
+                              height: Utils.mySize(context, 100, height: true),
+                              width: Utils.mySize(context, 100, height: false),
+                            ).freeMic(
+                              number: index,
+                              ifLocked:
+                                  controller.mics[index].isLockedFromOwner ??
+                                      false),
+                    ),
                   ),
                 const SizedBox(
                   height: 5,

@@ -47,12 +47,14 @@ class User {
   List<UserSetting>? settings;
   String? status;
   Agency? agency;
+  int? unreadMessagesCount;
 
   User.fromJson(Map json) {
     id = Utils.parse(json['id']);
     firstName = json['first_name'];
     lastName = json['last_name'];
     coins = Utils.parse(json['coins']);
+    unreadMessagesCount = Utils.parse(json['unreadMessagesCount']);
     uID = Utils.parse(json['UID']);
     phone = Utils.parse(json['phone']);
     live = Utils.parse(json['live']) ?? 0;
@@ -62,7 +64,8 @@ class User {
     diamonds = Utils.parse(json['diamonds']);
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    country = json['country'] != null ? Country.fromJson(json['country']) : null;
+    country =
+        json['country'] != null ? Country.fromJson(json['country']) : null;
     birth = json['birth'];
     nickname = json['nickname'];
     bio = json['bio'];
@@ -90,7 +93,9 @@ class User {
       });
     }
 
-    attractionProgress = json['attraction_progress'] != null ? AttractionProgress.fromJson(json['attraction_progress']) : null;
+    attractionProgress = json['attraction_progress'] != null
+        ? AttractionProgress.fromJson(json['attraction_progress'])
+        : null;
 
     status = json['status'];
     vip = json['vip'] != null ? Vip.fromJson(json['vip']) : null;

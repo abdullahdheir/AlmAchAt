@@ -68,7 +68,7 @@ class RegisterController extends GetxController {
   _initCountries() {
     final AppController appController = Get.find<AppController>();
     countries.value = appController.allCountries;
-    _selectedCountry.value = countries[0];
+    if (countries.isNotEmpty) _selectedCountry.value = countries[0];
     _countryId.value = _selectedCountry.value!.id!;
   }
 

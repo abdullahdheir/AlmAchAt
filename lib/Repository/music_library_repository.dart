@@ -23,6 +23,7 @@ class MusicLibraryRepository extends BaseRepository {
       onSendProgress: onSendProgress,
       withAuth: true,
     );
+    log(response);
     if (response == null) {
       final failure =
           Failure(message: 'network error', type: FailureType.network);

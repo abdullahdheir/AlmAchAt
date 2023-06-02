@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:alma_chat/Service/Config/widgets.dart';
 import 'package:alma_chat/screen/search/controller/search_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide SearchController;
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 

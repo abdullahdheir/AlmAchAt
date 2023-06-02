@@ -13,6 +13,9 @@ import '../../../Service/Router/routes.dart';
 class CompleteInfoController extends GetxController {
   final RxList<Country?> countries = <Country?>[].obs;
 
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
+
   final confirmController = TextEditingController();
   final RxString _gender = 'male'.obs;
   final RxBool _isLoading = false.obs;
@@ -55,10 +58,17 @@ class CompleteInfoController extends GetxController {
   Future<void> onInit() async {
     // await _fetchCountries();
     _initCountries();
+    _initArgs();
     // final AppController appController = Get.find<AppController>();
     // countries.value = appController.allCountries;
 
     super.onInit();
+  }
+
+  _initArgs() {
+    if (Get.arguments == null) return;
+    firstNameController.text = Get.arguments[0];
+    lastNameController.text = Get.arguments[1];
   }
 
   _initCountries() {
@@ -82,9 +92,12 @@ class CompleteInfoController extends GetxController {
     Utils.openLoadingDialog();
 
     final userToUpdate = User(
-        gender: _gender.value,
-        countryId: _countryId.value,
-        country: _selectedCountry.value);
+      gender: _gender.value,
+      countryId: _countryId.value,
+      country: _selectedCountry.value,
+      firstName: firstNameController.text,
+      lastName: lastNameController.text,
+    );
     final updateRes =
         await UserRepository().updateUser(userToUpdate, false, false);
     updateRes.fold((l) {

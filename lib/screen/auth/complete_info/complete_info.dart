@@ -2,6 +2,7 @@ import 'package:alma_chat/Service/Config/widgets.dart';
 import 'package:alma_chat/screen/auth/complete_info/complete_info_cont.dart';
 import 'package:alma_chat/widgets/drop_down.dart';
 import 'package:alma_chat/widgets/my_elevated_btn.dart';
+import 'package:alma_chat/widgets/my_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -64,6 +65,37 @@ class CompleteInfo extends GetView<CompleteInfoController> {
                           const SizedBox(
                             height: 40,
                           ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                flex: 1,
+                                child: MyTextField(
+                                  textInputAction: TextInputAction.next,
+                                  textInputType: TextInputType.name,
+                                  cont: controller.firstNameController,
+                                  height: 60,
+                                  hint: 'first name'.tr,
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 10,
+                              ),
+                              Expanded(
+                                flex: 1,
+                                child: MyTextField(
+                                  textInputAction: TextInputAction.next,
+                                  textInputType: TextInputType.name,
+                                  cont: controller.lastNameController,
+                                  height: 60,
+                                  hint: 'last name'.tr,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 11,
+                          ),
                           GetBuilder(
                               builder: ((CompleteInfoController controller) =>
                                   _countryDropDown())),
@@ -78,6 +110,9 @@ class CompleteInfo extends GetView<CompleteInfoController> {
                           // const SizedBox(
                           //   height: 10,
                           // ),
+                          const SizedBox(
+                            height: 11,
+                          ),
                           GetBuilder<CompleteInfoController>(
                             init: CompleteInfoController(),
                             id: controller.gender,

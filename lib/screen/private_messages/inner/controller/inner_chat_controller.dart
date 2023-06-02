@@ -32,6 +32,7 @@ class InnerChatController extends GetxController {
   @override
   Future<void> onInit() async {
     sendMessageResponse();
+    print(Get.arguments);
     selectedChat = Get.arguments;
     chatController.activeChat.value = selectedChat.id ?? 0;
     log('selected chat: ${selectedChat.id}');
@@ -151,8 +152,11 @@ class InnerChatController extends GetxController {
     }
   }
 
-  sendMessage(
-      {required int userId, required String type, required String message}) {
+  sendMessage({
+    required int userId,
+    required String type,
+    required String message,
+  }) {
     appCont.client.emit('private_message', {
       'user_id': userId,
       'type': type,
@@ -176,9 +180,12 @@ class InnerChatController extends GetxController {
         bool chatNew = true;
         ChatsController chatsCont = Get.find<ChatsController>();
         for (var chat in chatsCont.listChats) {
+          log("ChatId: ${chat?.id}, selectedChat: ${selectedChat.id}");
+          log("message: $message");
           if (chat?.id == selectedChat.id) {
             chat?.lMessage = message;
             chatNew = false;
+            break;
           }
         }
         if (chatNew) {

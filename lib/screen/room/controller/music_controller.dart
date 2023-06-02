@@ -37,9 +37,31 @@ class MusicController extends GetxController {
 
   startTransfer(RTCDataChannel channel) async {
     music.value.openRead().listen((event) async {
-      log('transfering music');
-      await channel
-          .send(RTCDataChannelMessage.fromBinary(Uint8List.fromList(event)));
+      log('transferring music');
+
+      const chunkSize = 4096; // Adjust the chunk size as per your preference
+
+      int bytesRead = 0;
+
+      while (bytesRead < event.length) {
+        final remainingBytes = event.length - bytesRead;
+        final bytesToRead =
+            remainingBytes > chunkSize ? chunkSize : remainingBytes;
+
+        final chunk = Uint8List.fromList(
+            event.sublist(bytesRead, bytesRead + bytesToRead));
+        await channel.send(RTCDataChannelMessage.fromBinary(chunk));
+
+        bytesRead += bytesToRead;
+      }
     });
   }
+
+  // startTransfer(RTCDataChannel channel) async {
+  //   music.value.openRead().listen((event) async {
+  //     log('transfering music');
+  //     await channel
+  //         .send(RTCDataChannelMessage.fromBinary(Uint8List.fromList(event)));
+  //   });
+  // }
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:alma_chat/Model/about.dart';
 import 'package:alma_chat/Model/user.dart';
 import 'package:alma_chat/Repository/base_repository.dart';
+import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/exceptions/exception_handler.dart';
 import 'package:alma_chat/Service/faileur.dart';
 import 'package:alma_chat/Service/request.dart';
@@ -180,10 +181,11 @@ class AuthRepository extends BaseRepository {
     return Right(failure);
   }
 
-  Future<Either<String, Failure>> refreshToken() async {
+  Future<Either<Map<dynamic, dynamic>, Failure>> refreshToken() async {
     try {
       final result = await source!.refreshToken();
-      localSource.setToken(result);
+      log('Token refresh: ${result['data']['token']}');
+      localSource.setToken(result['data']['token']);
       return Left(result);
     } catch (e, stacktrace) {
       return Right(ExceptionHandler.handle(e, stacktrace));
