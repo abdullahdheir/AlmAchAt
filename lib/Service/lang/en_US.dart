@@ -166,7 +166,7 @@ const Map<String, String> enUS = {
   'enter diamonds count': 'enter diamonds count',
   'enter diamonds count first': 'enter diamonds count first',
   'version details': 'Version details',
-  'version': 'Current version 2.4.0',
+  'version': 'Current version 1.3.0',
   'request update': 'Request update',
   'latest update': 'Latest update',
   'country name flag': 'Country name and flag',

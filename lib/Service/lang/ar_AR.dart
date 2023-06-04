@@ -194,7 +194,7 @@ const Map<String, String> arAR = {
   'confirm exchange': 'هل تريد بالتأكيد استبدال الألماس؟',
   'purchase cost': 'تكلفة الشراء',
   'version details': 'تفاصيل الإصدار',
-  'version': 'الإصدار الحالي 2.4.0',
+  'version': 'الإصدار الحالي 1.3.0',
   'request update': 'اطلب التحديث',
   'latest update': 'اخر تحديث',
   'country name flag': ' اسم وعلم  الدولة ',
