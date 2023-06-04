@@ -52,17 +52,6 @@ class RoomTypeWidget extends GetView<PartyController> {
     );
   }
 
-  // _notifications() {
-  //   return IconButton(
-  //       onPressed: () {
-  //         Get.toNamed(
-  //           AppRoute.NOTIFICATIONS,
-  //         );
-  //       },
-  //       icon: const Icon(
-  //         CupertinoIcons.bell,
-  //       ));
-  // }
   _notifications() {
     return InkWell(
       onTap: () {

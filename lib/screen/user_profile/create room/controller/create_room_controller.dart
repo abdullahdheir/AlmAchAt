@@ -1,6 +1,8 @@
 import 'package:alma_chat/Model/room_type.dart';
 import 'package:alma_chat/Repository/room_repo.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
+import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
+import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,7 +17,10 @@ class CreateRoomController extends GetxController {
   TextEditingController welcomeMessageController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   HomeController homeController = Get.find<HomeController>();
+
   Rx<int> selectedMics = 3.obs;
+  Rx<int> previousMicsCount = 3.obs;
+
   Rx<String?> image = 'assets/images/charctars/Group_1321317292.png'.obs;
   Rx<String?> bgCover = 'assets/homecats/logo.png'.obs;
   final RxBool agreed = false.obs;
@@ -93,6 +98,7 @@ class CreateRoomController extends GetxController {
     if (room.value?.mics != null) {
       if (room.value?.mics == 2 || room.value?.mics == 8) {
         selectedMics.value = room.value!.mics! + 1;
+        previousMicsCount.value = room.value?.mics ?? 0;
       }
     }
     if (room.value?.image != null) {
@@ -105,10 +111,42 @@ class CreateRoomController extends GetxController {
   }
 
   updateRoom() async {
+    if (!validate()) return;
     Utils.openLoadingDialog();
-    final result = await RoomRepository().updateRoom(room.value!, room.value!.id!, newImage.value, newBgImage.value);
+    final result = await RoomRepository().updateRoom(
+        room.value!, room.value!.id!, newImage.value, newBgImage.value);
     Get.back();
     result.fold((l) {
+      final appController = Get.find<AppController>();
+      if (appController.initialized) {
+        appController.client.emit('updateRoom', {'room_uid': l?.uID});
+      }
+      try {
+        final partyController = Get.find<PartyController>();
+        final roomChatController = Get.find<RoomChatController>();
+        if (partyController.initialized) {
+          partyController.selectedRoom.value =
+              partyController.selectedRoom.value?.copyWith(
+            name: l?.name,
+            image: l?.image,
+            status: l?.status,
+            type: l?.type,
+            mics: l?.mics,
+            welcomeMessage: l?.welcomeMessage,
+            pinnedMessage: l?.pinnedMessage,
+            cover: l?.cover,
+          );
+          partyController.update();
+        }
+        if (roomChatController.initialized) {
+          if ((selectedMics.value - 1) != previousMicsCount.value) {
+            roomChatController.updateRoomMics(l?.mics ?? 0);
+          }
+          roomChatController.resetEmptyMics();
+          roomChatController.update();
+        }
+      } on Exception catch (_, stacktrace) {}
+
       showDialog(
           context: Get.context!,
           builder: (context) {
@@ -141,6 +179,7 @@ class CreateRoomController extends GetxController {
   }
 
   createRoom() async {
+    if (!validate()) return;
     Utils.openLoadingDialog();
     final result = await RoomRepository().createRoom(room.value!);
     Get.back();

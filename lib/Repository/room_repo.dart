@@ -193,8 +193,8 @@ class RoomRepository extends BaseRepository {
     if (room.image != null) {
       map.addAll({'image': await MultipartFile.fromFile(room.image!)});
     }
-    if (room.bgImage != null) {
-      map.addAll({'bg_image': await MultipartFile.fromFile(room.bgImage!)});
+    if (room.cover != null) {
+      map.addAll({'cover': await MultipartFile.fromFile(room.cover!)});
     }
     FormData formData = FormData.fromMap(map);
     final response =
@@ -209,7 +209,9 @@ class RoomRepository extends BaseRepository {
     }
     failure = Failure(
         type: FailureType.response,
-        message: response.data['message'] ?? 'server error');
+        message: response.data['message'] != null
+            ? (response.data['message'].toString().tr)
+            : 'server error');
     return Right(failure);
   }
 
@@ -222,6 +224,7 @@ class RoomRepository extends BaseRepository {
       'mics': room.mics,
       'live': room.live,
     };
+    log("newImage $newImage, image ${room.image}");
     if (room.pinnedMessage != null) {
       map.addAll({'pinned_message': room.pinnedMessage});
     }

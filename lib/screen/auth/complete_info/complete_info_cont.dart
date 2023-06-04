@@ -88,6 +88,9 @@ class CompleteInfoController extends GetxController {
   }
 
   completeInfo() async {
+    if (firstNameController.text.isEmpty || lastNameController.text.isEmpty) {
+      return;
+    }
     AppController appController = Get.find<AppController>();
     Utils.openLoadingDialog();
 

@@ -41,7 +41,7 @@ class RoomAppBar extends StatelessWidget {
                   child: Column(
                     children: [
                       _roomImage(controller),
-                      _adminNumber(context,controller!),
+                      _adminNumber(context, controller!),
                     ],
                   ),
                 ),
@@ -49,27 +49,26 @@ class RoomAppBar extends StatelessWidget {
                   width: 10,
                 ),
                 Expanded(
-                      flex: 5,
+                  flex: 5,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-
                           Expanded(
-                            flex: 5,
+                            // flex: 4,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _appBarTitle(controller?.room.value?.name ??
+                                _appBarTitle(controller.room.value?.name ??
                                     'room name'.tr),
                                 const SizedBox(
                                   height: 5,
                                 ),
                                 Row(children: [
                                   _appBarTitle(
-                                      'ID: ${controller?.room.value?.uID ?? '12345'}'),
+                                      'ID: ${controller.room.value?.uID ?? '12345'}'),
                                   const SizedBox(
                                     width: 5,
                                   ),
@@ -77,7 +76,8 @@ class RoomAppBar extends StatelessWidget {
                                       onTap: () {
                                         Clipboard.setData(ClipboardData(
                                             text: controller?.room.value?.uID
-                                                .toString()??''));
+                                                    .toString() ??
+                                                ''));
                                         Utils.openSnackBar(
                                             title: 'copied'.tr,
                                             message: controller?.room.value?.uID
@@ -92,68 +92,70 @@ class RoomAppBar extends StatelessWidget {
                                 ]),
                               ],
                             ),
-
                           ),
-                          !dummy ? _roomOptions(controller) : const SizedBox(),
-
+                          if (!dummy)
+                            _roomOptions(controller)
+                          else
+                            const SizedBox(),
                         ],
                       ),
-
                       Container(
-                          width: Get.width,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(35),
-                              color: Colors.white24),
-                          child: Text(
-                            controller?.room.value?.pinnedMessage ??
-                                'pinned message'.tr,
-                            style: const TextStyle(
-                                color: Colors.white, fontSize: 10),
-                          )),
+                        width: Get.width,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(35),
+                            color: Colors.white24),
+                        child: Text(
+                          controller.room.value?.pinnedMessage ??
+                              'pinned message'.tr,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                       !dummy
-                          ? _coinCount(context, controller?.room.value?.coins,controller)
+                          ? _coinCount(
+                              context, controller.room.value?.coins, controller)
                           : const SizedBox(),
-
-
                     ],
                   ),
                 ),
-
-
               ]),
             ),
           ),
         ));
   }
 
-  _coinCount(BuildContext context, count,RoomChatController controller) {
+  _coinCount(BuildContext context, count, RoomChatController controller) {
     return Container(
-
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 0),
       child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
         const SizedBox(
           width: 5,
         ),
-        Text('Support record'.tr,
-        style: const  TextStyle(
-          color: Colors.white,
-          fontSize: 12
-        ),),
+        Text(
+          'Support record'.tr,
+          style: const TextStyle(color: Colors.white, fontSize: 12),
+        ),
         const SizedBox(
           width: 5,
         ),
         InkWell(
-          onTap: (){
+          onTap: () {
             _transactionList(context);
           },
           child: Container(
             height: 25,
             width: 25,
-            child: Image.asset('assets/rooms/Layer_2.png',
-            width: 25,
-            height: 25,),
+            child: Image.asset(
+              'assets/rooms/Layer_2.png',
+              width: 25,
+              height: 25,
+            ),
           ),
         ),
         const SizedBox(
@@ -170,17 +172,21 @@ class RoomAppBar extends StatelessWidget {
           width: 15,
           child: Image.asset('assets/images/coin.png'),
         ),
-        const SizedBox(width: 5,),
-        _userNumber(context,controller),
-        const SizedBox(width: 5,),
+        const SizedBox(
+          width: 5,
+        ),
+        _userNumber(context, controller),
+        const SizedBox(
+          width: 5,
+        ),
       ]),
     );
   }
 
   _roomOptions(controller) {
     return Expanded(
-      flex: 2,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Visibility(
             visible: controller.room.value?.ownerId ==
@@ -237,12 +243,14 @@ class RoomAppBar extends StatelessWidget {
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               image: DecorationImage(
-                  image: MyImage(
-                //     height: 75,
-                // width: 75,
-                fit: BoxFit.fill,
-                path: controller?.room.value?.image,
-              ).myImageProvider())),
+                fit: BoxFit.contain,
+                image: MyImage(
+                  //     height: 75,
+                  // width: 75,
+                  // fit: BoxFit.contain,
+                  path: controller?.room.value?.image,
+                ).myImageProvider(),
+              )),
         ));
   }
 
@@ -266,6 +274,7 @@ class RoomAppBar extends StatelessWidget {
               size: 20,
             )));
   }
+
   _transactionList(BuildContext context) {
     showModalBottomSheet(
         useSafeArea: true,
@@ -277,55 +286,60 @@ class RoomAppBar extends StatelessWidget {
         context: context,
         builder: (context) => const RoomTransaction());
   }
-  _userNumber(context,RoomChatController controller){
+
+  _userNumber(context, RoomChatController controller) {
     return InkWell(
-      onTap: (){
+      onTap: () {
         showUserMembers(context, controller);
       },
       child: Container(
-
         height: 40,
         width: 35,
-        decoration:const BoxDecoration(
+        decoration: const BoxDecoration(
             color: Color(0xffE118A9),
-            borderRadius: BorderRadius.only(bottomRight: Radius.circular(12),
-                bottomLeft: Radius.circular(12))
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const SizedBox(height: 5,),
-            Image.asset('assets/rooms/Layer_3.png',
-            //width: 30,height: 30,
-              ),
-            Text(
-                '${controller.room.value?.members?.length}',
-                style: const TextStyle(
-                    color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 11)),
-          ],
-        ),
+            borderRadius: BorderRadius.only(
+                bottomRight: Radius.circular(12),
+                bottomLeft: Radius.circular(12))),
+        child: GetBuilder<RoomChatController>(
+            init: controller,
+            builder: (controller) {
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Image.asset(
+                    'assets/rooms/Layer_3.png',
+                    //width: 30,height: 30,
+                  ),
+                  Text('${controller.room.value?.members?.length}',
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 11)),
+                ],
+              );
+            }),
       ),
     );
   }
-  _adminNumber(context,RoomChatController controller){
+
+  _adminNumber(context, RoomChatController controller) {
     return InkWell(
-      onTap: (){
+      onTap: () {
         showAdminMembers(context, controller);
       },
       child: Container(
-
         height: 32,
         width: 43,
-        decoration:const BoxDecoration(
+        decoration: const BoxDecoration(
             color: Color(0xffE118A9),
-            borderRadius: BorderRadius.only(bottomRight: Radius.circular(12),
-                bottomLeft: Radius.circular(12))
-        ),
+            borderRadius: BorderRadius.only(
+                bottomRight: Radius.circular(12),
+                bottomLeft: Radius.circular(12))),
         child: Image.asset('assets/rooms/Layer_1.png'),
       ),
     );
   }
-
 }

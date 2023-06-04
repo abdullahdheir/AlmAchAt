@@ -87,7 +87,19 @@ class Room {
       image = json['image'];
     }
 
-    bgImage = Utils.addStorageUrl(link: json['bg_image']);
+    if (json['cover'] != null) {
+      if (json['cover']
+          .toString()
+          .contains(RegExp(r'http', caseSensitive: false))) {
+        cover = json['cover'];
+      } else {
+        cover = STORAGE_URL + json['cover'].toString();
+      }
+    } else {
+      cover = json['cover'];
+    }
+
+    // cover = Utils.addStorageUrl(link: json['cover']);
 
     // bgSound = json['bg_sound'];
     createdAt = json['created_at'];
@@ -102,7 +114,7 @@ class Room {
     }
     activeCount = Utils.parse(json['active_count']);
 
-    cover = Utils.addStorageUrl(link: json['cover']);
+    // cover = Utils.addStorageUrl(link: json['cover']);
   }
 
   Map<String, dynamic> toJson() {
@@ -138,6 +150,61 @@ class Room {
   }
 
   String get roomsToString => jsonEncode(toJson());
+
+  @override
+  String toString() {
+    return 'Room(id: $id, ownerId: $ownerId, uID: $uID, countryId: $countryId, name: $name,cover: $cover, image: $image, status: $status, type: $type, mics: $mics, pinnedMessage: $pinnedMessage, welcomeMessage: $welcomeMessage, live: $live, trend: $trend, coins: $coins, password: $password, bgImage: $bgImage, createdAt: $createdAt, updatedAt: $updatedAt, owner: $owner, members: $members, activeCount: $activeCount)';
+  }
+
+  Room copyWith({
+    int? id,
+    int? ownerId,
+    int? uID,
+    int? countryId,
+    String? name,
+    String? image,
+    String? status,
+    int? type,
+    int? mics,
+    String? pinnedMessage,
+    String? welcomeMessage,
+    int? live,
+    int? trend,
+    double? coins,
+    String? password,
+    String? bgImage,
+    String? createdAt,
+    String? updatedAt,
+    User? owner,
+    List<User>? members,
+    int? activeCount,
+    String? cover,
+  }) {
+    return Room(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      uID: uID ?? this.uID,
+      countryId: countryId ?? this.countryId,
+      name: name ?? this.name,
+      image: image ?? this.image,
+      status: status ?? this.status,
+      type: type ?? this.type,
+      mics: mics ?? this.mics,
+      pinnedMessage: pinnedMessage ?? this.pinnedMessage,
+      welcomeMessage: welcomeMessage ?? this.welcomeMessage,
+      live: live ?? this.live,
+      trend: trend ?? this.trend,
+      coins: coins ?? this.coins,
+      password: password ?? this.password,
+      bgImage: bgImage ?? this.bgImage,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      owner: owner ?? this.owner,
+      members: members ?? this.members,
+      activeCount: activeCount ?? this.activeCount,
+      cover: cover ?? this.cover,
+    );
+  }
 }
 
 class Mic {

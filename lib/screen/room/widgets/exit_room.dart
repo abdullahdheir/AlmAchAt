@@ -108,8 +108,8 @@ Widget exitRoom(Room? room, bool backPressed) {
 
 _backPressedElevatedButton(bool ifYes) {
   return Container(
-    height: Utils.iphoneSize(28, height: true),
-    width: Utils.iphoneSize(95, height: false),
+    // height: Utils.iphoneSize(50, height: true),
+    // width: Utils.iphoneSize(95, height: false),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
       shape: BoxShape.rectangle,
@@ -143,8 +143,8 @@ _backPressedElevatedButton(bool ifYes) {
 
 _elevatedButton(BuildContext context, bool ifYes) {
   return Container(
-    height: Utils.iphoneSize(28, height: true),
-    width: Utils.iphoneSize(95, height: false),
+    // height: Utils.iphoneSize(50, height: true),
+    // width: Utils.iphoneSize(95, height: false),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
       shape: BoxShape.rectangle,

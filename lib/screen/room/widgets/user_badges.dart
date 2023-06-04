@@ -13,12 +13,18 @@ class UserBadges extends GetView<RoomChatController> {
   final User? user;
   const UserBadges({super.key, required this.user});
 
+// constraints: const BoxConstraints(
+//           maxWidth: 130,
+//         ),
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 5),
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      constraints: const BoxConstraints(
+        maxWidth: 105,
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
         child: Transform.scale(
           scale: 0.9,
           alignment: Alignment.centerRight,
@@ -34,7 +40,7 @@ class UserBadges extends GetView<RoomChatController> {
               ),
               if (user?.vip != null)
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
                   child: SizedBox(
                     width: 40,
                     height: 15,
@@ -42,7 +48,7 @@ class UserBadges extends GetView<RoomChatController> {
                   ),
                 ),
               if (user?.gender != null) _gender(),
-              if (user?.agency != null) _agency()
+              if (user?.agency != null) _agency(),
             ],
           ),
         ),
@@ -52,7 +58,7 @@ class UserBadges extends GetView<RoomChatController> {
 
   _gender() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 5),
+      margin: EdgeInsets.symmetric(horizontal: user?.vip != null ? 0 : 5),
       height: 16,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),

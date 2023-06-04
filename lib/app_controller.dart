@@ -99,15 +99,6 @@ class AppController extends GetxController {
         log("This is unread messages count: ${bottomController.unreadMessagesCount.value}");
         bottomController.update();
       }
-      // update();
-
-      // final chatsController = Get.find<ChatsController>();
-      // if (chatsController.initialized) {
-      //   chatsController.pageNumber.value = 1;
-      //   chatsController.isLoadingListChats.value = true;
-      //   chatsController.getListChatPagination();
-      //   chatsController.update();
-      // }
     }
   }
 

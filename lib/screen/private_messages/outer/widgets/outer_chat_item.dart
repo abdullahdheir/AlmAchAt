@@ -53,7 +53,7 @@ class OuterChatItem extends GetView<ChatsController> {
                     height: 5,
                   ),
                   Text(
-                    chat.lMessage!.message ?? '',
+                    chat.lMessage?.message ?? '',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.grey),

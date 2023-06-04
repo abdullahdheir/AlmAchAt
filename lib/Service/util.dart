@@ -42,7 +42,7 @@ class Utils {
 
       scrollController.position.animateTo(
         contentSize,
-        duration: const Duration(milliseconds: 400),
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeOut,
       );
     }

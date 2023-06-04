@@ -50,7 +50,9 @@ Widget logOutConfirm(User? user) {
                 offset: Offset(0, 3),
               ),
             ],
-            borderRadius: BorderRadius.only(bottomLeft: Radius.circular(60.0), bottomRight: Radius.circular(60.0)),
+            borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(60.0),
+                bottomRight: Radius.circular(60.0)),
           ),
           child: Container(
             padding: EdgeInsets.only(
@@ -64,13 +66,22 @@ Widget logOutConfirm(User? user) {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(style: blueTextBig.copyWith(color: Colors.red), 'عزيزي المستخدم'),
-                    Text(style: blueTextBig.copyWith(color: Colors.red, fontSize: 15), 'Dear user'),
+                    Text(
+                        style: blueTextBig.copyWith(color: Colors.red),
+                        'عزيزي المستخدم'),
+                    Text(
+                        style: blueTextBig.copyWith(
+                            color: Colors.red, fontSize: 15),
+                        'Dear user'),
                     const Divider(indent: 50, endIndent: 50, thickness: 1),
                     SizedBox(
                       height: Utils.iphoneSize(10, height: true),
                     ),
-                    Text(style: blueTextBig.copyWith(color: const Color.fromRGBO(55, 55, 55, 1), fontSize: 15), 'confirm logout'.tr),
+                    Text(
+                        style: blueTextBig.copyWith(
+                            color: const Color.fromRGBO(55, 55, 55, 1),
+                            fontSize: 15),
+                        'confirm logout'.tr),
                     SizedBox(
                       height: Utils.iphoneSize(10, height: true),
                     ),
@@ -95,8 +106,8 @@ Widget logOutConfirm(User? user) {
 
 _elevatedButton(BuildContext context, bool ifYes) {
   return Container(
-    height: Utils.iphoneSize(28, height: true),
-    width: Utils.iphoneSize(95, height: false),
+    constraints: const BoxConstraints(maxHeight: 35),
+    // width: Utils.iphoneSize(95, height: false),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
       shape: BoxShape.rectangle,
@@ -114,14 +125,18 @@ _elevatedButton(BuildContext context, bool ifYes) {
         ifYes
             ? {
                 await loginController.logout(),
-                FlutterOverlayWindow.closeOverlay().then((value) => log('STOPPED overlay: $value')),
+                FlutterOverlayWindow.closeOverlay()
+                    .then((value) => log('STOPPED overlay: $value')),
                 Get.back(),
               }
             : Get.back();
       },
       child: Text(
         ifYes ? 'yes exit'.tr : 'stay here'.tr,
-        style: text_style_medium.copyWith(fontSize: 11),
+        style: text_style_medium.copyWith(
+          fontSize: 11,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
     ),
   );

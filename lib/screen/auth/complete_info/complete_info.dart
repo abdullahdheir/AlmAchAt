@@ -249,16 +249,17 @@ class CompleteInfo extends GetView<CompleteInfoController> {
                                             }),
                                         Expanded(
                                           child: Text(
-                                              textDirection: Get.locale ==
-                                                      const Locale('ar')
-                                                  ? TextDirection.rtl
-                                                  : TextDirection.ltr,
-                                              //textAlign: TextAlign.right,
-                                              maxLines: 2,
-                                              softWrap: true,
-                                              overflow: TextOverflow.ellipsis,
-                                              "register validation".tr,
-                                              style: text_style_vsmall),
+                                            textDirection:
+                                                Get.locale == const Locale('ar')
+                                                    ? TextDirection.rtl
+                                                    : TextDirection.ltr,
+                                            //textAlign: TextAlign.right,
+                                            maxLines: 2,
+                                            softWrap: true,
+                                            overflow: TextOverflow.ellipsis,
+                                            "register validation".tr,
+                                            style: text_style_vsmall,
+                                          ),
                                         ),
                                       ],
                                     ),

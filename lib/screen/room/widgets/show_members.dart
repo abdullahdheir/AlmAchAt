@@ -16,7 +16,8 @@ showAdminMembers(BuildContext context, RoomChatController chatController) {
               topLeft: Radius.circular(15), topRight: Radius.circular(15))),
       context: context,
       builder: (context) {
-        return SizedBox(
+        return Container(
+          margin: const EdgeInsets.symmetric(horizontal: 20),
           height: Get.height / 1.4,
           child: Column(
             children: [
@@ -33,40 +34,35 @@ showAdminMembers(BuildContext context, RoomChatController chatController) {
               const SizedBox(
                 height: 15,
               ),
-              TabBar(
-                  controller: chatController.tabController,
-                  dividerColor: Colors.transparent,
-                  tabs: [
-                    // Padding(
-                    //   padding: const EdgeInsets.symmetric(
-                    //       vertical: 15, horizontal: 8),
-                    //   child: Text('Users'.tr),
-                    // ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 15, horizontal: 8),
-                      child: Text('Admins'.tr),
+              Container(
+                width: Get.width,
+                height: 61,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: const Color(0xffE118A9),
+                ),
+                child: Center(
+                  child: Text(
+                    'Admins'.tr,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      color: Colors.white,
                     ),
-                    // Padding(
-                    //   padding: const EdgeInsets.symmetric(
-                    //       vertical: 15, horizontal: 8),
-                    //   child: Text('Room'.tr),
-                    // ),
-                  ]),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              const Divider(),
+              const SizedBox(height: 14),
               Flexible(
-                child: TabBarView(
-                    controller: chatController.tabController,
-                    children: [
-                      // MembersList(type: 'users'),
-                      MembersList(type: 'admin'),
-                      //const RoomDetalis(),
-                    ]),
-              )
+                child: MembersList(type: 'admin'),
+              ),
             ],
           ),
         );
       });
 }
+
 showUserMembers(BuildContext context, RoomChatController chatController) {
   showModalBottomSheet(
       isScrollControlled: true,
@@ -76,8 +72,9 @@ showUserMembers(BuildContext context, RoomChatController chatController) {
               topLeft: Radius.circular(15), topRight: Radius.circular(15))),
       context: context,
       builder: (context) {
-        return SizedBox(
+        return Container(
           height: Get.height / 1.4,
+          margin: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
               const SizedBox(
@@ -93,30 +90,35 @@ showUserMembers(BuildContext context, RoomChatController chatController) {
               const SizedBox(
                 height: 15,
               ),
-              TabBar(
-                  controller: chatController.tabController,
-                  dividerColor: Colors.transparent,
-                  tabs: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 15, horizontal: 8),
-                      child: Text('Users'.tr),
+              Container(
+                width: Get.width,
+                height: 61,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  color: const Color(0xffE118A9),
+                ),
+                child: Center(
+                  child: Text(
+                    'Users'.tr,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      color: Colors.white,
                     ),
-
-                  ]),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              const Divider(),
+              const SizedBox(height: 14),
               Flexible(
-                child: TabBarView(
-                    controller: chatController.tabController,
-                    children: [
-                      MembersList(type: 'users'),
-
-                    ]),
-              )
+                child: MembersList(type: 'users'),
+              ),
             ],
           ),
         );
       });
 }
+
 showMembers(BuildContext context, RoomChatController chatController) {
   showModalBottomSheet(
       isScrollControlled: true,
@@ -143,35 +145,14 @@ showMembers(BuildContext context, RoomChatController chatController) {
               const SizedBox(
                 height: 15,
               ),
-              TabBar(
-                  controller: chatController.tabController,
-                  dividerColor: Colors.transparent,
-                  tabs: [
-                    // Padding(
-                    //   padding: const EdgeInsets.symmetric(
-                    //       vertical: 15, horizontal: 8),
-                    //   child: Text('Users'.tr),
-                    // ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 15, horizontal: 8),
-                      child: Text('Admins'.tr),
-                    ),
-                    // Padding(
-                    //   padding: const EdgeInsets.symmetric(
-                    //       vertical: 15, horizontal: 8),
-                    //   child: Text('Room'.tr),
-                    // ),
-                  ]),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 15, horizontal: 8),
+                child: Text('Admins'.tr),
+              ),
               Flexible(
-                child: TabBarView(
-                    controller: chatController.tabController,
-                    children: [
-                     // MembersList(type: 'users'),
-                      MembersList(type: 'admin'),
-                      //const RoomDetalis(),
-                    ]),
-              )
+                child: MembersList(type: 'admin'),
+              ),
             ],
           ),
         );

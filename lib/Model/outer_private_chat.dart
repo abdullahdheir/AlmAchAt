@@ -68,4 +68,9 @@ class OuterPrivateChat {
     }
     return data;
   }
+
+  @override
+  String toString() {
+    return 'OuterPrivateChat(id: $id, senderId: $senderId, receiverId: $receiverId, deletedBySender: $deletedBySender, deletedByReceiver: $deletedByReceiver, createdAt: $createdAt, updatedAt: $updatedAt, sender: $sender, receiver: $receiver, unreadCount: $unreadCount, lMessage: $lMessage)';
+  }
 }

@@ -95,7 +95,11 @@ class ChatScreen extends GetView<InnerChatController> {
                                               }
                                             },
                                             onLongPress: () {
-                                              Clipboard.setData(ClipboardData(text: controller.allMessages[index]!.message??''));
+                                              Clipboard.setData(ClipboardData(
+                                                  text: controller
+                                                          .allMessages[index]!
+                                                          .message ??
+                                                      ''));
                                               Utils.showToast('copied'.tr);
                                             },
                                             child: MessageItem(
@@ -119,7 +123,7 @@ class ChatScreen extends GetView<InnerChatController> {
 
   bottomBar() {
     return Container(
-      height: Utils.iphoneSize(70, height: true),
+      // height: Utils.iphoneSize(70, height: true),
       padding: EdgeInsets.symmetric(
         horizontal: Utils.iphoneSize(20, height: false),
       ),
@@ -128,6 +132,8 @@ class ChatScreen extends GetView<InnerChatController> {
           Expanded(
             child: TextField(
               controller: controller.messageTFCont,
+              minLines: 1,
+              maxLines: 4,
               decoration: InputDecoration(
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25),

@@ -5,7 +5,9 @@ import 'package:alma_chat/Service/Config/widgets.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/app_controller.dart';
+import 'package:alma_chat/screen/room/controller/music_library_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
+import 'package:alma_chat/screen/room/widgets/music_library.dart';
 import 'package:alma_chat/screen/room/widgets/room_app_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -99,57 +101,29 @@ class _RoomChatViewState extends State<RoomChatView> {
           }
         },
         child: GetBuilder<RoomChatController>(
-          builder: (RoomChatController controller) => Obx(
-            () => Stack(
-              children: [
-                Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: Container(
+          init: controller,
+          builder: (RoomChatController controller) => Stack(
+            children: [
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: Obx(
+                  () => Container(
                     decoration: BoxDecoration(
-                        image: controller.room.value!.bgImage != null
-                            ? DecorationImage(
-                                image: NetworkImage(
-                                    controller.room.value!.bgImage!),
-                                fit: BoxFit.cover,
-                                opacity: 0.5)
-                            : const DecorationImage(
-                                image: AssetImage(
-                                    'assets/rooms/default_background.png'),
-                                fit: BoxFit.cover,
-                                opacity: 0.5)),
+                      image: controller.room.value!.cover != null
+                          ? DecorationImage(
+                              image:
+                                  NetworkImage(controller.room.value!.cover!),
+                              fit: BoxFit.cover,
+                              opacity: 0.5,
+                            )
+                          : const DecorationImage(
+                              image: AssetImage(
+                                  'assets/rooms/default_background.png'),
+                              fit: BoxFit.cover,
+                              opacity: 0.5),
+                    ),
                     child: Scaffold(
                       resizeToAvoidBottomInset: true,
-                      // floatingActionButtonLocation:
-                      //     FloatingActionButtonLocation.endFloat,
-                      // floatingActionButton:
-                      //     MediaQuery.of(context).viewInsets.bottom == 0
-                      //         ? GestureDetector(
-                      //             onTap: () {
-                      //               controller.disabledGifs.value =
-                      //                   !controller.disabledGifs.value;
-                      //               controller.update();
-                      //             },
-                      //             child: Container(
-                      //                 margin: const EdgeInsets.only(bottom: 70),
-                      //                 height: 40,
-                      //                 width: 40,
-                      //                 decoration: BoxDecoration(
-                      //                     shape: BoxShape.circle,
-                      //                     color: Colors.black45,
-                      //                     border: Border.all(
-                      //                         width: 1,
-                      //                         color:
-                      //                             controller.disabledGifs.value
-                      //                                 ? Colors.white
-                      //                                 : Colors.white30)),
-                      //                 child: Center(
-                      //                     child: Icon(
-                      //                   FontAwesomeIcons.wandMagicSparkles,
-                      //                   color: Colors.white,
-                      //                   size: 18,
-                      //                 ))),
-                      //           )
-                      //         : const SizedBox(),
                       backgroundColor: Colors.transparent,
                       appBar: const PreferredSize(
                           preferredSize: Size.fromHeight(120),
@@ -159,157 +133,196 @@ class _RoomChatViewState extends State<RoomChatView> {
                       body: controller.isBlocked.value
                           ? (Center(
                               child: Text(
-                                  style: text_style_vsmall,
-                                  'Blocked From this room'.tr),
+                                style: text_style_vsmall,
+                                'Blocked From this room'.tr,
+                              ),
                             ))
                           : SizedBox(
                               height: MediaQuery.of(context).size.height,
                               child: Stack(
                                 children: [
-                                  // Positioned(
-                                  //     left: 0,
-                                  //     top: 35,
-                                  //     child: GestureDetector(
-                                  //       onTap: () {
-                                  //         //^ show memebers in chat
-                                  //      //  showMembers(context, controller);
-                                  //       },
-                                  //       child: Container(
-                                  //         padding: const EdgeInsets.symmetric(
-                                  //             horizontal: 5, vertical: 5),
-                                  //         decoration: BoxDecoration(
-                                  //             color:
-                                  //                 Colors.black.withOpacity(0.7),
-                                  //             borderRadius:
-                                  //                 const BorderRadius.only(
-                                  //                     topRight:
-                                  //                         Radius.circular(30),
-                                  //                     bottomRight:
-                                  //                         Radius.circular(30)),
-                                  //             border: Border.all(
-                                  //                 width: 1,
-                                  //                 color: Colors.white)),
-                                  //         child: Row(children: [
-                                  //           const SizedBox(
-                                  //             width: 5,
-                                  //           ),
-                                  //           Text(
-                                  //               '${controller.room.value?.members?.length}',
-                                  //               style: const TextStyle(
-                                  //                   color: Colors.white)),
-                                  //           const SizedBox(
-                                  //             width: 5,
-                                  //           ),
-                                  //           const Icon(
-                                  //             CupertinoIcons.person_2,
-                                  //             color: Colors.white,
-                                  //             size: 15,
-                                  //           ),
-                                  //         ]),
-                                  //       ),
-                                  //     )),
                                   Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        if (!controller.showEditBox)
-                                          SizedBox(
-                                            height: Utils.iphoneSize(110,
-                                                height: true),
-                                            width: Utils.iphoneSize(110,
-                                                height: false),
-                                            child: _micSeat(context, 0),
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (!controller.showEditBox)
+                                        SizedBox(
+                                          height: Utils.iphoneSize(110,
+                                              height: true),
+                                          width: Utils.iphoneSize(110,
+                                              height: false),
+                                          child: _micSeat(context, 0),
+                                        ),
+                                      if (!controller.showEditBox)
+                                        Obx(
+                                          () => GridView.builder(
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            shrinkWrap: true,
+                                            itemCount:
+                                                controller.room.value?.mics ??
+                                                    0,
+                                            padding: controller
+                                                        .room.value?.mics ==
+                                                    8
+                                                ? const EdgeInsets.symmetric(
+                                                    horizontal: 5, vertical: 0)
+                                                : EdgeInsets.symmetric(
+                                                    horizontal: Get.width / 10,
+                                                    vertical: 0),
+                                            gridDelegate: controller
+                                                        .room.value?.mics ==
+                                                    8
+                                                ? const SliverGridDelegateWithFixedCrossAxisCount(
+                                                    crossAxisCount: 4,
+                                                    childAspectRatio: 1.0,
+                                                  )
+                                                : const SliverGridDelegateWithFixedCrossAxisCount(
+                                                    crossAxisCount: 2,
+                                                    childAspectRatio: 1.6,
+                                                  ),
+                                            itemBuilder: (context, index) {
+                                              return _micSeat(
+                                                  context, index + 1);
+                                            },
                                           ),
-                                        if (!controller.showEditBox)
-                                        GridView.builder(
-                                              physics:
-                                                  const NeverScrollableScrollPhysics(),
-                                              shrinkWrap: true,
-                                              itemCount:
-                                                  controller.room.value?.mics ??
-                                                      0,
-                                              padding: controller
-                                                          .room.value?.mics ==
-                                                      8
-                                                  ? const EdgeInsets.symmetric(
-                                                      horizontal: 5,
-                                                      vertical: 0)
-                                                  : EdgeInsets.symmetric(
-                                                      horizontal:
-                                                          Get.width / 10,
-                                                      vertical: 0),
-                                              gridDelegate: controller
-                                                          .room.value?.mics ==
-                                                      8
-                                                  ? const SliverGridDelegateWithFixedCrossAxisCount(
-                                                      crossAxisCount: 4,
-                                                      childAspectRatio: 1.0,
-                                                    )
-                                                  : const SliverGridDelegateWithFixedCrossAxisCount(
-                                                      crossAxisCount: 2,
-                                                      childAspectRatio: 1.6,
-                                                    ),
-                                              itemBuilder: (context, index) {
-                                                return _micSeat(
-                                                    context, index + 1);
-                                              }),
-                                        _clearButton(),
-                                        Expanded(
-                                            //^ room chat event
-                                            child: ListView.builder(
-                                                controller: scrollController,
-                                                scrollDirection: Axis.vertical,
-                                                shrinkWrap: true,
-                                                itemCount:
-                                                    controller.messages.length,
-                                                itemBuilder: (context, index) {
-                                                  scrollController;
-                                                  MessageText? message =
-                                                      controller
-                                                          .messages[index];
-                                                  return Row(children: [
-                                                    RoomComment(
-                                                        message,
-                                                        index > 0
-                                                            ? controller
-                                                                .messages[
-                                                                    index - 1]
-                                                                ?.sender
-                                                                ?.uID
-                                                            : -1),
-                                                  ]);
-                                                })),
-                                        RoomBottomBar(
-                                            dummy: false,
-                                            onTap: () {
-                                              SchedulerBinding.instance
-                                                  .addPostFrameCallback((_) {
+                                        ),
+                                      _clearButton(),
+                                      Expanded(
+                                        //^ room chat event
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            // Handle onTap event for the chat section
+                                            SchedulerBinding.instance
+                                                .addPostFrameCallback(
+                                              (_) {
                                                 Utils.maxScrollController(
                                                     scrollController);
-                                              });
-                                            }),
-                                      ]),
+                                              },
+                                            );
+                                          },
+                                          child: Obx(
+                                            () => controller.hideComments.value
+                                                ? SizedBox.shrink()
+                                                : ListView.builder(
+                                                    controller:
+                                                        scrollController,
+                                                    scrollDirection:
+                                                        Axis.vertical,
+                                                    shrinkWrap: true,
+                                                    itemCount: controller
+                                                        .messages.length,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      scrollController;
+                                                      MessageText? message =
+                                                          controller
+                                                              .messages[index];
+                                                      return Row(
+                                                        children: [
+                                                          RoomComment(
+                                                            message,
+                                                            index > 0
+                                                                ? controller
+                                                                    .messages[
+                                                                        index -
+                                                                            1]
+                                                                    ?.sender
+                                                                    ?.uID
+                                                                : -1,
+                                                          ),
+                                                        ],
+                                                      );
+                                                    },
+                                                  ),
+                                          ),
+                                        ),
+                                      ),
+                                      RoomBottomBar(
+                                        dummy: false,
+                                        onTap: () {
+                                          SchedulerBinding.instance
+                                              .addPostFrameCallback(
+                                            (_) {
+                                              Utils.maxScrollController(
+                                                  scrollController);
+                                            },
+                                          );
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                  // This is the music gif
+                                  GetBuilder<MusicLibraryController>(
+                                    init: controller.musicLibraryController,
+                                    builder: (musicLibraryController) {
+                                      return Positioned(
+                                        left: 10,
+                                        bottom: 130,
+                                        child: GestureDetector(
+                                          behavior: HitTestBehavior.translucent,
+                                          onTap: () {
+                                            showMusicMenu();
+                                          },
+                                          child: SizedBox(
+                                            width: 48,
+                                            height: 48,
+                                            child: AnimatedSwitcher(
+                                              duration:
+                                                  Duration(milliseconds: 300),
+                                              switchInCurve: Curves.easeIn,
+                                              switchOutCurve: Curves.easeOut,
+                                              transitionBuilder:
+                                                  (child, animation) =>
+                                                      FadeTransition(
+                                                          opacity: animation,
+                                                          child: child),
+                                              child: (musicLibraryController
+                                                          .playingNow
+                                                          ?.playing ??
+                                                      false)
+                                                  ? Image.asset(
+                                                      'assets/rooms/music/music_gif.gif',
+                                                      key:
+                                                          ValueKey('music_gif'),
+                                                      width: 48,
+                                                      height: 48,
+                                                    )
+                                                  : Image.asset(
+                                                      'assets/rooms/music/music_fixed.png',
+                                                      key: ValueKey(
+                                                          'music_fixed'),
+                                                      width: 48,
+                                                      height: 48,
+                                                    ),
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ],
                               ),
                             ),
                     ),
                   ),
                 ),
-                //_clearButton(),
-                if (!controller.disabledGifs.value) ...[
-                  GifGiftsScreen(),
-                  GifEntranceScreen(),
-                  if (controller.showLevelUp) const LevelUpGif()
-                ],
-                GiftBanner(),
+              ),
+              //_clearButton(),
+              if (!controller.disabledGifs.value) ...[
+                GifGiftsScreen(),
+                GifEntranceScreen(),
+                if (controller.showLevelUp) const LevelUpGif()
               ],
-            ),
+              GiftBanner(),
+            ],
           ),
         ),
       ),
     );
   }
-_micSeat(context, index) {
+
+  _micSeat(context, index) {
     User? user = controller.getUserByUid(uid: controller.mics[index].userUid);
 
     return GestureDetector(
@@ -326,7 +339,7 @@ _micSeat(context, index) {
             Utils.showToast('locked mic'.tr);
           }
           await Future.delayed(
-            Duration(seconds: 1),
+            Duration(milliseconds: 300),
             () => controller.allMacTap = true,
           );
         }
@@ -353,9 +366,10 @@ _micSeat(context, index) {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 if (controller.mics[index].userUid != null)
-                  Obx(() => 
-                    SizedBox(
-                      child: !(controller.mics[index].isLockedFromOwner ?? false)
+                  Obx(
+                    () => SizedBox(
+                      child: !(controller.mics[index].isLockedFromOwner ??
+                              false)
                           ? MicSeat(
                               speaking: controller.mics[index].speaking,
                               muted: controller.mics[index].muted,
@@ -397,78 +411,82 @@ _micSeat(context, index) {
             )),
     );
   }
-_clearButton() {
-  return controller.showEditBox
-      ? const SizedBox()
-      : Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: Row(
-    mainAxisAlignment: MainAxisAlignment.start,
-    children: [
-        InkWell(onTap: (){
-          controller.messages.clear();
 
-        }, child: Container(
-          margin: EdgeInsets.only(bottom: 10),
-          child: Image.asset('assets/rooms/delete_icon.gif',
-                    width: 30,
-                    height:30 ,
-          ),
-        )
-        ),
-        Text('Comments wall'.tr,
-          style: TextStyle(
-              color: Colors.white,
-              fontSize: 14
-          ),),
-        SizedBox(width: 9,),
-        Container(
-          width: 150,
-          child: Divider(
-            color: Colors.white,
-            thickness: 1,
-            height:1,
-          ),
-        ),
-        IconButton(onPressed: (){
+  _clearButton() {
+    return controller.showEditBox
+        ? const SizedBox()
+        : Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                InkWell(
+                    onTap: () {
+                      controller.messages.clear();
+                    },
+                    child: Container(
+                      margin: EdgeInsets.only(bottom: 10),
+                      child: Image.asset(
+                        'assets/rooms/delete_icon.gif',
+                        width: 30,
+                        height: 30,
+                      ),
+                    )),
+                Text(
+                  'Comments wall'.tr,
+                  style: TextStyle(color: Colors.white, fontSize: 14),
+                ),
+                SizedBox(
+                  width: 9,
+                ),
+                SizedBox(
+                  width: 150,
+                  child: Divider(
+                    color: Colors.white,
+                    thickness: 1,
+                    height: 1,
+                  ),
+                ),
+                IconButton(
+                  onPressed: () {
+                    controller.hideComments.value =
+                        !controller.hideComments.value;
+                  },
+                  icon: Obx(
+                    () => Icon(
+                      !controller.hideComments.value
+                          ? Icons.arrow_downward
+                          : Icons.arrow_upward,
+                      size: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+  }
 
-        }, icon: Icon(
-          Icons.arrow_downward,
-          size: 18,
-          color: Colors.white,
-        ),
-        ),
-    ],
-  ),
-      ) ;
-}
-
-  // _clearButton() {
-  //   return controller.showEditBox
-  //       ? const SizedBox()
-  //       : Positioned(
-  //           bottom: 250,
-  //           left: 0,
-  //           child: GestureDetector(
-  //             onTap: () {
-  //               controller.messages.clear();
-  //             },
-  //             child: Material(
-  //               elevation: 0,
-  //               color: Colors.transparent,
-  //               child: Container(
-  //                   padding:
-  //                       const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-  //                   decoration: BoxDecoration(
-  //                       border: Border.all(width: 1, color: Colors.white54),
-  //                       borderRadius: BorderRadius.only(
-  //                           bottomRight: Radius.circular(35),
-  //                           topRight: Radius.circular(35))),
-  //                   child: Text(
-  //                     'clear messages'.tr,
-  //                     style: const TextStyle(color: Colors.white),
-  //                   )),
-  //             ),
-  //           ));
-  // }
+  showMusicMenu() async {
+    final user = controller.room.value?.members
+        ?.firstWhereOrNull((element) => element.id == appController.user?.id);
+    log("members ${controller.room.value?.members}");
+    if (user != null && (user.role == 'admin' || user.role == 'owner')) {
+      log("showMusicMenu");
+      log("Is in mic: ${controller.onMic}");
+      if (!controller.onMic) {
+        Get.snackbar(
+          'sorry'.tr,
+          'only_on_mic_users_run_music'.tr,
+          snackPosition: SnackPosition.TOP,
+          borderRadius: 8.0,
+          backgroundColor: Colors.black.withOpacity(0.7),
+          colorText: Colors.white,
+          duration: const Duration(seconds: 2),
+        );
+        return;
+      }
+      return Get.dialog(const MusicLibrary());
+    }
+  }
 }

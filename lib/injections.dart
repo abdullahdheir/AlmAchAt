@@ -23,6 +23,7 @@ import 'package:alma_chat/data/remote_data_sources/telegram_datasource.dart';
 import 'package:alma_chat/data/remote_data_sources/user_datasource.dart';
 import 'package:alma_chat/data/remote_data_sources/vip_datasource.dart';
 import 'package:alma_chat/data/remote_data_sources/music_datasource.dart';
+import 'package:alma_chat/screen/room/controller/music_library_controller.dart';
 import 'package:alma_chat/screen/room/controller/vip_controller.dart';
 import 'package:alma_chat/screen/wallet/controllers/wallet_controller.dart';
 import 'package:dio/dio.dart';
@@ -101,4 +102,5 @@ initInjections() async {
   Get.put(VipController(), permanent: true);
   Get.put(WalletController(sl<InAppPurchase>(), sl<PaymentRepository>()),
       permanent: true);
+  // Get.lazyPut(() => MusicLibraryController(sl<MusicLibraryRepository>()));
 }

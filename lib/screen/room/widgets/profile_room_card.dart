@@ -1,4 +1,6 @@
+import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:alma_chat/app_controller.dart';
+import 'package:alma_chat/screen/host_management/widgets/guest_activity_details.dart';
 import 'package:alma_chat/screen/room/controller/gifts_room_controller.dart';
 import 'package:alma_chat/screen/room/widgets/user_badges.dart';
 import 'package:alma_chat/widgets/image_preview.dart';
@@ -94,7 +96,9 @@ class ProfileRoomCard extends GetView<RoomUserOperationsController> {
                         showImageView(member.profileImage ?? '');
                       },
                       child: ProfileImageWithGifFrame(
-                          user: member, ifEdited: false)),
+                        user: member,
+                        ifEdited: false,
+                      )),
                   const SizedBox(
                     height: 10,
                   ),
@@ -133,10 +137,20 @@ class ProfileRoomCard extends GetView<RoomUserOperationsController> {
                       ),
                       Column(
                         children: [
-                          Text(
-                            Utils.fullName(user: member),
-                            style: const TextStyle(
-                              color: Colors.white,
+                          GestureDetector(
+                            onTap: () {
+                              if (member.id == null) {
+                                return;
+                              }
+                              Get.toNamed(AppRoute.VisitUser,
+                                  arguments: (member.id)!);
+
+                            },
+                            child: Text(
+                              Utils.fullName(user: member),
+                              style: const TextStyle(
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -204,8 +218,11 @@ class ProfileRoomCard extends GetView<RoomUserOperationsController> {
                     height: 10,
                   ),
                   Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [UserBadges(user: member)]),
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      UserBadges(user: member),
+                    ],
+                  ),
                   if (controller.metrics.isNotEmpty) _getStatistics(),
                   _getOptions(context),
                   const SizedBox(

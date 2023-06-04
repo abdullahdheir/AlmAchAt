@@ -161,9 +161,10 @@ class FriendsDetails extends GetView<ProfileController> {
                           SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Text(
-                                style: text_style_medium_black.copyWith(
-                                    fontWeight: FontWeight.w500),
-                                Utils.fullName(user: userList[idx])),
+                              style: text_style_medium_black.copyWith(
+                                  fontWeight: FontWeight.w500),
+                              Utils.fullName(user: userList[idx]),
+                            ),
                           ),
                           UserBadges(user: userList[idx]),
                         ],

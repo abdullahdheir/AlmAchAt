@@ -2,9 +2,11 @@
 
 import 'package:alma_chat/screen/home/screens/home_screen.dart';
 import 'package:alma_chat/screen/private_messages/outer/screens/outer_chats_screen.dart';
+import 'package:alma_chat/screen/room/widgets/exit_room.dart';
 import 'package:alma_chat/screen/system_messages/screen/system_messages_screen.dart';
 import 'package:alma_chat/screen/user_profile/profile/screens/edit_profile.dart';
 import 'package:alma_chat/screen/user_profile/profile/screens/profile.dart';
+import 'package:alma_chat/widgets/exit_dialog.dart';
 import 'package:draggable_fab/draggable_fab.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -31,19 +33,25 @@ class Home extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      return Scaffold(
-        extendBody: true,
-        resizeToAvoidBottomInset: true,
-        bottomNavigationBar: BottomBar(),
-        body: pages[bottomController.selectedIndex.value],
-        floatingActionButton: Visibility(
-          visible: controller.appController.activeRoom,
-          child: DraggableFab(
-            child: MinimizedRoom(),
+    return Obx(
+      () => WillPopScope(
+        onWillPop: () async {
+          Get.dialog(exitAppDialog(true));
+          return true;
+        },
+        child: Scaffold(
+          extendBody: true,
+          resizeToAvoidBottomInset: true,
+          bottomNavigationBar: BottomBar(),
+          body: pages[bottomController.selectedIndex.value],
+          floatingActionButton: Visibility(
+            visible: controller.appController.activeRoom,
+            child: DraggableFab(
+              child: MinimizedRoom(),
+            ),
           ),
         ),
-      );
-    });
+      ),
+    );
   }
 }

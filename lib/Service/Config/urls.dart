@@ -10,8 +10,7 @@ const String API_URL = isDebug
     : 'https://back.alma-chat.com/api';
 const String STORAGE_URL = isDebug
     ? 'https://test.alma-chat.com/storage/'
-    : 'https://back.alma-chat.com/api';
-
+    : 'https://back.alma-chat.com/storage/';
 
 const String COUNTRIES = '$API_URL/countries';
 

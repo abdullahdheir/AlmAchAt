@@ -99,25 +99,25 @@ class Auth extends GetView<AuthController> {
                         ),
                       ),
                     ),
-                    const SizedBox(
-                      width: 20,
-                    ),
-                    InkWell(
-                      onTap: () async {
-                        controller.socialEntry(socialProvider: 'facebook');
-                      },
-                      child: CircleAvatar(
-                        backgroundColor: Colors.transparent,
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(
-                            100.0,
-                          ),
-                          child: Image.asset(
-                            "assets/images/facebook.png",
-                          ),
-                        ),
-                      ),
-                    ),
+                    // const SizedBox(
+                    //   width: 20,
+                    // ),
+                    // InkWell(
+                    //   onTap: () async {
+                    //     controller.socialEntry(socialProvider: 'facebook');
+                    //   },
+                    //   child: CircleAvatar(
+                    //     backgroundColor: Colors.transparent,
+                    //     child: ClipRRect(
+                    //       borderRadius: BorderRadius.circular(
+                    //         100.0,
+                    //       ),
+                    //       child: Image.asset(
+                    //         "assets/images/facebook.png",
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
                   ],
                 ),
                 SizedBox(
