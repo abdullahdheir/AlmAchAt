@@ -443,5 +443,6 @@ const Map<String, String> arAR = {
   'sorry': 'عذراً',
   'only_on_mic_users_run_music': 'يجب أن تكون على المايك لتشغيل الموسيقى',
   'Comments wall':'حائط التعليقات',
-  'Support record':'سجل الدعم'
+  'Support record':'سجل الدعم',
+  'access denied':'تم رفض الدخول\nغير مسموح استخدام هذه النسخة'
 };

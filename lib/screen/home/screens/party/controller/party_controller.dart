@@ -34,7 +34,18 @@ class PartyController extends GetxController {
   final AppController appController = Get.find<AppController>();
   final HomeController homeController = Get.find<HomeController>();
 
-  late RxList<Room?> liveRooms = <Room?>[].obs;
+  late RxList<Room?> liveRooms = <Room?>[
+//  Room(id: 123,activeCount: 5,coins: 300,name: "الغرفة الرسمية",mics: 20,welcomeMessage: "اهلا و سهلا بكم",
+//  image: "assets/images/13_1200x630_bg.jpg",bgImage: "assets/images/home_card_back.png"),
+//  Room(id: 123,activeCount: 12,coins: 7000,name: "مصطفى عويضه",mics: 20,welcomeMessage: "اهلا و سهلا بكم",
+//  image: "assets/images/13_1200x630_bg.jpg",bgImage: "assets/images/home_card_back.png"),
+//  Room(id: 123,activeCount: 12,coins: 7000,name: "مصطفى عويضه",mics: 20,welcomeMessage: "اهلا و سهلا بكم",
+//  image: "assets/images/13_1200x630_bg.jpg",bgImage: "assets/images/home_card_back.png"),
+//   Room(id: 123,activeCount: 12,coins: 7000,name: "مصطفى عويضه",mics: 20,welcomeMessage: "اهلا و سهلا بكم",
+//  image: "assets/images/13_1200x630_bg.jpg",bgImage: "assets/images/home_card_back.png"),
+//   Room(id: 123,activeCount: 12,coins: 7000,name: "مصطفى عويضه",mics: 20,welcomeMessage: "اهلا و سهلا بكم",
+//  image: "assets/images/13_1200x630_bg.jpg",bgImage: "assets/images/home_card_back.png"),
+  ].obs;
   late RxList<Room?> countryRooms = <Room?>[].obs;
   late Rx<CountryStatistics> countryStatistics = CountryStatistics().obs;
 

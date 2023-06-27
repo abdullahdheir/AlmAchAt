@@ -407,7 +407,7 @@ _effectBtn(BuildContext context,RoomChatController? controller){
  return MediaQuery.of(context).viewInsets.bottom == 0
       ? GestureDetector(
     onTap: () {
-      controller!.disabledGifs.value =
+      controller.disabledGifs.value =
       !controller.disabledGifs.value;
       controller.update();
     },

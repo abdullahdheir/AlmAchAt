@@ -24,12 +24,15 @@ import 'package:alma_chat/data/remote_data_sources/user_datasource.dart';
 import 'package:alma_chat/data/remote_data_sources/vip_datasource.dart';
 import 'package:alma_chat/data/remote_data_sources/music_datasource.dart';
 import 'package:alma_chat/screen/room/controller/vip_controller.dart';
+import 'package:alma_chat/screen/security/controller/security_controller.dart';
 import 'package:alma_chat/screen/wallet/controllers/wallet_controller.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_it/get_it.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+
+import 'app_version.dart';
 
 final sl = GetIt.instance;
 
@@ -39,7 +42,8 @@ initInjections() async {
   final Map<String, String> headers = {
     'Accept': 'application/json',
     'Authorization': 'Bearer $token',
-    'x-localization': Get.locale == const Locale('ar') ? 'ar' : 'en'
+    'x-localization': Get.locale == const Locale('ar') ? 'ar' : 'en',
+    'x-version':AppVersion.appVersion
   };
   final Dio dio = Dio();
   dio.options = BaseOptions(headers: headers);
@@ -99,6 +103,7 @@ initInjections() async {
           storageController: sl<StorageController>()),
       permanent: true);
   Get.put(VipController(), permanent: true);
+  Get.put(SecurityController(), permanent: true);
   Get.put(WalletController(sl<InAppPurchase>(), sl<PaymentRepository>()),
       permanent: true);
 }

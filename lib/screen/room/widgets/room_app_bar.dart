@@ -61,14 +61,14 @@ class RoomAppBar extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _appBarTitle(controller?.room.value?.name ??
+                                _appBarTitle(controller.room.value?.name ??
                                     'room name'.tr),
                                 const SizedBox(
                                   height: 5,
                                 ),
                                 Row(children: [
                                   _appBarTitle(
-                                      'ID: ${controller?.room.value?.uID ?? '12345'}'),
+                                      'ID: ${controller.room.value?.uID ?? '12345'}'),
                                   const SizedBox(
                                     width: 5,
                                   ),
@@ -106,13 +106,13 @@ class RoomAppBar extends StatelessWidget {
                               borderRadius: BorderRadius.circular(35),
                               color: Colors.white24),
                           child: Text(
-                            controller?.room.value?.pinnedMessage ??
+                            controller.room.value?.pinnedMessage ??
                                 'pinned message'.tr,
                             style: const TextStyle(
                                 color: Colors.white, fontSize: 10),
                           )),
                       !dummy
-                          ? _coinCount(context, controller?.room.value?.coins,controller)
+                          ? _coinCount(context, controller.room.value?.coins,controller)
                           : const SizedBox(),
 
 

@@ -437,5 +437,6 @@ const Map<String, String> enUS = {
   'photo': 'photo',
   'music': 'music',
   'sorry': 'Sorry',
-  'only_on_mic_users_run_music': 'Must be on mic to play music!'
+  'only_on_mic_users_run_music': 'Must be on mic to play music!',
+  'access denied':'Access Denied \n You can not use this version'
 };

@@ -9,7 +9,6 @@ import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/storage_controller.dart';
 import 'package:alma_chat/screen/direct_support/controllers/direct_support_controller.dart';
 import 'package:alma_chat/screen/home/controller/bottom_bar_controller.dart';
-import 'package:alma_chat/screen/private_messages/outer/controller/chats_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';

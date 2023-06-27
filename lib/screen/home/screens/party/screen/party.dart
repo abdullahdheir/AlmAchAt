@@ -1,7 +1,7 @@
 import 'package:alma_chat/Service/Config/theme.dart';
 import 'package:alma_chat/Service/Config/widgets.dart';
 import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
-import 'package:alma_chat/screen/home/widgets/room_type.dart';
+
 import 'package:alma_chat/widgets/party_grid_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -56,11 +56,21 @@ class Party extends GetView<PartyController> {
                               )
                             : Container(
                                 margin: const EdgeInsets.only(bottom: 60),
-                                child: StaggeredGrid.count(
-                                  crossAxisCount: 2,
-                                  crossAxisSpacing: 4,
-                                  mainAxisSpacing: 4,
-                                  children: _getItems(),
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    children: [
+                                     
+                                       SizedBox(height: 20,),  
+                                     PartyGridCard(idx: 0,isAdminRoom: true),
+                                     SizedBox(height: 20,),
+                                      StaggeredGrid.count(
+                                        crossAxisCount: 2,
+                                        crossAxisSpacing: 4,
+                                        mainAxisSpacing: 4,
+                                        children: _getItems(),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                       ),
@@ -74,7 +84,7 @@ class Party extends GetView<PartyController> {
 
   _getItems() {
     List<Widget> list = [];
-    for (int i = 0; i < controller.liveRooms.length; i++) {
+    for (int i = 1; i < controller.liveRooms.length; i++) {
       int count = 1;
       // if (i == 0) count = 2;
       list.add(StaggeredGridTile.count(crossAxisCellCount: count, mainAxisCellCount: count, child: PartyGridCard(idx: i)));

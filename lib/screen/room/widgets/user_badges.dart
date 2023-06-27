@@ -41,8 +41,9 @@ class UserBadges extends GetView<RoomChatController> {
                     child: getVipLevel(user: user),
                   ),
                 ),
-              if (user?.gender != null) _gender(),
-              if (user?.agency != null) _agency()
+                //تم اخفاء ظهور الجنس و العمر اذا اردت الاظهار  الغي التعليق
+              // if (user?.gender != null) _gender(),
+               if (user?.agency != null) _agency()
             ],
           ),
         ),
@@ -50,37 +51,37 @@ class UserBadges extends GetView<RoomChatController> {
     );
   }
 
-  _gender() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 5),
-      height: 16,
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5),
-          gradient: const LinearGradient(colors: [Colors.pink, Colors.blue])),
-      padding: const EdgeInsets.symmetric(horizontal: 5),
-      child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            user?.gender == 'male'
-                ? const Icon(
-                    FontAwesomeIcons.mars,
-                    size: 10,
-                    color: Colors.white,
-                  )
-                : const Icon(
-                    FontAwesomeIcons.venus,
-                    size: 10,
-                    color: Colors.white,
-                  ),
-            const SizedBox(
-              width: 5,
-            ),
-            Text(Utils.birthDateToAge(date: user!.birth),
-                style: const TextStyle(color: Colors.white, fontSize: 10))
-          ]),
-    );
-  }
+  // _gender() {
+  //   return Container(
+  //     margin: const EdgeInsets.symmetric(horizontal: 5),
+  //     height: 16,
+  //     decoration: BoxDecoration(
+  //         borderRadius: BorderRadius.circular(5),
+  //         gradient: const LinearGradient(colors: [Colors.pink, Colors.blue])),
+  //     padding: const EdgeInsets.symmetric(horizontal: 5),
+  //     child: Row(
+  //         crossAxisAlignment: CrossAxisAlignment.center,
+  //         mainAxisAlignment: MainAxisAlignment.center,
+  //         children: [
+  //           user?.gender == 'male'
+  //               ? const Icon(
+  //                   FontAwesomeIcons.mars,
+  //                   size: 10,
+  //                   color: Colors.white,
+  //                 )
+  //               : const Icon(
+  //                   FontAwesomeIcons.venus,
+  //                   size: 10,
+  //                   color: Colors.white,
+  //                 ),
+  //           const SizedBox(
+  //             width: 5,
+  //           ),
+  //           Text(Utils.birthDateToAge(date: user!.birth),
+  //               style: const TextStyle(color: Colors.white, fontSize: 10))
+  //         ]),
+  //   );
+  // }
 
   _agency() {
     return Container(
