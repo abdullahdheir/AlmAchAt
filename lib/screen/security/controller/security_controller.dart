@@ -22,15 +22,16 @@ class SecurityController extends GetxController {
   }
 
   goToAccessDeniedPage() {
-    Get.offAll(const DeniedAccess());
+    Get.offAll(() => const DeniedAccess());
   }
 
   Future initDetector() async {
     log("SecurityController: Start initDetector");
 
-    String sh256 =
+    const String sh256 =
         "B3:A8:9A:D3:88:F0:1C:5F:BD:09:59:A6:DE:DE:77:54:51:2D:33:FA:AF:34:0A:C8:E9:CE:F6:41:76:3F:12:6A";
-    String base64Hash = hashConverter.fromSha256toBase64(sh256);
+    final String base64Hash = hashConverter.fromSha256toBase64(sh256);
+    
     final config = TalsecConfig(
       /// For Android
       androidConfig: AndroidConfig(
@@ -39,7 +40,7 @@ class SecurityController extends GetxController {
 
       ),
       watcherMail: 'almatest10@gmail.com',
-      isProd: true,
+      isProd: false,
     );
 
     final callback = ThreatCallback(

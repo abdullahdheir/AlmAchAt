@@ -299,15 +299,16 @@ class RoomChatController extends GetxController
             : null,
       )
           .onError(
-        (error, stackTrace) {
+        (error, stackTrace) async {
           log('join room error $error');
           try {
-             Get.delete<RoomChatController>();
-           Get.until((route) => Get.currentRoute == AppRoute.MAIN_HOME);
+            await leave().then((value) {
+              Get.until((route) => Get.currentRoute == AppRoute.MAIN_HOME);
+            });
+            // Get.delete<RoomChatController>();
           } catch (e) {
             log(e.toString());
           }
-           
         },
       );
     } catch (e) {
