@@ -14,7 +14,6 @@ class Follow extends GetView<PartyController> {
     return Obx(
       () => Column(
         children: [
-
           SizedBox(
             height: MediaQuery.of(context).size.height - 345,
             child: controller.isLoadingFollowingRooms
@@ -50,6 +49,7 @@ class Follow extends GetView<PartyController> {
       itemCount: controller.followingRooms.length,
       itemBuilder: (BuildContext context, index) {
         return InkWell(
+            key: UniqueKey(),
             onTap: () {
               log('join to room ');
               log(controller.followingRooms[index]?.toJson());

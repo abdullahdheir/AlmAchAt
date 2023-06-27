@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../widgets/home_appBar.dart';
 
-class HomeScreen extends GetView<HomeController>{
+class HomeScreen extends GetView<HomeController> {
   const HomeScreen({Key? key}) : super(key: key);
 
   @override
@@ -18,7 +18,6 @@ class HomeScreen extends GetView<HomeController>{
           body: TabBarView(
             physics: const NeverScrollableScrollPhysics(),
             controller: controller.tabController,
-
             children: controller.tabPages,
           ),
         ),

@@ -38,34 +38,39 @@ class RoomChatView extends StatefulWidget {
 }
 
 class _RoomChatViewState extends State<RoomChatView> {
-  late final RoomChatController controller;
-  late final ScrollController scrollController;
-  late final AppController appController;
+  RoomChatController controller = Get.find<RoomChatController>();
+  // late final ScrollController scrollController;
+  AppController appController = Get.find<AppController>();
 
   @override
   void initState() {
     try {
       controller = Get.find<RoomChatController>();
       appController = Get.find<AppController>();
-      scrollController =
+      controller.scrollController =
           ScrollController(initialScrollOffset: controller.lastScrollPostion);
       controller.messages.listen((p0) {
-        if ((scrollController.hasClients && appController.activeRoom) ||
-            (scrollController.hasClients &&
-                (scrollController.position.atEdge ||
-                    (scrollController.offset <
-                            scrollController.position.maxScrollExtent &&
-                        scrollController.offset >
-                            scrollController.position.maxScrollExtent -
-                                200)))) {
-          SchedulerBinding.instance.addPostFrameCallback((_) {
-            Utils.maxScrollController(scrollController);
-          });
+        if (controller.scrollController != null) {
+          if ((controller.scrollController!.hasClients &&
+                  appController.activeRoom) ||
+              (controller.scrollController!.hasClients &&
+                  (controller.scrollController!.position.atEdge ||
+                      (controller.scrollController!.offset <
+                              controller
+                                  .scrollController!.position.maxScrollExtent &&
+                          controller.scrollController!.offset >
+                              controller.scrollController!.position
+                                      .maxScrollExtent -
+                                  200)))) {
+            SchedulerBinding.instance.addPostFrameCallback((_) {
+              Utils.maxScrollController(controller.scrollController!);
+            });
+          }
         }
       });
-      scrollController.addListener(() {
-        if (scrollController.hasClients) {
-          controller.lastScrollPostion = scrollController.offset;
+      controller.scrollController?.addListener(() {
+        if ((controller.scrollController?.hasClients) ?? false) {
+          controller.lastScrollPostion = controller.scrollController!.offset;
         }
       });
     } catch (e) {}
@@ -74,7 +79,8 @@ class _RoomChatViewState extends State<RoomChatView> {
 
   @override
   void dispose() {
-    scrollController.dispose();
+    controller.scrollController?.dispose();
+    // controller.dispose();
     super.dispose();
   }
 
@@ -197,7 +203,8 @@ class _RoomChatViewState extends State<RoomChatView> {
                                                 .addPostFrameCallback(
                                               (_) {
                                                 Utils.maxScrollController(
-                                                    scrollController);
+                                                    controller
+                                                        .scrollController!);
                                               },
                                             );
                                           },
@@ -205,8 +212,8 @@ class _RoomChatViewState extends State<RoomChatView> {
                                             () => controller.hideComments.value
                                                 ? SizedBox.shrink()
                                                 : ListView.builder(
-                                                    controller:
-                                                        scrollController,
+                                                    controller: controller
+                                                        .scrollController,
                                                     scrollDirection:
                                                         Axis.vertical,
                                                     shrinkWrap: true,
@@ -214,11 +221,12 @@ class _RoomChatViewState extends State<RoomChatView> {
                                                         .messages.length,
                                                     itemBuilder:
                                                         (context, index) {
-                                                      scrollController;
+                                                      // scrollController;
                                                       MessageText? message =
                                                           controller
                                                               .messages[index];
                                                       return Row(
+                                                        key: UniqueKey(),
                                                         children: [
                                                           RoomComment(
                                                             message,
@@ -245,7 +253,7 @@ class _RoomChatViewState extends State<RoomChatView> {
                                               .addPostFrameCallback(
                                             (_) {
                                               Utils.maxScrollController(
-                                                  scrollController);
+                                                  controller.scrollController!);
                                             },
                                           );
                                         },

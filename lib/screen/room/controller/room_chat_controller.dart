@@ -65,7 +65,7 @@ class RoomChatController extends GetxController
   final RxBool _showEditBox = false.obs;
   final RxBool textRtl = false.obs;
   RxList<PublicGift> bannerQueue = <PublicGift>[].obs;
-  late final ScrollController scrollController;
+  ScrollController? scrollController;
 
   Rx<PublicGift?> activeBanner = Rxn<PublicGift>();
   final RxString _token = ''.obs;
@@ -85,7 +85,7 @@ class RoomChatController extends GetxController
   final bool _adaptiveStream = true;
   final bool _dynacast = true;
   final bool _busy = false;
-  final bool _fastConnect = true;
+  final bool _fastConnect = false;
 
   // This is for comments animations
   bool isCommentsVisible = true;
@@ -146,7 +146,7 @@ class RoomChatController extends GetxController
   RxBool giftGifVisible = false.obs;
   RxInt currentGifIndex = 0.obs;
   final kitRoom = lk.Room();
-  late final EventsListener<RoomEvent> kitListener;
+  EventsListener<RoomEvent>? kitListener;
   RxBool entranceVisible = false.obs;
   RxList<String> entranceGifs = <String>[].obs;
   RxList<User?> joiningMembers = <User?>[].obs;
@@ -176,11 +176,12 @@ class RoomChatController extends GetxController
 
   addSystemMessage({required String msg, User? userToShow, Function? onTap}) {
     MessageText? systemMessage = MessageText(
-        id: 1,
-        text: msg,
-        systemMessage: true,
-        sender: userToShow ?? User(uID: -1, firstName: '', lastName: ''),
-        onTap: onTap);
+      id: 1,
+      text: msg,
+      systemMessage: true,
+      sender: userToShow ?? User(uID: -1, firstName: '', lastName: ''),
+      onTap: onTap,
+    );
     messages.add(systemMessage);
   }
 
@@ -291,7 +292,7 @@ class RoomChatController extends GetxController
         ),
         fastConnectOptions: _fastConnect
             ? FastConnectOptions(
-                microphone: const TrackOption(enabled: false),
+                microphone: const TrackOption(enabled: true),
                 camera: const TrackOption(enabled: false),
               )
             : null,
@@ -316,7 +317,7 @@ class RoomChatController extends GetxController
   _initKitRoom() {
     kitListener = kitRoom.createListener(synchronized: true);
     kitRoom.addListener(_initParitcipants);
-    kitListener.on<RoomDisconnectedEvent>((p0) => joinKitRoom());
+    kitListener?.on<RoomDisconnectedEvent>((p0) => joinKitRoom());
   }
 
   @override
@@ -407,6 +408,7 @@ class RoomChatController extends GetxController
         if (micIndex != -1) {
           mics[micIndex].speaking = t.participant.isSpeaking;
           mics[micIndex].muted = t.participant.isMuted;
+          mics[micIndex].isLockedFromOwner = t.participant.isDisposed;
           log("_speakingListeners {t.participant} ${t.participant} isSpeaking ${t.participant.isSpeaking} isMuted ${t.participant.isMuted}");
           if (mics[micIndex].muted == true) {
             mics[micIndex].speaking = false;
@@ -428,7 +430,7 @@ class RoomChatController extends GetxController
 
   Future<void> closeConnection() async {
     try {
-      await kitListener.dispose();
+      await kitListener?.dispose();
       kitRoom.removeListener(_initParitcipants);
       _token.value = '';
       await kitRoom.dispose();
@@ -586,6 +588,7 @@ class RoomChatController extends GetxController
             log('um mute my mic error:$e');
           }
           break;
+        default:
       }
     }
   }
@@ -665,6 +668,14 @@ class RoomChatController extends GetxController
     await _removeUserFromMic(userUid: userUId, sendEvent: true);
     mentions.removeWhere((element) => element['id'] == userUId);
     mentions.refresh();
+    int lastMessageIndex = messages.length - 1;
+    if ((messages[lastMessageIndex]?.systemMessage ?? false) &&
+        messages[lastMessageIndex]?.text?.compareTo(
+                ('${data['user']['first_name']} ${data['user']['last_name']} ') +
+                    'left the room'.tr) ==
+            0) {
+      return;
+    }
     addSystemMessage(
       msg: ('${data['user']['first_name']} ${data['user']['last_name']} ') +
           'left the room'.tr,
@@ -749,8 +760,19 @@ class RoomChatController extends GetxController
       log("_userJumpedOnMic $micIndex");
       log("_userJumpedOnMic $data");
       if (mics[micIndex].userUid == null) {
+        for (var mic in mics) {
+          if (mic.userUid == data['user']['UID'].toString()) {
+            mic.userUid = null;
+            mic.isLockedFromOwner = null;
+            mic.muted = null;
+            mic.speaking = null;
+            kickUserFromMic(
+                userUid: data['user']['UID'].toString(), index: mic.index!);
+          }
+        }
         mics[micIndex].userUid = data['user']['UID'].toString();
         mics[micIndex].muted = micMuted.value;
+
         if (micMuted.value) {
           mics[micIndex].speaking = !micMuted.value;
         }
@@ -802,7 +824,7 @@ class RoomChatController extends GetxController
       if (mic.userUid == null) {
         mic.muted = null;
         mic.speaking = null;
-        mic.isLockedFromOwner = null;
+        // mic.isLockedFromOwner = null;
       }
     }
   }
@@ -997,9 +1019,11 @@ class RoomChatController extends GetxController
         type: type,
       );
       if (clearMessage) textController?.clear();
-      // if (scrollController.hasClients) {
-      //   Utils.maxScrollController(scrollController);
-      // }
+      if (scrollController != null) {
+        if (scrollController!.hasClients) {
+          Utils.maxScrollController(scrollController!);
+        }
+      }
     }
   }
 

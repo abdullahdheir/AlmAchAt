@@ -17,7 +17,9 @@ class Party extends GetView<PartyController> {
       () => SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 30,),
+            const SizedBox(
+              height: 30,
+            ),
             //const RoomTypeWidget(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -77,7 +79,14 @@ class Party extends GetView<PartyController> {
     for (int i = 0; i < controller.liveRooms.length; i++) {
       int count = 1;
       // if (i == 0) count = 2;
-      list.add(StaggeredGridTile.count(crossAxisCellCount: count, mainAxisCellCount: count, child: PartyGridCard(idx: i)));
+      list.add(StaggeredGridTile.count(
+        crossAxisCellCount: count,
+        mainAxisCellCount: count,
+        child: PartyGridCard(
+          key: UniqueKey(),
+          idx: i,
+        ),
+      ));
     }
     return list;
   }
