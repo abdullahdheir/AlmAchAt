@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:alma_chat/Service/Debug/print.dart';
-import 'package:alma_chat/injections.dart';
 import 'package:get/get.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 

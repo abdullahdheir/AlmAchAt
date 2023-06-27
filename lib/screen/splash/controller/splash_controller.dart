@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:alma_chat/Repository/auth_repository.dart';
 import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:get/get.dart';
-
 import '../../../Service/storage_controller.dart';
+
 
 class SplashController extends GetxController {
   final StorageController storageController;
@@ -14,19 +14,24 @@ class SplashController extends GetxController {
 
   @override
   void onInit() {
+  
     updateToken();
     super.onInit();
   }
 
+  
+
   updateToken() async {
     String loginToken = storageController.accessToken;
     Timer(const Duration(microseconds: 2), () async {
-      if (loginToken != '') {
-        authRepository.refreshToken();
-        Get.offAllNamed(AppRoute.MAIN_HOME);
-      } else {
-        Get.offAllNamed(AppRoute.Auth);
-      }
+  
+        if (loginToken != '') {
+          authRepository.refreshToken();
+          Get.offAllNamed(AppRoute.MAIN_HOME);
+        } else {
+          Get.offAllNamed(AppRoute.Auth);
+        }
+      
     });
   }
 }

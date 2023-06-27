@@ -38,6 +38,7 @@ class RoomAppBar extends StatelessWidget {
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(
+                  flex: 2,
                   child: Column(
                     children: [
                       _roomImage(controller),
@@ -45,9 +46,7 @@ class RoomAppBar extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(
-                  width: 10,
-                ),
+
                 Expanded(
                   flex: 5,
                   child: Column(
@@ -57,7 +56,6 @@ class RoomAppBar extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            // flex: 4,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

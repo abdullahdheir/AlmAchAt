@@ -117,7 +117,7 @@ Widget getLevel(int? levelNumber) {
                   style: text_style_vsmall.copyWith(
                       fontSize: 8, fontWeight: FontWeight.w700),
                   maxLines: 1,
-                  'LEVEL .${levelNumber ?? 1}'),
+                  'LV .${levelNumber ?? 1}'),
             ),
           ),
           SizedBox(

@@ -97,7 +97,7 @@ class NoEnoughCoin extends StatelessWidget {
                                   () => const WalletScreen(),
                                   binding: WalletBinding(),
                                 );
-                                state(() => {log('refresh')});
+                                state(() => log('refresh'));
                               },
                               child: Container(
                                 height: Utils.iphoneSize(33, height: true),

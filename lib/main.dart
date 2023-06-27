@@ -15,13 +15,12 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:overlay_support/overlay_support.dart';
-
 import 'init_notification.dart';
 
 void main() async {
   WidgetsBinding bindings = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: bindings);
-
+  
   ///check for validate sdk for deep link
   FlutterBranchSdk.validateSDKIntegration();
 

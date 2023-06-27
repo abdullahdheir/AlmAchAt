@@ -36,11 +36,11 @@ class RoomTypeWidget extends GetView<PartyController> {
               //const SizedBox(width: 2,),
               _titleText(),
               const SizedBox(
-                width: 8,
+                width: 3,
               ),
               _categories(),
               const SizedBox(
-                width: 20,
+                width: 10,
               ),
               Row(
                 children: [_search(), _notifications()],
@@ -172,10 +172,7 @@ class RoomTypeWidget extends GetView<PartyController> {
   }
 
   _titleText() {
-    return SizedBox(
-      // width: Get.width - 180,
-      height: 21,
-
+    return FittedBox(
       child: Text(
         'choose type'.tr,
         style: const TextStyle(

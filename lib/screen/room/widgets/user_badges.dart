@@ -47,8 +47,9 @@ class UserBadges extends GetView<RoomChatController> {
                     child: getVipLevel(user: user),
                   ),
                 ),
-              if (user?.gender != null) _gender(),
-              if (user?.agency != null) _agency(),
+                //تم اخفاء ظهور الجنس و العمر اذا اردت الاظهار  الغي التعليق
+              // if (user?.gender != null) _gender(),
+               if (user?.agency != null) _agency()
             ],
           ),
         ),

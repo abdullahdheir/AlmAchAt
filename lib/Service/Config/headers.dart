@@ -1,3 +1,5 @@
+import 'package:alma_chat/app_version.dart';
+
 import '../../Service/storage_controller.dart';
 
 class AppHeaders {
@@ -5,6 +7,7 @@ class AppHeaders {
     Map<String, dynamic> heads = {
       'Accept': 'application/json',
       'x-localization': 'ar',
+       'x-version':AppVersion.appVersion
     };
     if (extra != null) heads.addAll(extra);
     return heads;

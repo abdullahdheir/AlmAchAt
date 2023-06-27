@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../app_version.dart';
+
 class BaseDataSource {
   Map<String, String>? headers;
   final Dio dio;
@@ -70,7 +72,8 @@ class BaseDataSource {
           data: body,
           options: Options(headers: {
             'Accpet': 'application/json',
-            'x-localization': Get.locale == const Locale('ar') ? 'ar' : 'en'
+            'x-localization': Get.locale == const Locale('ar') ? 'ar' : 'en',
+            'x-version':AppVersion.appVersion
           }));
 
       final data = response.data;
@@ -79,6 +82,8 @@ class BaseDataSource {
       }
       return data;
     } on DioError catch (e) {
+      log(e.message);
+      log(e.response?.statusCode);
       if (e.response == null) {
         throw NetworkException();
       }
