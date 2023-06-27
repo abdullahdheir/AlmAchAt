@@ -2,31 +2,25 @@ import 'package:alma_chat/screen/security/controller/security_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
-
 class DeniedAccess extends GetView<SecurityController> {
   const DeniedAccess({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-   
+    return Scaffold(
       body: SafeArea(
         child: Obx(() {
-      
-          return  Column(
-     children: [
-  Image.asset("assets/images/accessde.gif",),
- const SizedBox(height: 30,),
-  Text(controller.commonNote)
-
-
-
-
-     ],
-
+          return Column(
+            children: [
+              Image.asset(
+                "assets/images/accessde.gif",
+              ),
+              const SizedBox(
+                height: 30,
+              ),
+              Text(controller.commonNote)
+            ],
           );
-          
         }),
       ),
     );

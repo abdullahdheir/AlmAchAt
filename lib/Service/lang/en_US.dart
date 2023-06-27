@@ -458,7 +458,7 @@ const Map<String, String> enUS = {
   'music': 'music',
   'sorry': 'Sorry',
   'only_on_mic_users_run_music': 'Must be on mic to play music!',
-  'access denied':'Access Denied \n You can not use this version'
+  'access denied':'Access Denied \n You can not use this version',
   'check_your_country': 'Please Check your country in your profile',
   'confirm exit app': 'Are you sure you want to exit the app?'
 };
