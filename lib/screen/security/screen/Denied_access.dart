@@ -9,19 +9,22 @@ class DeniedAccess extends GetView<SecurityController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Obx(() {
-          return Column(
-            children: [
-              Image.asset(
-                "assets/images/accessde.gif",
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-              Text(controller.commonNote)
-            ],
-          );
-        }),
+        child: 
+         Center(
+           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  "assets/images/accessde.gif",
+                ),
+                const SizedBox(
+                  height: 30,
+                ),
+                Text(controller.commonNote)
+              ],
+            ),
+         )
+       
       ),
     );
   }

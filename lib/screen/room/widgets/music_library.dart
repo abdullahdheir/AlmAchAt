@@ -21,82 +21,87 @@ class MusicLibrary extends GetView<MusicLibraryController> {
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 20),
-                      width: MediaQuery.of(context).size.width,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 10),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(36),
-                        gradient: musicLibraryGradient,
-                      ),
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        Container(
-                          height: 200,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(36),
-                              color: const Color(0xffD9D9D9).withOpacity(0.6),
-                              backgroundBlendMode: BlendMode.overlay),
-                          child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Center(
-                                  child: Text(
-                                    'add to music'.tr,
-                                    style: const TextStyle(
-                                        color: Colors.white, fontSize: 17),
+                    SingleChildScrollView(
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                        width: MediaQuery.of(context).size.width,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 10),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(36),
+                          gradient: musicLibraryGradient,
+                        ),
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                          Container(
+                            height: 200,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(36),
+                                color: const Color(0xffD9D9D9).withOpacity(0.6),
+                                backgroundBlendMode: BlendMode.overlay),
+                            child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Center(
+                                    child: Text(
+                                      'add to music'.tr,
+                                      style: const TextStyle(
+                                          color: Colors.white, fontSize: 17),
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                addToMusicButton(),
-                              ]),
-                        ),
-                        const SizedBox(
-                          height: 15,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Text(
-                              'your music'.tr,
-                              style: const TextStyle(color: Colors.white),
-                            ),
-                            const SizedBox(
-                              width: 10,
-                            ),
-                            Container(
-                              height: 3,
-                              width: MediaQuery.of(context).size.width / 2.5,
-                              decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(25)),
-                            ),
-                            const SizedBox(width: 10),
-                            Container(
-                              width: 25,
-                              height: 25,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                      width: 2, color: Colors.white)),
-                              child: const Icon(Icons.search,
-                                  color: Colors.white, size: 15),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 15,
-                        ),
-                        ListView.builder(
-                            scrollDirection: Axis.vertical,
-                            shrinkWrap: true,
-                            itemCount: controller.music.length,
-                            itemBuilder: (context, index) {
-                              return musicItem(controller.music[index]);
-                            })
-                      ]),
+                                  const SizedBox(
+                                    height: 20,
+                                  ),
+                                  addToMusicButton(),
+                                ]),
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Text(
+                                'your music'.tr,
+                                style: const TextStyle(color: Colors.white),
+                              ),
+                              const SizedBox(
+                                width: 10,
+                              ),
+                              Container(
+                                height: 3,
+                                width: MediaQuery.of(context).size.width / 2.5,
+                                decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(25)),
+                              ),
+                              const SizedBox(width: 10),
+                              Container(
+                                width: 25,
+                                height: 25,
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                        width: 2, color: Colors.white)),
+                                child: const Icon(Icons.search,
+                                    color: Colors.white, size: 15),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                          Container(
+                            height: 500,
+                            child: ListView.builder(
+                                scrollDirection: Axis.vertical,
+                                shrinkWrap: true,
+                                itemCount: controller.music.length,
+                                itemBuilder: (context, index) {
+                                  return musicItem(controller.music[index]);
+                                }),
+                          )
+                        ]),
+                      ),
                     ),
                     Positioned(
                         top: -25,

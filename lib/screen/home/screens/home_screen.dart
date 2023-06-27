@@ -14,7 +14,7 @@ class HomeScreen extends GetView<HomeController> {
         child: Scaffold(
           appBar: homeAppBar(context, controller.appController.user!),
           extendBody: true,
-          backgroundColor: Colors.white,
+          backgroundColor: Color.fromARGB(255, 232, 118, 186),
           body: TabBarView(
             physics: const NeverScrollableScrollPhysics(),
             controller: controller.tabController,

@@ -84,9 +84,17 @@ class MicSeat extends StatelessWidget {
                   height: width,
                   decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white38,
-                      border: Border.all(width: 1, color: Colors.white30)),
-                  child: const Icon(Icons.lock, color: Colors.white),
+                      color: Colors.white.withOpacity(0.5),
+                      ),
+                  child: Stack(
+                    children: [
+   Center(child: Image.asset("assets/images/newmic.gif",fit: BoxFit.contain,)),
+
+                       Positioned(
+                        left: 0,
+                        child: Image.asset("assets/images/lock21.png",fit: BoxFit.contain,width: 30,height: 30,))
+                    ],
+                  ),
                 ),
               )
             : Positioned(
@@ -97,9 +105,9 @@ class MicSeat extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white38,
-                      border: Border.all(width: 1, color: Colors.white30)),
-                  child: const Icon(Icons.mic, color: Colors.white),
+                      color: Colors.white.withOpacity(0.5),
+                      ),
+                  child:  Image.asset("assets/images/newmic.gif",fit: BoxFit.contain,),
                 ),
               ),
       ],

@@ -63,7 +63,7 @@ class Party extends GetView<PartyController> {
                                     children: [
                                      
                                        SizedBox(height: 20,),  
-                                     PartyGridCard(idx: 0,isAdminRoom: true),
+                                     PartyGridCard(idx: controller.adminRoomIndex.value,isAdminRoom: true),
                                      SizedBox(height: 20,),
                                       StaggeredGrid.count(
                                         crossAxisCount: 2,

@@ -34,6 +34,7 @@ import '../../../Model/room.dart' as m;
 import '../../../Model/room.dart';
 import '../../../Repository/room_gift_repository.dart';
 import '../../../Repository/telegram_repository.dart';
+import '../../../Service/Router/routes.dart';
 import '../../../Service/util.dart';
 import '../../search/controller/search_controller.dart';
 import '../widgets/accpet_invite.dart';
@@ -300,9 +301,13 @@ class RoomChatController extends GetxController
           .onError(
         (error, stackTrace) {
           log('join room error $error');
-          // Get.delete<RoomChatController>();
-          // Get.until((route) => Get.currentRoute == AppRoute.MAIN_HOME);
-          // dispose();
+          try {
+             Get.delete<RoomChatController>();
+           Get.until((route) => Get.currentRoute == AppRoute.MAIN_HOME);
+          } catch (e) {
+            log(e.toString());
+          }
+           
         },
       );
     } catch (e) {

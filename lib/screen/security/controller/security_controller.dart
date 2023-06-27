@@ -36,7 +36,7 @@ class SecurityController extends GetxController {
       androidConfig: AndroidConfig(
         packageName: 'com.alma.alma_chat',
         signingCertHashes: [base64Hash],
-        supportedStores: ['adb'],
+
       ),
       watcherMail: 'almatest10@gmail.com',
       isProd: true,
