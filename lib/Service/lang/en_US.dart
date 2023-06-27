@@ -14,7 +14,8 @@ const Map<String, String> enUS = {
   'confirm password': 'Confirm password',
   'female': 'Female',
   'male': 'Male',
-  'register validation': 'If you enter the data, it means that you agree on all the conditions within the application',
+  'register validation':
+      'If you enter the data, it means that you agree on all the conditions within the application',
   'continue': 'Continue',
   'register': 'Register',
   'register using': 'Register using',
@@ -63,11 +64,13 @@ const Map<String, String> enUS = {
   'entering room': 'Entering roomم',
   'comments': 'Comments wall',
   'default room name': 'Best night together',
-  'default room pinned message': 'The challenge starts within the next few hours',
+  'default room pinned message':
+      'The challenge starts within the next few hours',
   'change': 'Change',
   'type now': 'Type now',
   'number of room mics': 'Number of room mics',
-  'confirm changes': 'Dear user, make sure of your choice before applying your changes',
+  'confirm changes':
+      'Dear user, make sure of your choice before applying your changes',
   'cancel': 'Cancel',
   'success': 'Success',
   'updated successfully': 'Your room is updated successfully',
@@ -92,7 +95,8 @@ const Map<String, String> enUS = {
   'message': 'Message',
   'follow': 'Follow',
   'followings': 'Following',
-  'you can share room using': ':::::::::::::::::: You can share room using ::::::::::::::::::',
+  'you can share room using':
+      ':::::::::::::::::: You can share room using ::::::::::::::::::',
   'copy link': 'copy link',
   'sms app not found': 'SMS app not found',
   'no search results': 'Sorry, no search results',
@@ -146,7 +150,8 @@ const Map<String, String> enUS = {
   'error in verify': 'The activation code you entered is wrong',
   'keep privacy': 'We are keen on your information',
   're verify': 'Check the code again',
-  'completed verify': 'The account has been confirmed by the mobile phone number',
+  'completed verify':
+      'The account has been confirmed by the mobile phone number',
   'confirm exit room': 'Are you sure you want to get out of the room?',
   'confirm logout': 'Are you sure you want to logout?',
   'yes exit': 'yes exit',
@@ -161,7 +166,7 @@ const Map<String, String> enUS = {
   'enter diamonds count': 'enter diamonds count',
   'enter diamonds count first': 'enter diamonds count first',
   'version details': 'Version details',
-  'version': 'Current version 2.4.0',
+  'version': 'Current version 1.3.0',
   'request update': 'Request update',
   'latest update': 'Latest update',
   'country name flag': 'Country name and flag',
@@ -182,7 +187,8 @@ const Map<String, String> enUS = {
   'verification code': 'Verification code',
   'verify code': 'Verify code',
   'keep your security': 'Keep your info secured',
-  'strong password': 'You have to include upper case letters and symbols in order to create a strong password',
+  'strong password':
+      'You have to include upper case letters and symbols in order to create a strong password',
   'verify change password': 'Change password',
   'Can\'t be empty': 'Can\'t be empty ',
   'too short': 'Password is too short',
@@ -190,7 +196,8 @@ const Map<String, String> enUS = {
   'new password': 'New password',
   'Deleted account successfully': 'Deleted account successfully',
   'delete account warning': 'Delete account warning',
-  'are you sure you want to delete this account?': 'Are you sure you want to delete your account?',
+  'are you sure you want to delete this account?':
+      'Are you sure you want to delete your account?',
   'network error': 'There is an error with your connection',
   'server error': 'Server error',
   'changed password successfully': 'Changed password successfully',
@@ -200,11 +207,14 @@ const Map<String, String> enUS = {
   'call us': 'Call us',
   'purchase cost': 'purchase cost',
   'charge system': 'Charge system',
-  'i am sure of the information entered above': 'i am sure of the information entered above',
+  'i am sure of the information entered above':
+      'i am sure of the information entered above',
   'send coins': 'send coins',
   'diamonds not enough': 'not enough diamonds',
-  'enter the amount of coins to be transferred': 'enter the amount of coins to be transferred',
-  'enter the UID of the person you want to transfer to': 'enter the UID of the person you want to transfer to',
+  'enter the amount of coins to be transferred':
+      'enter the amount of coins to be transferred',
+  'enter the UID of the person you want to transfer to':
+      'enter the UID of the person you want to transfer to',
   'enter valid UID': 'enter valid UID',
   'search agency': 'search',
   'enter agency id number': 'enter agency id number',
@@ -213,9 +223,11 @@ const Map<String, String> enUS = {
   'join now': 'join now',
   'join requests': 'Join requests',
   'message request': 'Message request',
-  'i am sure I want to announce the agency': 'I am sure I want to announce the agency',
+  'i am sure I want to announce the agency':
+      'I am sure I want to announce the agency',
   'description': 'description:',
-  'are you sure you want to remove this host': 'are you sure you want to remove this host?',
+  'are you sure you want to remove this host':
+      'are you sure you want to remove this host?',
   'working': 'working',
   'not working': 'not working',
   'hours': 'hours',
@@ -269,9 +281,11 @@ const Map<String, String> enUS = {
   'invite host': 'Invite host',
   'enter the user\'s id': 'Enter the user\'s id',
   'Are you sure of the number above': 'Are you sure of the number above?',
-  'You need to check the box & enter the uid': 'You need to check the box & enter the uid',
+  'You need to check the box & enter the uid':
+      'You need to check the box & enter the uid',
   'send invitation': 'Send invitation',
-  'when the user confirms the invitation he will join your agency': 'When the user confirms the invitation he will join your agency',
+  'when the user confirms the invitation he will join your agency':
+      'When the user confirms the invitation he will join your agency',
   'orders list': 'Orders list',
   'hosts performance': 'Hosts performance',
   'user data': 'User data',
@@ -314,7 +328,8 @@ const Map<String, String> enUS = {
   'The level badge will be displayed on your room, profile card and welcome menu. The higher the level, the more premium badges you will get.':
       'The level badge will be displayed on your room, profile card and welcome menu. The higher the level, the more premium badges you will get.',
   'daily login': 'Daily login',
-  'Entering the audio broadcasting room': 'Entering the audio broadcasting room',
+  'Entering the audio broadcasting room':
+      'Entering the audio broadcasting room',
   'Go up the mic and start chatting': 'Go up the mic and start chatting',
   'How to level up': 'How to level up',
   'When you consume one diamond, you will get one experience point, which increases the number of experience points, and thus the level rises.':
@@ -323,11 +338,13 @@ const Map<String, String> enUS = {
   'levels bonus': 'Levels bonus',
   'levels frames': 'Levels frames',
   'level up method': 'Level up method',
-  'Your level increases gradually as you continue to gain experience points': 'Your level increases gradually as you continue to gain experience points',
+  'Your level increases gradually as you continue to gain experience points':
+      'Your level increases gradually as you continue to gain experience points',
   'How to increase experience points': 'How to increase experience points',
   'Party inside the room': 'Party inside the room',
   'Send gifts using coins': 'Send gifts using coins',
-  'Complete the required tasks and get an increase in experience points': 'Complete the required tasks and get an increase in experience points',
+  'Complete the required tasks and get an increase in experience points':
+      'Complete the required tasks and get an increase in experience points',
   'Watch all levels': 'Watch all levels',
   'today': 'Today',
   'day': 'day',
@@ -365,7 +382,7 @@ const Map<String, String> enUS = {
   'no internet connection': 'No Internet Connection!!!',
   'retry': 'Retry',
   'joined the room': 'Joined the room',
-  'left the room': 'left the room',
+  'left the room': 'Left the room',
   'locked mic': 'locked mic',
   'quantity': 'quantity',
   'lock mic': 'Lock Mic',
@@ -401,9 +418,11 @@ const Map<String, String> enUS = {
   'welcome pinned message': 'Welcome',
   'minimize': 'minimize',
   'profile_frame': 'profile frame',
-  'you don\'t have enough coins to send gifts': 'you don\'t have enough coins to send gifts',
+  'you don\'t have enough coins to send gifts':
+      'you don\'t have enough coins to send gifts',
   'click to charge coins': 'click to charge coins',
-  'when charge your account you can send gifts': 'when charge your account you can send gifts',
+  'when charge your account you can send gifts':
+      'when charge your account you can send gifts',
   'get adds banner error': 'get adds banner error',
   'invite user': 'invite user',
   'mention': 'Mention',
@@ -429,7 +448,8 @@ const Map<String, String> enUS = {
   'Admins': 'Admins',
   'Users': 'Users',
   'Direct Support': 'Support',
-  'purchase success, please wait for admin to approve your request': 'purchase success, please wait for admin to approve your request',
+  'purchase success, please wait for admin to approve your request':
+      'purchase success, please wait for admin to approve your request',
   'clear messages': 'Clear Messages',
   'dice': 'Dice',
   'roshambo': 'Roshambo',
@@ -439,4 +459,6 @@ const Map<String, String> enUS = {
   'sorry': 'Sorry',
   'only_on_mic_users_run_music': 'Must be on mic to play music!',
   'access denied':'Access Denied \n You can not use this version'
+  'check_your_country': 'Please Check your country in your profile',
+  'confirm exit app': 'Are you sure you want to exit the app?'
 };

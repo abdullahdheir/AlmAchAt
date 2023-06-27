@@ -78,6 +78,7 @@ class AuthController extends GetxController {
         await di.sl.reset(dispose: true);
         await initInjections();
         if (userData.countryId != null) {
+          GoogleAuth().signOutGoogle();
           Get.offAllNamed(AppRoute.MAIN_HOME);
         } else {
           Get.offAllNamed(AppRoute.COMPLETE_INFO, arguments: [

@@ -43,7 +43,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                               Directionality(
                                 textDirection: TextDirection.ltr,
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     GestureDetector(
@@ -59,16 +60,21 @@ class CreateRoom extends GetView<CreateRoomController> {
                                               // color: controller.editedProfileImage.value
                                               //     ? Colors.green
                                               color: Colors.red,
-                                              borderRadius: BorderRadius.circular(100),
+                                              borderRadius:
+                                                  BorderRadius.circular(100),
                                               image: const DecorationImage(
-                                                image: AssetImage('assets/homecats/camera-profile.png'),
+                                                image: AssetImage(
+                                                    'assets/homecats/camera-profile.png'),
                                               ),
                                             ),
                                           ),
                                           const SizedBox(
                                             height: 3,
                                           ),
-                                          Text(style: text_style_vsmall_black.copyWith(fontSize: 7), 'change room image'.tr),
+                                          Text(
+                                              style: text_style_vsmall_black
+                                                  .copyWith(fontSize: 7),
+                                              'change room image'.tr),
                                         ],
                                       ),
                                     ),
@@ -77,7 +83,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                                       width: Get.width / 5.9,
                                       decoration: BoxDecoration(
                                         color: Colors.black,
-                                        borderRadius: BorderRadius.circular(100),
+                                        borderRadius:
+                                            BorderRadius.circular(100),
                                         image: DecorationImage(
                                           fit: BoxFit.cover,
                                           image: controller.hasFileImage.value
@@ -86,7 +93,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                                                 )
                                               : MyImage(
                                                   path: controller.image.value,
-                                                  defaultPath: controller.image.value,
+                                                  defaultPath:
+                                                      controller.image.value,
                                                 ).myImageProvider(),
                                         ),
                                       ),
@@ -102,37 +110,49 @@ class CreateRoom extends GetView<CreateRoomController> {
                                 height: 15,
                               ),
                               Container(
-                                height: MediaQuery.of(context).size.height * 0.08,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.08,
                                 decoration: const BoxDecoration(
                                   borderRadius: BorderRadius.all(
                                     Radius.circular(
                                       15,
                                     ),
                                   ),
-                                  gradient: LinearGradient(colors: [
-                                    Color(
-                                      0XFF9f44d3,
-                                    ),
-                                    Colors.white,
-                                  ], end: Alignment.bottomLeft, begin: Alignment.topRight),
+                                  gradient: LinearGradient(
+                                      colors: [
+                                        Color(
+                                          0XFF9f44d3,
+                                        ),
+                                        Colors.white,
+                                      ],
+                                      end: Alignment.bottomLeft,
+                                      begin: Alignment.topRight),
                                   color: Color(
                                     0XFF9f44d3,
                                   ),
                                 ),
                                 //width: MediaQuery.of(context).size.width / 1.05,
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
                                   children: [
                                     Text(
                                       "choose type".tr,
-                                      style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white),
                                     ),
                                     SizedBox(
                                       // height: 40,
-                                      height: MediaQuery.of(context).size.height * 0.06,
-                                      width: MediaQuery.of(context).size.width * 0.48,
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.06,
+                                      width: MediaQuery.of(context).size.width *
+                                          0.48,
                                       child: GetBuilder(
-                                        builder: ((CreateRoomController controller) => _roomTypeDropDown()),
+                                        builder: ((CreateRoomController
+                                                controller) =>
+                                            _roomTypeDropDown()),
                                       ),
                                     ),
                                   ],
@@ -150,7 +170,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                                     textDirection: TextDirection.ltr,
                                   ),
                                   SizedBox(
-                                    width: MediaQuery.of(context).size.width / 3.7,
+                                    width:
+                                        MediaQuery.of(context).size.width / 3.7,
                                     child: ListTile(
                                       title: const Text(
                                         '9',
@@ -158,17 +179,21 @@ class CreateRoom extends GetView<CreateRoomController> {
                                       leading: Radio(
                                         activeColor: const Color(0XFF9f44d3),
                                         value: 9,
-                                        groupValue: controller.selectedMics.value,
+                                        groupValue:
+                                            controller.selectedMics.value,
                                         onChanged: (x) {
-                                          controller.selectedMics.value = x as int;
-                                          controller.room.value!.mics = controller.selectedMics.value - 1;
+                                          controller.selectedMics.value =
+                                              x as int;
+                                          controller.room.value!.mics =
+                                              controller.selectedMics.value - 1;
                                           log(controller.room.value!.mics);
                                         },
                                       ),
                                     ),
                                   ),
                                   SizedBox(
-                                    width: MediaQuery.of(context).size.width / 3.7,
+                                    width:
+                                        MediaQuery.of(context).size.width / 3.7,
                                     child: ListTile(
                                       title: const Text(
                                         '3',
@@ -176,10 +201,13 @@ class CreateRoom extends GetView<CreateRoomController> {
                                       leading: Radio(
                                         activeColor: const Color(0XFF9f44d3),
                                         value: 3,
-                                        groupValue: controller.selectedMics.value,
+                                        groupValue:
+                                            controller.selectedMics.value,
                                         onChanged: (value) {
-                                          controller.selectedMics.value = value as int;
-                                          controller.room.value!.mics = controller.selectedMics.value - 1;
+                                          controller.selectedMics.value =
+                                              value as int;
+                                          controller.room.value!.mics =
+                                              controller.selectedMics.value - 1;
                                           log(controller.room.value!.mics);
                                         },
                                       ),
@@ -201,14 +229,16 @@ class CreateRoom extends GetView<CreateRoomController> {
                                     value: controller.isLive.value,
                                     onChanged: (val) {
                                       controller.isLive.value = val;
-                                      controller.room.value?.live = (val == true ? 1 : 0);
+                                      controller.room.value?.live =
+                                          (val == true ? 1 : 0);
                                     },
                                   ),
                                 ],
                               ),
                               TextField(
                                 onChanged: (value) {
-                                  controller.room.value!.name = controller.nameController.text;
+                                  controller.room.value!.name =
+                                      controller.nameController.text;
                                 },
                                 textInputAction: TextInputAction.next,
                                 controller: controller.nameController,
@@ -216,7 +246,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                                 cursorColor: const Color(0XFF9f44d3),
                                 decoration: InputDecoration(
                                   labelText: 'room name'.tr,
-                                  labelStyle: const TextStyle(color: Colors.black54),
+                                  labelStyle:
+                                      const TextStyle(color: Colors.black54),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(
                                       15,
@@ -256,7 +287,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                               ),
                               TextField(
                                 onChanged: (value) {
-                                  controller.room.value!.pinnedMessage = controller.pinnedMessageController.text;
+                                  controller.room.value!.pinnedMessage =
+                                      controller.pinnedMessageController.text;
                                 },
                                 textInputAction: TextInputAction.next,
                                 controller: controller.pinnedMessageController,
@@ -264,7 +296,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                                 cursorColor: const Color(0XFF9f44d3),
                                 decoration: InputDecoration(
                                   labelText: 'pinned message'.tr,
-                                  labelStyle: const TextStyle(color: Colors.black54),
+                                  labelStyle:
+                                      const TextStyle(color: Colors.black54),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(
                                       15,
@@ -304,7 +337,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                               ),
                               TextField(
                                 onChanged: (value) {
-                                  controller.room.value!.welcomeMessage = controller.welcomeMessageController.text;
+                                  controller.room.value!.welcomeMessage =
+                                      controller.welcomeMessageController.text;
                                 },
                                 textInputAction: TextInputAction.next,
                                 controller: controller.welcomeMessageController,
@@ -312,7 +346,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                                 cursorColor: const Color(0XFF9f44d3),
                                 decoration: InputDecoration(
                                   labelText: 'welcome message'.tr,
-                                  labelStyle: const TextStyle(color: Colors.black54),
+                                  labelStyle:
+                                      const TextStyle(color: Colors.black54),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(
                                       15,
@@ -352,14 +387,16 @@ class CreateRoom extends GetView<CreateRoomController> {
                               ),
                               TextField(
                                 onChanged: (value) {
-                                  controller.room.value!.password = controller.passwordController.text;
+                                  controller.room.value!.password =
+                                      controller.passwordController.text;
                                 },
                                 controller: controller.passwordController,
                                 keyboardType: TextInputType.visiblePassword,
                                 cursorColor: const Color(0XFF9f44d3),
                                 decoration: InputDecoration(
                                   labelText: 'password'.tr,
-                                  labelStyle: const TextStyle(color: Colors.black54),
+                                  labelStyle:
+                                      const TextStyle(color: Colors.black54),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(
                                       15,
@@ -448,7 +485,9 @@ class CreateRoom extends GetView<CreateRoomController> {
                                   }
                                 },
                                 child: Text(
-                                  controller.isUpdateRoom ? 'Update room'.tr : 'Create room'.tr,
+                                  controller.isUpdateRoom
+                                      ? 'Update room'.tr
+                                      : 'Create room'.tr,
                                 ),
                               ),
                               Visibility(
@@ -469,16 +508,22 @@ class CreateRoom extends GetView<CreateRoomController> {
                                           actions: [
                                             TextButton(
                                               onPressed: () async {
-                                                final result = await RoomRepository().deleteRoom(controller.room.value!.id!);
+                                                final result =
+                                                    await RoomRepository()
+                                                        .deleteRoom(controller
+                                                            .room.value!.id!);
                                                 result.fold(
                                                   (l) {
-                                                    controller.homeController.hasRoom.value = false;
-                                                    controller.homeController.myRoom.value = Room();
+                                                    controller.homeController
+                                                        .hasRoom.value = false;
+                                                    controller.homeController
+                                                        .myRoom.value = Room();
                                                     Get.back();
                                                     Get.back();
                                                   },
                                                   (r) {
-                                                    Utils.openSnackBar(title: r.message!);
+                                                    Utils.openSnackBar(
+                                                        title: r.message!);
                                                   },
                                                 );
                                               },
@@ -611,16 +656,23 @@ class CreateRoom extends GetView<CreateRoomController> {
                                           // color: controller.editedProfileImage.value
                                           //     ? Colors.green
                                           color: Colors.red,
-                                          borderRadius: BorderRadius.circular(100),
+                                          borderRadius:
+                                              BorderRadius.circular(100),
                                           image: const DecorationImage(
-                                            image: AssetImage('assets/homecats/camera-profile.png'),
+                                            image: AssetImage(
+                                                'assets/homecats/camera-profile.png'),
                                           ),
                                         ),
                                       ),
                                       const SizedBox(
                                         height: 3,
                                       ),
-                                      Text(style: text_style_vsmall_black.copyWith(fontSize: 7, color: Colors.red), 'change room bg'.tr),
+                                      Text(
+                                          style:
+                                              text_style_vsmall_black.copyWith(
+                                                  fontSize: 7,
+                                                  color: Colors.red),
+                                          'change room bg'.tr),
                                       const SizedBox(
                                         width: 3,
                                       ),
@@ -629,8 +681,11 @@ class CreateRoom extends GetView<CreateRoomController> {
                                 ),
                               ),
                               Padding(
-                                padding: EdgeInsets.only(left: Utils.iphoneSize(80, height: false)),
-                                child: Text(style: text_style_vsmale_wieght, 'room info'.tr),
+                                padding: EdgeInsets.only(
+                                    left: Utils.iphoneSize(80, height: false)),
+                                child: Text(
+                                    style: text_style_vsmale_wieght,
+                                    'room info'.tr),
                               ),
                             ],
                           ),
@@ -658,6 +713,7 @@ class CreateRoom extends GetView<CreateRoomController> {
     );
     if (pickedFile != null) {
       controller.image.value = pickedFile.path;
+      log("Image ${pickedFile.path}");
       controller.hasFileImage.value = true;
       controller.newImage.value = true;
     }
@@ -701,7 +757,11 @@ class CreateRoom extends GetView<CreateRoomController> {
             ),
             Obx(
               () => Text(
-                Get.locale == const Locale('ar') ? controller.selectedRoomType.value?.nameAr ?? 'room type'.tr : controller.selectedRoomType.value?.nameEn ?? 'room type'.tr,
+                Get.locale == const Locale('ar')
+                    ? controller.selectedRoomType.value?.nameAr ??
+                        'room type'.tr
+                    : controller.selectedRoomType.value?.nameEn ??
+                        'room type'.tr,
               ),
             ),
             const Spacer(),

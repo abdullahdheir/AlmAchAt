@@ -84,24 +84,8 @@ class _ConfirmBuyState extends State<ConfirmBuy> {
                               ),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.end,
-                                // crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  // InkWell(
-                                  //   onTap: () {},
-                                  //   child: Column(
-                                  //     children: [
-                                  //       Image.asset(
-                                  //         'assets/images/bag.png',
-                                  //       ),
-                                  //       Text(
-                                  //         'bag'.tr,
-                                  //         style: const TextStyle(
-                                  //           color: Colors.white,
-                                  //         ),
-                                  //       ),
-                                  //     ],
-                                  //   ),
-                                  // ),
+
                                   InkWell(
                                     onTap: () {
                                       if (widget.product.type == 'background') {
@@ -112,9 +96,11 @@ class _ConfirmBuyState extends State<ConfirmBuy> {
                                         );
                                       } else if (widget.product.type ==
                                           'enterance') {
-                                        Get.to(() => DummyRoom(
-                                              entrance: widget.product.image!,
-                                            ));
+                                        Get.to(
+                                          () => DummyRoom(
+                                            entrance: widget.product.image!,
+                                          ),
+                                        );
                                       } else if (widget.product.type ==
                                           'frame') {
                                         Get.back();

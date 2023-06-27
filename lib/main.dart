@@ -39,7 +39,11 @@ void main() async {
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
-  ]).then((value) => runApp(const MyApp()));
+  ]).then(
+    (value) => runApp(
+      const MyApp(),
+    ),
+  );
   FlutterNativeSplash.remove();
 }
 

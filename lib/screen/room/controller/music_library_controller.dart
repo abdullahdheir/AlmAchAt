@@ -16,7 +16,7 @@ class MusicLibraryController extends GetxController {
   final MusicLibraryRepository repository;
   MusicLibraryController(this.repository);
   final appController = Get.find<AppController>();
-  final roomChatController = Get.find<RoomChatController>();
+  var roomChatController = Get.find<RoomChatController>();
   RxList<Music> music = <Music>[].obs;
   final RxBool _loading = true.obs;
   final RxDouble _uploadProgress = 0.0.obs;

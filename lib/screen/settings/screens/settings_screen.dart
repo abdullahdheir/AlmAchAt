@@ -84,25 +84,25 @@ class SettingsScreen extends GetView<SettingsController> {
                       ),
                     ),
                   ),
-                  GestureDetector(
-                    onTap: () async {
-                      if (!controller.facebookConnected.value) {
-                        log('facebook link');
-                        await controller.linkSocialAccount(
-                            socialProvider: 'facebook');
-                      } else {
-                        log('facebook unlink');
-                        await controller.unlinkSocialAccount(
-                            socialProvider: 'facebook');
-                      }
-                    },
-                    child: Obx(
-                      () => ContainerWidget(
-                        _getFacebookAccount(
-                            controller.facebookConnected.value, context),
-                      ),
-                    ),
-                  ),
+                  // GestureDetector(
+                  //   onTap: () async {
+                  //     if (!controller.facebookConnected.value) {
+                  //       log('facebook link');
+                  //       await controller.linkSocialAccount(
+                  //           socialProvider: 'facebook');
+                  //     } else {
+                  //       log('facebook unlink');
+                  //       await controller.unlinkSocialAccount(
+                  //           socialProvider: 'facebook');
+                  //     }
+                  //   },
+                  //   child: Obx(
+                  //     () => ContainerWidget(
+                  //       _getFacebookAccount(
+                  //           controller.facebookConnected.value, context),
+                  //     ),
+                  //   ),
+                  // ),
                   Padding(
                     padding: const EdgeInsets.only(
                       top: 20,

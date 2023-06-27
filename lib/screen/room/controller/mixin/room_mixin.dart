@@ -51,12 +51,13 @@ mixin RoomMixin {
         message: "", type: "roshambo", data: roshambo.toJson(), roomId: roomId);
     Future.delayed(const Duration(seconds: 5), () {
       roshambo.status = RoshamboStatus.finished;
-      roshambo.value = Random().nextInt(2) + 1;
+      roshambo.value = Random().nextInt(3) + 1;
       appController.sendMessage(
-          message: "",
-          type: "roshambo",
-          data: roshambo.toJson(),
-          roomId: roomId);
+        message: "",
+        type: "roshambo",
+        data: roshambo.toJson(),
+        roomId: roomId,
+      );
     });
   }
 

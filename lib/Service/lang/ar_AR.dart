@@ -1,6 +1,7 @@
 const Map<String, String> arAR = {
   "?": "?",
-  'please check your internet connection': 'يرجى التحقق من اتصالك بالانترنت ثم المحاولة مرة أخرى',
+  'please check your internet connection':
+      'يرجى التحقق من اتصالك بالانترنت ثم المحاولة مرة أخرى',
   'congrats': 'لقد تم انشاء الحساب بنجاح',
   'phone number': 'رقم الهاتف',
   'password': 'كلمة المرور',
@@ -15,7 +16,8 @@ const Map<String, String> arAR = {
   'confirm password': 'تأكيد كلمة المرور',
   'female': 'أنثى',
   'male': 'ذكر',
-  'register validation': 'إذا قمـت بإدخـال البيانـات فهـذا يعنـي أنـك توافق علـى كـافة الشروط داخل التطبيق',
+  'register validation':
+      'إذا قمـت بإدخـال البيانـات فهـذا يعنـي أنـك توافق علـى كـافة الشروط داخل التطبيق',
   'continue': 'متابعة',
   'register': 'تسجيل',
   'register using': 'التسجيل باستخدام',
@@ -68,7 +70,8 @@ const Map<String, String> arAR = {
   'change': 'تبديل',
   'type now': 'اكتب الان',
   'number of room mics': 'عدد مقاعد الغرفة',
-  'confirm changes': 'عزيزي المستخدم تأكد من اختيارك قبل اعتماد التغييرات الخاصة بك ',
+  'confirm changes':
+      'عزيزي المستخدم تأكد من اختيارك قبل اعتماد التغييرات الخاصة بك ',
   'cancel': 'إلــغــاء',
   'success': 'النجاح',
   'updated successfully': 'تم تحديث غفرفتك بنجاح',
@@ -95,7 +98,8 @@ const Map<String, String> arAR = {
   'message': 'مراسلة',
   'follow': 'متابعة',
   'followings': 'أتابع',
-  'you can share room using': ':::::::::::::::::: يمكنك مشاركة هذه الغرفة عبر ::::::::::::::::::',
+  'you can share room using':
+      ':::::::::::::::::: يمكنك مشاركة هذه الغرفة عبر ::::::::::::::::::',
   'copy link': 'نسخ الرابط',
   'sms app not found': 'لا يوجد تطبيق مراسلة',
   'no search results': 'نأسف لا يوجد نتائج للبحث',
@@ -161,21 +165,26 @@ const Map<String, String> arAR = {
   'join now': 'انضم الآن',
   'message request': 'طلب مراسلة',
   'join requests': 'طلبات الانضمام',
-  'i am sure I want to announce the agency': 'أنا متأكد من أنني أريد الإنضمام لهذه الوكالة',
+  'i am sure I want to announce the agency':
+      'أنا متأكد من أنني أريد الإنضمام لهذه الوكالة',
   'no more coins': 'أنت لا تمتلك الآن عدد كافي من الكونز',
   'enter valid UID': 'أدخل UID مقبول',
-  'enter the amount of coins to be transferred': 'ادخل كمية الكوينز المراد تحويلها',
-  'enter the UID of the person you want to transfer to': 'ادخل UID الشخص المراد التحويل له',
+  'enter the amount of coins to be transferred':
+      'ادخل كمية الكوينز المراد تحويلها',
+  'enter the UID of the person you want to transfer to':
+      'ادخل UID الشخص المراد التحويل له',
   'you can charge again': 'يمكنك الشحن وإعادة المحاولة مرة أخرى',
   'you owned': 'أنت تمتلك',
   'exchange diamonds': 'استبدال الألماس',
   'coins count': 'عدد الكونز',
   'charge system': 'نظام الشحن',
   'description': 'الوصف:',
-  'are you sure you want to remove this host': 'هل بالتأكيد تريد إزالة هذا المضيف',
+  'are you sure you want to remove this host':
+      'هل بالتأكيد تريد إزالة هذا المضيف',
   'send coins': 'تحويل كويتز',
   'diamonds not enough': 'عدد الألماسات غير كافي',
-  'i am sure of the information entered above': 'أنا متأكد من المعلومات المدخلة في الأعلى والآن أريد التحويل',
+  'i am sure of the information entered above':
+      'أنا متأكد من المعلومات المدخلة في الأعلى والآن أريد التحويل',
   'working': 'يعمل',
   'not working': 'لا يعمل',
   'hours': 'ساعات',
@@ -185,7 +194,7 @@ const Map<String, String> arAR = {
   'confirm exchange': 'هل تريد بالتأكيد استبدال الألماس؟',
   'purchase cost': 'تكلفة الشراء',
   'version details': 'تفاصيل الإصدار',
-  'version': 'الإصدار الحالي 2.4.0',
+  'version': 'الإصدار الحالي 1.3.0',
   'request update': 'اطلب التحديث',
   'latest update': 'اخر تحديث',
   'country name flag': ' اسم وعلم  الدولة ',
@@ -206,7 +215,8 @@ const Map<String, String> arAR = {
   'verification code': 'كود التفعيل',
   'verify code': 'تأكيد كود التفعيل',
   'keep your security': 'حافظ على سرّية معلوماتك',
-  'strong password': ' لتكوين كلمة مرور قوية، عليك تضمين الحروف الكبيرة والرموز',
+  'strong password':
+      ' لتكوين كلمة مرور قوية، عليك تضمين الحروف الكبيرة والرموز',
   'verify change password': 'إعادة تعيين كلمة المرور',
   'Can\'t be empty': 'لا يمكن ان يكون فارغا',
   'too short': 'كلمة المرور قصيرة جدا',
@@ -214,7 +224,8 @@ const Map<String, String> arAR = {
   'new password': 'كلمة المرور جديدة',
   'Deleted account successfully': 'تم حذف الحساب بنجاح',
   'delete account warning': 'تحذير حذف الحساب',
-  'are you sure you want to delete this account?': 'هل أنت متأكد أنك تريد حذف الحساب؟',
+  'are you sure you want to delete this account?':
+      'هل أنت متأكد أنك تريد حذف الحساب؟',
   'network error': 'هناك خطأ في الاتصال',
   'server error': 'حدث خطأ في السيرفر',
   'changed password successfully': 'تم تغيير كلمة السر بنجاح',
@@ -270,7 +281,8 @@ const Map<String, String> arAR = {
   'Are you sure of the number above': 'هل أنت متأكد من الرقم في المربع أعلاه؟',
   'You need to check the box & enter the uid': 'أدخل رقم المعرف واختر الصندوق',
   'send invitation': 'إرسال الدعوة',
-  'when the user confirms the invitation he will join your agency': 'عند قبول المستخدم الدعوة سيتمكن من الانضمام إلى وكالتك الخاصة. ',
+  'when the user confirms the invitation he will join your agency':
+      'عند قبول المستخدم الدعوة سيتمكن من الانضمام إلى وكالتك الخاصة. ',
   'orders list': 'قائمة الطلبات',
   'hosts performance': 'أداء المضيفين',
   'user data': 'بيـانـات المستخدم',
@@ -325,11 +337,13 @@ const Map<String, String> arAR = {
   'levels bonus': 'مكافأة المستويات',
   'levels frames': 'إطارات المستويات',
   'level up method': 'طريقة رفــع المستوى ',
-  'Your level increases gradually as you continue to gain experience points': 'يزداد مستواك تدريجياً بينما تستمر في اكتساب نقاط الخبرة',
+  'Your level increases gradually as you continue to gain experience points':
+      'يزداد مستواك تدريجياً بينما تستمر في اكتساب نقاط الخبرة',
   'How to increase experience points': 'طريقة زيادة نقاط الخبرة',
   'Party inside the room': 'قم بالاحتفال داخل الغرفة',
   'Send gifts using coins': 'إرسال الهدايا من خلال الكوينز',
-  'Complete the required tasks and get an increase in experience points': 'كمل المهام المطلوبة واحصل على زيادة في نقاط الخبرة',
+  'Complete the required tasks and get an increase in experience points':
+      'كمل المهام المطلوبة واحصل على زيادة في نقاط الخبرة',
   'Watch all levels': 'مشاهدة كافة المستويات',
   'today': 'اليوم',
   'day': 'يوم',
@@ -360,7 +374,7 @@ const Map<String, String> arAR = {
   'blocked': 'تم حظره',
   'user': 'المستخدم',
   'promoted to admin': 'تم ترقيته',
-  'demoted to user': 'تم تخفضيه',
+  'demoted to user': 'تم تخفيضه',
   'send gift': 'ارسل:',
   'gift send': 'ارسال هدية',
   'to': 'الى',
@@ -403,9 +417,11 @@ const Map<String, String> arAR = {
   "can't send gifts": 'لا يمكنك ارسال الهدايا',
   'welcome pinned message': 'اهلا وسهلا',
   'minimize': 'تصغير',
-  'you don\'t have enough coins to send gifts': 'ليس لديك رصيد كافي لإرسال الهدايا',
+  'you don\'t have enough coins to send gifts':
+      'ليس لديك رصيد كافي لإرسال الهدايا',
   'click to charge coins': 'انقر  لشحن رصيد',
-  'when charge your account you can send gifts': 'عند شحن رصيد لحسابك ستتمكن من إرسال الهدايا',
+  'when charge your account you can send gifts':
+      'عند شحن رصيد لحسابك ستتمكن من إرسال الهدايا',
   'get adds banner error': 'خطأ في جلب البانرات',
   'invite user': 'دعوة مستخدم',
   'mention': 'اشارة',
@@ -433,7 +449,8 @@ const Map<String, String> arAR = {
   'Admins': 'الأدمن',
   'Users': 'المستخدمين',
   'Direct Support': 'الدعم الفني',
-  'purchase success, please wait for admin to approve your request': 'تم الدفع بنجاح, يرجى انتظار الإدارة للموافقة على طلبك',
+  'purchase success, please wait for admin to approve your request':
+      'تم الدفع بنجاح, يرجى انتظار الإدارة للموافقة على طلبك',
   'clear messages': 'مسح الرسائل',
   'dice': 'النرد',
   'roshambo': 'حجرة ورقة',
@@ -442,7 +459,8 @@ const Map<String, String> arAR = {
   'photo': 'صورة',
   'sorry': 'عذراً',
   'only_on_mic_users_run_music': 'يجب أن تكون على المايك لتشغيل الموسيقى',
-  'Comments wall':'حائط التعليقات',
-  'Support record':'سجل الدعم',
-  'access denied':'تم رفض الدخول\nغير مسموح استخدام هذه النسخة'
+  'Comments wall': 'حائط التعليقات',
+  'Support record': 'سجل الدعم',
+  'check_your_country': 'الرجاء اختيار الدولة في ملفك الشخصي',
+  'confirm exit app': 'هل أنت متأكد أنك تود الخروج من التطبيق؟',
 };

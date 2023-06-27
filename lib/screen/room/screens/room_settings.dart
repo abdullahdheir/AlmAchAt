@@ -1,5 +1,8 @@
 import 'package:alma_chat/Service/Config/widgets.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
+import 'package:alma_chat/app_controller.dart';
+import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
+import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
 import 'package:alma_chat/screen/room/screens/room_black_list.dart';
 import 'package:alma_chat/screen/user_profile/create room/controller/create_room_controller.dart';
 import 'package:flutter/material.dart';
@@ -136,11 +139,14 @@ class RoomSettings extends GetView<CreateRoomController> {
                           InkWell(
                             onTap: () {
                               controller.selectedMics.value = 3;
-                              controller.room.value!.mics = controller.selectedMics.value - 1;
+                              controller.room.value!.mics =
+                                  controller.selectedMics.value - 1;
                             },
                             child: Container(
                               decoration: BoxDecoration(
-                                color: controller.selectedMics.value == 3 ? Colors.white : Colors.transparent,
+                                color: controller.selectedMics.value == 3
+                                    ? Colors.white
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(
                                   20,
                                 ),
@@ -153,11 +159,14 @@ class RoomSettings extends GetView<CreateRoomController> {
                           InkWell(
                             onTap: () {
                               controller.selectedMics.value = 9;
-                              controller.room.value!.mics = controller.selectedMics.value - 1;
+                              controller.room.value!.mics =
+                                  controller.selectedMics.value - 1;
                             },
                             child: Container(
                               decoration: BoxDecoration(
-                                color: controller.selectedMics.value == 9 ? Colors.white : Colors.transparent,
+                                color: controller.selectedMics.value == 9
+                                    ? Colors.white
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(
                                   20,
                                 ),
@@ -215,17 +224,59 @@ class RoomSettings extends GetView<CreateRoomController> {
                         InkWell(
                           onTap: () async {
                             controller.saveChanges();
-                            if (controller.room.value!.mics == 3) {
-                              controller.room.value!.mics = 2;
-                            }
-                            if (controller.room.value!.mics == 9) {
-                              controller.room.value!.mics = 8;
-                            }
+
+                            // if (controller.room.value!.mics == 3) {
+                            //   controller.room.value!.mics = 2;
+                            // }
+                            // if (controller.room.value!.mics == 9) {
+                            //   controller.room.value!.mics = 8;
+                            // }
+                            log("Room controller mics ${controller.room.value!.mics}, seleted mics ${controller.selectedMics}, previous mics ${controller.previousMicsCount}");
                             Utils.openLoadingDialog();
-                            final result =
-                                await RoomRepository().updateRoom(controller.room.value!, controller.room.value!.id!, controller.newImage.value, controller.newBgImage.value);
+                            final result = await RoomRepository().updateRoom(
+                              controller.room.value!,
+                              controller.room.value!.id!,
+                              controller.newImage.value,
+                              controller.newBgImage.value,
+                            );
                             Get.back();
                             result.fold((l) {
+                              final appController = Get.find<AppController>();
+                              if (appController.initialized) {
+                                appController.client
+                                    .emit('updateRoom', {'room_uid': l?.uID});
+                              }
+                              try {
+                                final partyController =
+                                    Get.find<PartyController>();
+                                final roomChatController =
+                                    Get.find<RoomChatController>();
+                                if (partyController.initialized) {
+                                  partyController.selectedRoom.value =
+                                      partyController.selectedRoom.value
+                                          ?.copyWith(
+                                    name: l?.name,
+                                    image: l?.image,
+                                    status: l?.status,
+                                    type: l?.type,
+                                    mics: l?.mics,
+                                    welcomeMessage: l?.welcomeMessage,
+                                    pinnedMessage: l?.pinnedMessage,
+                                    cover: l?.cover,
+                                  );
+                                  partyController.update();
+                                }
+                                if (roomChatController.initialized) {
+                                  if ((controller.selectedMics.value - 1) !=
+                                      controller.previousMicsCount.value) {
+                                    roomChatController
+                                        .updateRoomMics(l?.mics ?? 0);
+                                  }
+                                  roomChatController.resetEmptyMics();
+                                  roomChatController.update();
+                                }
+                              } on Exception catch (_, stacktrace) {}
+
                               showDialog(
                                   context: context,
                                   builder: (context) {
@@ -294,14 +345,17 @@ class RoomSettings extends GetView<CreateRoomController> {
       ),
       child: Container(
           width: Get.width,
-          decoration: BoxDecoration(color: const Color(0xffe1dae7), borderRadius: BorderRadius.circular(11), boxShadow: const [
-            BoxShadow(
-              color: Colors.black,
-              offset: Offset(0, 4),
-              spreadRadius: 2,
-              blurRadius: 30,
-            )
-          ]),
+          decoration: BoxDecoration(
+              color: const Color(0xffe1dae7),
+              borderRadius: BorderRadius.circular(11),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black,
+                  offset: Offset(0, 4),
+                  spreadRadius: 2,
+                  blurRadius: 30,
+                )
+              ]),
           child: child),
     );
   }
@@ -313,7 +367,11 @@ class RoomSettings extends GetView<CreateRoomController> {
           (element) => DropdownMenuItem(
             value: element!.id!.toString(),
             child: Row(
-              children: [Get.locale == const Locale('ar') ? Text(element.nameAr!) : Text(element.nameEn!)],
+              children: [
+                Get.locale == const Locale('ar')
+                    ? Text(element.nameAr!)
+                    : Text(element.nameEn!)
+              ],
             ),
           ),
         )
@@ -362,7 +420,8 @@ class RoomSettings extends GetView<CreateRoomController> {
               ),
               GestureDetector(
                 onTap: () {
-                  UserListController userListCont = Get.find<UserListController>();
+                  UserListController userListCont =
+                      Get.find<UserListController>();
                   userListCont.loadingBlocked.value = true;
                   userListCont.getBlockedUsers();
                   Get.to(() => const RoomBlackListScreen());
@@ -481,8 +540,11 @@ class RoomSettings extends GetView<CreateRoomController> {
               : Center(
                   child: Text(
                     textAlign: TextAlign.center,
-                    style: text_style_vsmall_black.copyWith(fontSize: 13, height: 1.5),
-                    controller.nameController.text.isEmpty ? (controller.room.value?.name ?? 'edit name'.tr) : controller.nameController.text,
+                    style: text_style_vsmall_black.copyWith(
+                        fontSize: 13, height: 1.5),
+                    controller.nameController.text.isEmpty
+                        ? (controller.room.value?.name ?? 'edit name'.tr)
+                        : controller.nameController.text,
                   ),
                 ),
         ),
@@ -497,7 +559,9 @@ class RoomSettings extends GetView<CreateRoomController> {
               const SizedBox(
                 height: 10,
               ),
-              Text(style: text_style_vsmall_black.copyWith(fontSize: 7), 'edit text'.tr),
+              Text(
+                  style: text_style_vsmall_black.copyWith(fontSize: 7),
+                  'edit text'.tr),
             ],
           ),
         ),
@@ -528,8 +592,12 @@ class RoomSettings extends GetView<CreateRoomController> {
               : Center(
                   child: Text(
                     textAlign: TextAlign.center,
-                    style: text_style_vsmall_black.copyWith(fontSize: 13, height: 1.5),
-                    controller.pinnedMessageController.text.isEmpty ? (controller.room.value?.pinnedMessage ?? 'edit pinned message'.tr) : controller.pinnedMessageController.text,
+                    style: text_style_vsmall_black.copyWith(
+                        fontSize: 13, height: 1.5),
+                    controller.pinnedMessageController.text.isEmpty
+                        ? (controller.room.value?.pinnedMessage ??
+                            'edit pinned message'.tr)
+                        : controller.pinnedMessageController.text,
                   ),
                 ),
         ),
@@ -544,7 +612,9 @@ class RoomSettings extends GetView<CreateRoomController> {
               const SizedBox(
                 height: 10,
               ),
-              Text(style: text_style_vsmall_black.copyWith(fontSize: 7), 'edit text'.tr),
+              Text(
+                  style: text_style_vsmall_black.copyWith(fontSize: 7),
+                  'edit text'.tr),
             ],
           ),
         ),
@@ -575,16 +645,19 @@ class RoomSettings extends GetView<CreateRoomController> {
               : Center(
                   child: Text(
                     textAlign: TextAlign.center,
-                    style: text_style_vsmall_black.copyWith(fontSize: 13, height: 1.5),
+                    style: text_style_vsmall_black.copyWith(
+                        fontSize: 13, height: 1.5),
                     controller.welcomeMessageController.text.isEmpty
-                        ? (controller.room.value?.welcomeMessage ?? 'edit welcome message'.tr)
+                        ? (controller.room.value?.welcomeMessage ??
+                            'edit welcome message'.tr)
                         : controller.welcomeMessageController.text,
                   ),
                 ),
         ),
         GestureDetector(
           onTap: () {
-            controller.editRoomWelcome.value = !controller.editRoomWelcome.value;
+            controller.editRoomWelcome.value =
+                !controller.editRoomWelcome.value;
           },
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -593,7 +666,9 @@ class RoomSettings extends GetView<CreateRoomController> {
               const SizedBox(
                 height: 10,
               ),
-              Text(style: text_style_vsmall_black.copyWith(fontSize: 7), 'edit text'.tr),
+              Text(
+                  style: text_style_vsmall_black.copyWith(fontSize: 7),
+                  'edit text'.tr),
             ],
           ),
         ),
@@ -624,14 +699,18 @@ class RoomSettings extends GetView<CreateRoomController> {
               : Center(
                   child: Text(
                     textAlign: TextAlign.center,
-                    style: text_style_vsmall_black.copyWith(fontSize: 13, height: 1.5),
-                    controller.passwordController.text.isEmpty ? ('edit password'.tr) : controller.passwordController.text,
+                    style: text_style_vsmall_black.copyWith(
+                        fontSize: 13, height: 1.5),
+                    controller.passwordController.text.isEmpty
+                        ? ('edit password'.tr)
+                        : controller.passwordController.text,
                   ),
                 ),
         ),
         GestureDetector(
           onTap: () {
-            controller.editRoomPassword.value = !controller.editRoomPassword.value;
+            controller.editRoomPassword.value =
+                !controller.editRoomPassword.value;
           },
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -640,7 +719,9 @@ class RoomSettings extends GetView<CreateRoomController> {
               const SizedBox(
                 height: 10,
               ),
-              Text(style: text_style_vsmall_black.copyWith(fontSize: 7), 'edit text'.tr),
+              Text(
+                  style: text_style_vsmall_black.copyWith(fontSize: 7),
+                  'edit text'.tr),
             ],
           ),
         ),

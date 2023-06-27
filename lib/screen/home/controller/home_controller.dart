@@ -55,6 +55,7 @@ class HomeController extends GetxController
   void onInit() {
     tabController = TabController(length: 2, vsync: this);
     getMyRoom();
+    getUnreadMessagesCount();
     super.onInit();
   }
 
@@ -79,15 +80,16 @@ class HomeController extends GetxController
     isLoading.value = true;
     final response = await roomRepository.getMyRoom();
     response.fold(
-        (l) => {
-              myRoom.value = l,
-              hasRoom.value = true,
-              isLoading.value = false,
-            },
-        (r) => {
-              // myRoom.value = null,
-              hasRoom.value = false,
-              isLoading.value = false,
-            });
+      (l) => {
+        myRoom.value = l,
+        hasRoom.value = true,
+        isLoading.value = false,
+      },
+      (r) => {
+        // myRoom.value = null,
+        hasRoom.value = false,
+        isLoading.value = false,
+      },
+    );
   }
 }

@@ -242,6 +242,11 @@ class User {
     if (uID == null || firstName == null || lastName == null) return true;
     return false;
   }
+
+  @override
+  String toString() {
+    return 'User(id: $id, firstName: $firstName, lastName: $lastName, phone: $phone, birth: $birth, countryId: $countryId, gender: $gender, uID: $uID, profileImage: $profileImage, coverImage: $coverImage, nickname: $nickname, bio: $bio, role: $role, coins: $coins, diamonds: $diamonds, joinAgencyDate: $joinAgencyDate, agencyId: $agencyId, isDeleted: $isDeleted, createdAt: $createdAt, updatedAt: $updatedAt, isChargeAgent: $isChargeAgent, chargingBalance: $chargingBalance, country: $country, hasAgency: $hasAgency, socialAccounts: $socialAccounts, visitors: $visitors, followers: $followers, followings: $followings, password: $password, live: $live, sid: $sid, attractionProgress: $attractionProgress, vip: $vip, settings: $settings, status: $status, agency: $agency, unreadMessagesCount: $unreadMessagesCount)';
+  }
 }
 
 class Role {

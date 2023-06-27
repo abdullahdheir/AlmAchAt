@@ -33,6 +33,7 @@ class AgencyController extends GetxController {
   }
 
   userInAgencyCheck() {
+    log("User details: ${appController.user}");
     if (appController.user?.agencyId == null &&
         (appController.user?.hasAgency ?? false) == false) {
       return false.obs;

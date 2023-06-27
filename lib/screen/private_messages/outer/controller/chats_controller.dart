@@ -96,7 +96,6 @@ class ChatsController extends GetxController {
     }
   }
 
-
   getListChatPagination() async {
     final res =
         await repository.getOuterPrivateChatPaginate(pageIdx: pageNumber.value);
@@ -156,6 +155,8 @@ class ChatsController extends GetxController {
     User? sender = User.fromJson(data['sender']);
     PrivateMessage message = PrivateMessage.fromJson(data['message']);
     OuterPrivateChat outerChat = OuterPrivateChat.fromJson(data['chat']);
+
+    log("OuterPrivateChat $outerChat ");
 
     outerChat.receiver = appCont.user;
     outerChat.receiverId = appCont.user?.id;

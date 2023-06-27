@@ -43,8 +43,11 @@ import 'mixin/room_mixin.dart';
 class RoomChatController extends GetxController
     with GetTickerProviderStateMixin, RoomMixin {
   double lastScrollPostion = 0.0;
+
+  Rx<bool> hideComments = false.obs;
+
   final appController = Get.find<AppController>();
-  late final MusicLibraryController musicLibraryController;
+  MusicLibraryController? _musicLibraryController;
   final telegramRepository = sl<TelegramRepository>();
   final storage = GetStorage();
   late Rx<m.Room?> room = Get.find<PartyController>().selectedRoom;
@@ -62,7 +65,7 @@ class RoomChatController extends GetxController
   final RxBool _showEditBox = false.obs;
   final RxBool textRtl = false.obs;
   RxList<PublicGift> bannerQueue = <PublicGift>[].obs;
-  late final ScrollController scrollController;
+  ScrollController? scrollController;
 
   Rx<PublicGift?> activeBanner = Rxn<PublicGift>();
   final RxString _token = ''.obs;
@@ -82,7 +85,16 @@ class RoomChatController extends GetxController
   final bool _adaptiveStream = true;
   final bool _dynacast = true;
   final bool _busy = false;
-  final bool _fastConnect = true;
+  final bool _fastConnect = false;
+
+  // This is for comments animations
+  bool isCommentsVisible = true;
+
+  // This is for music gif visibility
+  final RxBool _isMusicGifVisible = false.obs;
+  bool get isMusicGifVisible => _isMusicGifVisible.value;
+  set isMusicGifVisible(value) => value;
+
   bool allMacTap = true;
 
   bool get loadingGif => _loadingGif.value;
@@ -96,6 +108,15 @@ class RoomChatController extends GetxController
   bool get showEditBox => _showEditBox.value;
 
   String get token => _token.value;
+
+  MusicLibraryController get musicLibraryController {
+    if (_musicLibraryController == null ||
+        (_musicLibraryController?.initialized ?? true)) {
+      _musicLibraryController = Get.find<MusicLibraryController>();
+      _musicLibraryController?.roomChatController = this;
+    }
+    return _musicLibraryController!;
+  }
 
   set showEditBox(bool value) => _showEditBox.value = value;
   RxList<Mic> mics = <Mic>[
@@ -125,7 +146,7 @@ class RoomChatController extends GetxController
   RxBool giftGifVisible = false.obs;
   RxInt currentGifIndex = 0.obs;
   final kitRoom = lk.Room();
-  late final EventsListener<RoomEvent> kitListener;
+  EventsListener<RoomEvent>? kitListener;
   RxBool entranceVisible = false.obs;
   RxList<String> entranceGifs = <String>[].obs;
   RxList<User?> joiningMembers = <User?>[].obs;
@@ -155,11 +176,12 @@ class RoomChatController extends GetxController
 
   addSystemMessage({required String msg, User? userToShow, Function? onTap}) {
     MessageText? systemMessage = MessageText(
-        id: 1,
-        text: msg,
-        systemMessage: true,
-        sender: userToShow ?? User(uID: -1, firstName: '', lastName: ''),
-        onTap: onTap);
+      id: 1,
+      text: msg,
+      systemMessage: true,
+      sender: userToShow ?? User(uID: -1, firstName: '', lastName: ''),
+      onTap: onTap,
+    );
     messages.add(systemMessage);
   }
 
@@ -246,36 +268,43 @@ class RoomChatController extends GetxController
     try {
       await kitRoom
           .connect(
-            _uriCtrl,
-            token,
-            roomOptions: RoomOptions(
-              adaptiveStream: _adaptiveStream,
-              dynacast: _dynacast,
-              defaultVideoPublishOptions: VideoPublishOptions(
-                simulcast: _simulcast,
-              ),
-              defaultScreenShareCaptureOptions: const ScreenShareCaptureOptions(
-                  useiOSBroadcastExtension: true, captureScreenAudio: true),
-              defaultAudioCaptureOptions: const AudioCaptureOptions(
-                noiseSuppression: true,
-                echoCancellation: true,
-                autoGainControl: false,
-                highPassFilter: true,
-                typingNoiseDetection: true,
-              ),
-              defaultAudioPublishOptions: const AudioPublishOptions(
-                dtx: true,
-                stopMicTrackOnMute: true,
-              ),
-            ),
-            fastConnectOptions: _fastConnect
-                ? FastConnectOptions(
-                    microphone: const TrackOption(enabled: false),
-                    camera: const TrackOption(enabled: false),
-                  )
-                : null,
-          )
-          .onError((error, stackTrace) => log('join room error $error'));
+        _uriCtrl,
+        token,
+        roomOptions: RoomOptions(
+          adaptiveStream: _adaptiveStream,
+          dynacast: _dynacast,
+          defaultVideoPublishOptions: VideoPublishOptions(
+            simulcast: _simulcast,
+          ),
+          defaultScreenShareCaptureOptions: const ScreenShareCaptureOptions(
+              useiOSBroadcastExtension: true, captureScreenAudio: true),
+          defaultAudioCaptureOptions: const AudioCaptureOptions(
+            noiseSuppression: true,
+            echoCancellation: true,
+            autoGainControl: false,
+            highPassFilter: true,
+            typingNoiseDetection: true,
+          ),
+          defaultAudioPublishOptions: const AudioPublishOptions(
+            dtx: true,
+            stopMicTrackOnMute: true,
+          ),
+        ),
+        fastConnectOptions: _fastConnect
+            ? FastConnectOptions(
+                microphone: const TrackOption(enabled: true),
+                camera: const TrackOption(enabled: false),
+              )
+            : null,
+      )
+          .onError(
+        (error, stackTrace) {
+          log('join room error $error');
+          // Get.delete<RoomChatController>();
+          // Get.until((route) => Get.currentRoute == AppRoute.MAIN_HOME);
+          // dispose();
+        },
+      );
     } catch (e) {
       log('join $e');
     }
@@ -288,13 +317,14 @@ class RoomChatController extends GetxController
   _initKitRoom() {
     kitListener = kitRoom.createListener(synchronized: true);
     kitRoom.addListener(_initParitcipants);
-    kitListener.on<RoomDisconnectedEvent>((p0) => joinKitRoom());
+    kitListener?.on<RoomDisconnectedEvent>((p0) => joinKitRoom());
   }
 
   @override
   void onInit() {
     _initKitRoom();
     _showOverlay();
+
     tabController = TabController(length: 3, vsync: this);
     Wakelock.enable();
     if (Get.arguments != null) {
@@ -304,12 +334,29 @@ class RoomChatController extends GetxController
     addSystemMessage(
         msg: room.value?.welcomeMessage ?? 'welcome in alma chat'.tr);
     initMusicController();
+    log("Cover ${room.value?.cover}");
     super.onInit();
   }
 
+  void toggleCommentsVisibility() {
+    isCommentsVisible = !isCommentsVisible;
+    // update();
+  }
+
+  String? getRoomCover() {
+    log("Get room cover ${room.value?.cover}");
+    return room.value?.cover;
+  }
+
   initMusicController() async {
-    await Future.delayed(const Duration(milliseconds: 250),
-        () => musicLibraryController = Get.find<MusicLibraryController>());
+    Future.delayed(const Duration(milliseconds: 200), () {
+      _musicLibraryController = Get.find<MusicLibraryController>();
+    }).then((value) {
+      _isMusicGifVisible.value = true;
+    });
+    // Future.delayed(const Duration(milliseconds: 700), () {
+    //   _isMusicGifVisible.value = true;
+    // });
   }
 
   _showOverlay() async {
@@ -361,6 +408,7 @@ class RoomChatController extends GetxController
         if (micIndex != -1) {
           mics[micIndex].speaking = t.participant.isSpeaking;
           mics[micIndex].muted = t.participant.isMuted;
+          mics[micIndex].isLockedFromOwner = t.participant.isDisposed;
           log("_speakingListeners {t.participant} ${t.participant} isSpeaking ${t.participant.isSpeaking} isMuted ${t.participant.isMuted}");
           if (mics[micIndex].muted == true) {
             mics[micIndex].speaking = false;
@@ -382,7 +430,7 @@ class RoomChatController extends GetxController
 
   Future<void> closeConnection() async {
     try {
-      await kitListener.dispose();
+      await kitListener?.dispose();
       kitRoom.removeListener(_initParitcipants);
       _token.value = '';
       await kitRoom.dispose();
@@ -420,6 +468,12 @@ class RoomChatController extends GetxController
     if (Get.isDialogOpen!) {
       Get.back();
     }
+
+    final partyContrller = Get.find<PartyController>();
+    partyContrller.pageNumber.value = 1;
+    partyContrller.isLoadingLiveRooms = true;
+    partyContrller.getLiveRoomPagination();
+    partyContrller.update();
     return true;
   }
 
@@ -534,6 +588,7 @@ class RoomChatController extends GetxController
             log('um mute my mic error:$e');
           }
           break;
+        default:
       }
     }
   }
@@ -545,6 +600,7 @@ class RoomChatController extends GetxController
     appController.client.on('jumpOnMic', _proccessJumpMic);
     appController.client.on('self_join', selfJoinListener);
     appController.client.on('jumpMic', _userJumpedOnMic);
+    appController.client.on('updateRoom', _updateRoomEmitter);
     appController.client.on('leave', _onLeaveRoomHandler);
     appController.client.on('leave_mic', _onLeaveMic);
     appController.client.on('members', _initMembers);
@@ -569,6 +625,7 @@ class RoomChatController extends GetxController
     appController.client.off('self_join');
     appController.client.off('jumpMic');
     appController.client.off('leave');
+    appController.client.off('updateRoom');
     appController.client.off('leave_mic');
     appController.client.off('members');
     appController.client.off('join_error');
@@ -611,6 +668,18 @@ class RoomChatController extends GetxController
     await _removeUserFromMic(userUid: userUId, sendEvent: true);
     mentions.removeWhere((element) => element['id'] == userUId);
     mentions.refresh();
+    int lastMessageIndex = messages.length - 1;
+    if ((messages[lastMessageIndex]?.systemMessage ?? false) &&
+        messages[lastMessageIndex]?.text?.compareTo(
+                ('${data['user']['first_name']} ${data['user']['last_name']} ') +
+                    'left the room'.tr) ==
+            0) {
+      return;
+    }
+    addSystemMessage(
+      msg: ('${data['user']['first_name']} ${data['user']['last_name']} ') +
+          'left the room'.tr,
+    );
     refresh();
     _changeLiveOnLeave(userUId);
   }
@@ -691,13 +760,24 @@ class RoomChatController extends GetxController
       log("_userJumpedOnMic $micIndex");
       log("_userJumpedOnMic $data");
       if (mics[micIndex].userUid == null) {
+        for (var mic in mics) {
+          if (mic.userUid == data['user']['UID'].toString()) {
+            mic.userUid = null;
+            mic.isLockedFromOwner = null;
+            mic.muted = null;
+            mic.speaking = null;
+            kickUserFromMic(
+                userUid: data['user']['UID'].toString(), index: mic.index!);
+          }
+        }
         mics[micIndex].userUid = data['user']['UID'].toString();
         mics[micIndex].muted = micMuted.value;
+
         if (micMuted.value) {
           mics[micIndex].speaking = !micMuted.value;
         }
         _speakingListeners();
-        _resetEmptyMics();
+        resetEmptyMics();
 
         final User? user = getUserByUid(uid: mics[micIndex].userUid);
 
@@ -717,13 +797,44 @@ class RoomChatController extends GetxController
     refresh();
   }
 
-  _resetEmptyMics() {
+  _updateRoomEmitter(data) async {
+    final roomEmitter = m.Room.fromJson(data['room']);
+    if (roomEmitter.mics != room.value?.mics) {
+      leaveMic();
+    }
+    log("Update room emitter $roomEmitter");
+    room.value = room.value?.copyWith(
+      name: roomEmitter.name,
+      image: roomEmitter.image,
+      status: roomEmitter.status,
+      type: roomEmitter.type,
+      mics: roomEmitter.mics,
+      welcomeMessage: roomEmitter.welcomeMessage,
+      pinnedMessage: roomEmitter.pinnedMessage,
+      // cover: roomEmitter.cover,
+    );
+    emptyMics();
+    // updateRoomMics(3);
+    room.refresh();
+    mics.refresh();
+  }
+
+  resetEmptyMics() {
     for (var mic in mics) {
       if (mic.userUid == null) {
         mic.muted = null;
         mic.speaking = null;
-        mic.isLockedFromOwner = null;
+        // mic.isLockedFromOwner = null;
       }
+    }
+  }
+
+  emptyMics() {
+    for (var mic in mics) {
+      mic.userUid == null;
+      mic.muted = null;
+      mic.speaking = null;
+      mic.isLockedFromOwner = null;
     }
   }
 
@@ -821,7 +932,7 @@ class RoomChatController extends GetxController
   updateBGRoom() {
     UserSetting? tempUserSettings = room.value?.owner?.settings
         ?.firstWhereOrNull((element) => element.key == 'background');
-    room.value?.bgImage = tempUserSettings?.value;
+    room.value?.cover = tempUserSettings?.value;
   }
 
   _addEntranceToGifQueue(String value) {
@@ -876,7 +987,6 @@ class RoomChatController extends GetxController
       // }
     }
     refresh();
-    // if (musicLibraryController.initialized)
     musicLibraryController.sendPlayForNewMember();
   }
 
@@ -909,6 +1019,11 @@ class RoomChatController extends GetxController
         type: type,
       );
       if (clearMessage) textController?.clear();
+      if (scrollController != null) {
+        if (scrollController!.hasClients) {
+          Utils.maxScrollController(scrollController!);
+        }
+      }
     }
   }
 
@@ -944,6 +1059,34 @@ class RoomChatController extends GetxController
         .emit('kick_mic', {'mic_index': index, 'room_uid': room.value!.uID});
     // await _removeUserFromMic(userUid: userUid, sendEvent: true);
     // _changeLiveOnLeave(userUid);
+  }
+
+  updateRoomMics(int newMicsCount) {
+    // Map<int, String> activeUserUids = {};
+
+    for (int i = 0; i < 9; i++) {
+      appController.client
+          .emit('kick_mic', {'mic_index': i, 'room_uid': room.value?.uID});
+    }
+
+    // activeUserUids.forEach((key, value) {
+    //   appController.client
+    //       .emit('kick_mic', {'mic_index': key, 'room_uid': room.value?.uID});
+    // });
+
+    // for (var activeUser in activeUserUids) {}
+
+    // TODO: Fix the following function
+
+    // Emit message to kick other mics
+    // for (var mic in mics) {
+    //   if (mic.userUid != null &&
+    //       !activeUserUids.contains(mic.userUid) &&
+    //       mic.index != null) {
+    //     appController.client.emit(
+    //         'kick_mic', {'mic_index': mic.index, 'room_uid': room.value!.uID});
+    //   }
+    // }
   }
 
   _onBlockOrKickUserResponse(data) async {
@@ -1096,13 +1239,13 @@ class RoomChatController extends GetxController
 
   showBottomBox() {
     _showEditBox.value = true;
-    refresh();
+    // refresh();
   }
 
   hideBottomBox(BuildContext context) {
     _showEditBox.value = false;
     FocusScope.of(context).unfocus();
-    refresh();
+    // refresh();
   }
 
   mentionSomeOne(String name) {
@@ -1115,7 +1258,7 @@ class RoomChatController extends GetxController
     if (joiningMembers.isNotEmpty) {
       _activeJoin.value = joiningMembers[0];
       joiningMembers.removeAt(0);
-      await Future.delayed(const Duration(seconds: 2));
+      await Future.delayed(const Duration(milliseconds: 1500));
       initJoiningTimer();
     } else {
       _activeJoin.value = null;

@@ -57,7 +57,7 @@ class _MembersListState extends State<MembersList> {
                       final item = members![index];
                       return Container(
                         width: MediaQuery.of(context).size.width,
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        padding: const EdgeInsets.symmetric(horizontal: 0),
                         child: Material(
                           color: Colors.white12,
                           elevation: 0,

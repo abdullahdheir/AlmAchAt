@@ -643,7 +643,9 @@ class EditProfile extends GetView<ProfileController> {
     return DropDownList(
       items: items,
       hint: 'country'.tr,
-      value: controller.user.value.countryId.toString(),
+      value: controller.user.value.countryId == null
+          ? null
+          : controller.user.value.countryId?.toString(),
       onChanged: (value) {
         controller.selectCountry(value);
       },

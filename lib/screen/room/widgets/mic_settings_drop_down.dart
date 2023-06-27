@@ -25,6 +25,7 @@ micSettingDropDown({
   log('long press action Mic:$index');
   final adminOptions = [
     CustomMenuItem(
+      key: UniqueKey(),
       onTap: () {
         // Utils.openSnackBar(title: 'select user to send invite');
         inviteMemberToMic(context, index);
@@ -41,13 +42,16 @@ micSettingDropDown({
   if (controller.mics[index].userUid == null) {
     adminOptions.add(
       CustomMenuItem(
+        key: UniqueKey(),
         onTap: () {
           log('lock or open mic $index');
           if (controller.mics[index].userUid == null) {
             controller.appController.lockMic(
-                type: micLocked ? 'open' : 'lock',
-                roomUid: (controller.room.value?.uID)!,
-                micIndex: index);
+              type: micLocked ? 'open' : 'lock',
+              roomUid: (controller.room.value?.uID)!,
+              micIndex: index,
+            );
+            controller.mics[index].isLockedFromOwner = micLocked;
             Get.back();
           } else {
             Utils.openSnackBar(message: 'kick user from mic before'.tr);
