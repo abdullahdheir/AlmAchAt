@@ -73,8 +73,8 @@ class PartyController extends GetxController {
   final searchController = TextEditingController();
 
   late Rx<Room?> selectedRoom = Room().obs;
-late Rx<Room?> adminRoom = Room().obs;
-RxInt adminRoomIndex = 0.obs;
+  late Rx<Room?> adminRoom = Room().obs;
+  RxInt adminRoomIndex = (-1).obs;
   RxList<int?> myFollowedRoomsId = <int?>[].obs;
 
   ScrollController partyController = ScrollController();
@@ -172,11 +172,11 @@ RxInt adminRoomIndex = 0.obs;
           }
 
           liveRooms.addAll(l);
-          adminRoom.value=liveRooms.firstWhere((item) => item!.uID==111);
-        log(adminRoom);
-      adminRoomIndex.value=  liveRooms.indexWhere((item) => item!.uID==111);
-      
-     
+          // adminRoom.value = liveRooms.firstWhere((item) => item!.uID == 111, orElse: () => -1);
+          log(adminRoom);
+          adminRoomIndex.value =
+              liveRooms.indexWhere((item) => item!.uID == 111);
+
           pageNumber.value++;
           refreshController.value.loadComplete();
         }

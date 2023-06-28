@@ -61,10 +61,19 @@ class Party extends GetView<PartyController> {
                                 child: SingleChildScrollView(
                                   child: Column(
                                     children: [
-                                     
-                                       SizedBox(height: 20,),  
-                                     PartyGridCard(idx: controller.adminRoomIndex.value,isAdminRoom: true),
-                                     SizedBox(height: 20,),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      if (controller.adminRoomIndex.value !=
+                                          -1 ) ...[
+                                        PartyGridCard(
+                                          idx: controller.adminRoomIndex.value,
+                                          isAdminRoom: true,
+                                        ),
+                                        const SizedBox(
+                                          height: 20,
+                                        ),
+                                      ],
                                       StaggeredGrid.count(
                                         crossAxisCount: 2,
                                         crossAxisSpacing: 4,

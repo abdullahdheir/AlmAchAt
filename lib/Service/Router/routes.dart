@@ -54,4 +54,5 @@ class AppRoute {
   static String ShareRoom = '/share_room';
   static String AllLevelPrizes = '/all_level_prizes';
   static String DIRECT_SUPPORT = '/direct-support';
+  static String Security = '/security';
 }

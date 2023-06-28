@@ -34,6 +34,8 @@ import 'package:alma_chat/screen/room/screens/chat_view.dart';
 import 'package:alma_chat/screen/room/screens/room_settings.dart';
 import 'package:alma_chat/screen/room/widgets/share_room.dart';
 import 'package:alma_chat/screen/search/binding/seach_binding.dart';
+import 'package:alma_chat/screen/security/binding/security_binding.dart';
+import 'package:alma_chat/screen/security/screen/security_screen.dart';
 import 'package:alma_chat/screen/settings/binding/settings_binding.dart';
 import 'package:alma_chat/screen/settings/screens/black_list_screen.dart';
 import 'package:alma_chat/screen/settings/screens/settings_screen.dart';
@@ -315,5 +317,10 @@ final pages = <GetPage>[
     name: AppRoute.DIRECT_SUPPORT,
     page: () => const DirectSupportView(),
     binding: DirectSupportBinding(),
-  )
+  ),
+  GetPage(
+    name: AppRoute.Security,
+    page: () => const SecurityScreen(),
+    binding: SecurityBinding(),
+  ),
 ];

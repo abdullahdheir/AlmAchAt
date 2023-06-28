@@ -31,7 +31,14 @@ class BaseDataSource {
       if (e.response == null) {
         throw NetworkException();
       }
-      log('dio error');
+
+      if (e.response?.statusCode == 401) {
+        if (!Get.currentRoute.contains(AppRoute.Auth)) {
+          Get.offAllNamed(AppRoute.Auth);
+        }
+      }
+
+      log('dio error, ${e.response?.statusCode}');
       throw ResponseException(
           message: e.response?.data['message'] ?? 'server error');
     } catch (e) {
@@ -73,7 +80,7 @@ class BaseDataSource {
           options: Options(headers: {
             'Accpet': 'application/json',
             'x-localization': Get.locale == const Locale('ar') ? 'ar' : 'en',
-            'x-version':AppVersion.appVersion
+            'x-version': AppVersion.appVersion
           }));
 
       final data = response.data;
