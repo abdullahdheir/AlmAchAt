@@ -5,8 +5,10 @@ import 'package:get/get.dart';
 class GameScreen extends StatelessWidget {
   GameScreen({super.key});
   final controller = Get.find<AppController>();
+  
   @override
   Widget build(BuildContext context) {
+    
     return Scaffold(
       // appBar: homeAppBar(context, controller.user!),
       body: Column(

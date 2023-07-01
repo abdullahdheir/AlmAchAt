@@ -145,6 +145,7 @@ const String createPaymentUrl = '$API_URL/payment';
 
 abstract class Constants {
   static const String langKey = 'lang';
+  static const String userId = 'id';
   static const String refreshToken = 'refresh';
   static const String accessToken = 'access';
   static const String rememberTokenKey = 'remember-token';

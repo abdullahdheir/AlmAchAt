@@ -41,6 +41,7 @@ class AppController extends GetxController {
 
   // final _storage = GetStorage();
   final RxString token = ''.obs;
+  final RxInt userId = 0.obs;
   final RxString _sessionId = ''.obs;
   Room? room;
 

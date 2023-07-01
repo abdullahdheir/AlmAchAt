@@ -66,8 +66,10 @@ class LoginController extends GetxController {
       );
       loginRes.fold((l) async {
         appController.setUser = l;
+        storageController.userId=l.id!;
         storageController.accessToken = l.accessToken!;
         appController.token.value = l.accessToken!;
+        appController.userId.value = l.id!;
         appController.closeConnection();
         appController.connect();
         await di.sl.reset(dispose: true);

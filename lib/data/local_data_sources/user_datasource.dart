@@ -7,4 +7,7 @@ class LocalUserDataSource {
   void setToken(String token) {
     storageController.accessToken = token;
   }
+   void setId(int id) {
+    storageController.userId = id;
+  }
 }

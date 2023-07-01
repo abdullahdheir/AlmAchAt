@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:alma_chat/Repository/auth_repository.dart';
 import 'package:alma_chat/Service/Router/routes.dart';
@@ -23,6 +24,10 @@ class SplashController extends GetxController {
 
   updateToken() async {
     String loginToken = storageController.accessToken;
+    // int id = storageController.userId;
+    // print("xxxxxxxxxxxxxxxxxxxx");
+    // print(id);
+    // print("xxxxxxxxxxxxxxxxxxxx");
     Timer(const Duration(microseconds: 2), () async {
   
         if (loginToken != '') {

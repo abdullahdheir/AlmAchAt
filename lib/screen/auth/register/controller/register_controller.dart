@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:alma_chat/Model/country.dart';
 import 'package:alma_chat/Repository/auth_repository.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
+import 'package:alma_chat/Service/storage_controller.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/injections.dart';
 import 'package:flutter/cupertino.dart';
@@ -15,7 +16,7 @@ class RegisterController extends GetxController {
   final AuthRepository repository = sl<AuthRepository>();
   final RxList<Country?> countries = <Country?>[].obs;
   final AppController appController = Get.find<AppController>();
-
+final StorageController storageController = Get.put(StorageController());
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
   final phoneController = TextEditingController();
@@ -108,6 +109,9 @@ class RegisterController extends GetxController {
       signupRes.fold((l) async {
         appController.setUser = l;
         appController.token.value = l.accessToken!;
+        appController.userId.value = l.id!;
+        storageController.accessToken=l.accessToken!;
+         storageController.userId=l.id!;
         await appController.closeConnection();
         appController.connect();
         Get.back();

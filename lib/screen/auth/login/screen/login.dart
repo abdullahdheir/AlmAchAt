@@ -7,7 +7,7 @@ import 'package:alma_chat/widgets/my_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../widgets/drop_down.dart';
+
 
 class Login extends GetView<LoginController> {
   const Login({Key? key}) : super(key: key);

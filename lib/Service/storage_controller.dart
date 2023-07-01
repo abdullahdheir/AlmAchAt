@@ -9,15 +9,17 @@ class StorageController {
 
   StorageController._();
 
-  final _lang = ReadWriteValue(Constants.langKey, Get.deviceLocale!.languageCode);
+  final _lang =
+      ReadWriteValue(Constants.langKey, Get.deviceLocale!.languageCode);
   final _accessToken = ReadWriteValue(Constants.accessToken, '');
+  final _userId = ReadWriteValue(Constants.userId, 0);
   final _user = ReadWriteValue(Constants.userKey, '');
 
   // final _theme = ReadWriteValue(Constants.themeKey, ThemeColor.light.name);
   String get accessToken => _accessToken.val;
 
   String get user => _user.val;
-
+int get userId => _userId.val;
   String get langName => _lang.val;
 
   // String get langCode => langName;
@@ -29,7 +31,7 @@ class StorageController {
   // bool get langEnglish => _lang.val == 'en';
 
   set accessToken(String val) => _accessToken.val = val;
-
+  set userId(int data) => _userId.val = data;
   set user(data) => _user.val = data;
 
   set lang(String value) => _lang.val = value;
@@ -37,5 +39,6 @@ class StorageController {
   void removeAll() {
     _accessToken.val = '';
     _user.val = '';
+    _userId.val = 0;
   }
 }

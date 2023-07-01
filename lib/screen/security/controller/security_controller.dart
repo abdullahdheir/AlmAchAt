@@ -64,46 +64,46 @@ class SecurityController extends GetxController {
     );
 
     final callback = ThreatCallback(
-      onAppIntegrity: () {
-        checktexts.add("application's integrity is compromised.");
-        addThreatsValueToCurrentThreats(5);
-      },
-      onObfuscationIssues: () {
-        checktexts.add("application is not obfuscated.");
-        addThreatsValueToCurrentThreats(2);
-      },
-      onDebug: () {
-        log("SecurityController: onDebug");
-        //  checks.value=true;
-      },
-      onDeviceBinding: () {
-        checktexts.add("device binding is compromised.");
-        addThreatsValueToCurrentThreats(2);
-      },
-      onHooks: () {
-        checktexts.add("threat related dynamic hooking is detected.");
-        addThreatsValueToCurrentThreats(5);
-      },
-      onPasscode: () {
-        // checktexts.add("the device has not set any passcode ,$commonNote");
-      },
-      onPrivilegedAccess: () {
-        checktexts.add("elevated rights are detected on device.");
-        addThreatsValueToCurrentThreats(1);
-      },
-      onSecureHardwareNotAvailable: () {
-        checktexts.add("secure hardware is not available on device.");
-        addThreatsValueToCurrentThreats(1);
-      },
-      onSimulator: () {
-        checktexts.add("running on simulator/emulator is detected.");
-        addThreatsValueToCurrentThreats(3);
-      },
-      onUnofficialStore: () {
-        checktexts.add(
-            "application was installed from other source than app stores.");
-        addThreatsValueToCurrentThreats(5);
-      },
+      // onAppIntegrity: () {
+      //   checktexts.add("application's integrity is compromised.");
+      //   addThreatsValueToCurrentThreats(5);
+      // },
+      // onObfuscationIssues: () {
+      //   checktexts.add("application is not obfuscated.");
+      //   addThreatsValueToCurrentThreats(2);
+      // },
+      // onDebug: () {
+      //   log("SecurityController: onDebug");
+      //   //  checks.value=true;
+      // },
+      // onDeviceBinding: () {
+      //   checktexts.add("device binding is compromised.");
+      //   addThreatsValueToCurrentThreats(2);
+      // },
+      // onHooks: () {
+      //   checktexts.add("threat related dynamic hooking is detected.");
+      //   addThreatsValueToCurrentThreats(5);
+      // },
+      // onPasscode: () {
+      //   // checktexts.add("the device has not set any passcode ,$commonNote");
+      // },
+      // onPrivilegedAccess: () {
+      //   checktexts.add("elevated rights are detected on device.");
+      //   addThreatsValueToCurrentThreats(1);
+      // },
+      // onSecureHardwareNotAvailable: () {
+      //   checktexts.add("secure hardware is not available on device.");
+      //   addThreatsValueToCurrentThreats(1);
+      // },
+      // onSimulator: () {
+      //   checktexts.add("running on simulator/emulator is detected.");
+      //   addThreatsValueToCurrentThreats(3);
+      // },
+      // onUnofficialStore: () {
+      //   checktexts.add(
+      //       "application was installed from other source than app stores.");
+      //   addThreatsValueToCurrentThreats(5);
+      // },
     );
 
     log("SecurityController: $checktexts");
