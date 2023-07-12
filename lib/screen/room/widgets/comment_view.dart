@@ -51,13 +51,13 @@ class RoomComment extends GetView<RoomChatController> {
               ),
               comment?.sender?.uID != -1 ? userMessage(comment) : Container(),
               const SizedBox(
-                width: 10,
+                width: 3,
               ),
               SizedBox(
                 width: Get.width / 1.5,
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+                      const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
                   child: Row(
                     children: [
                       Flexible(
@@ -77,7 +77,7 @@ class RoomComment extends GetView<RoomChatController> {
                                           overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
                                               color: Colors.white,
-                                              fontSize: 12),
+                                              fontSize: 10),
                                         ),
                                       ),
                                       UserBadges(user: comment?.sender)
@@ -85,11 +85,11 @@ class RoomComment extends GetView<RoomChatController> {
                                   )
                                 : Container(),
                             const SizedBox(
-                              height: 5,
+                              height: 2,
                             ),
-                            BubbleView(
+                        BubbleView(
                                 padding: const EdgeInsets.only(
-                                    top: 10, bottom: 15, left: 10, right: 15),
+                                    top: 5, bottom: 5, left: 5, right: 5),
                                 user: comment?.sender,
                                 child: _message(comment!)),
                           ],
@@ -112,7 +112,19 @@ class RoomComment extends GetView<RoomChatController> {
         onTap: () {
           showImageView(comment?.text?.trim() ?? '');
         },
-        child: MyImage(
+        child: 
+        comment!.text!.contains("gif")?
+        
+         MyImage(
+          height: Utils.iphoneSize(60, height: false),
+          width: Utils.iphoneSize(60, height: false),
+          path: comment?.text?.trim(),
+          defaultPath: 'assets/rooms/error-load-img.png',
+        )
+        
+        :
+        
+        MyImage(
           height: Utils.iphoneSize(100, height: false),
           width: Utils.iphoneSize(100, height: false),
           path: comment?.text?.trim(),
@@ -139,7 +151,7 @@ class RoomComment extends GetView<RoomChatController> {
           ),
           Text(comment?.text ?? '',
               softWrap: true,
-              style: const TextStyle(color: Colors.white, fontSize: 13))
+              style: const TextStyle(color: Colors.white, fontSize: 10))
         ]),
       );
     }
@@ -196,8 +208,8 @@ class RoomComment extends GetView<RoomChatController> {
         }
       },
       child: ProfileImageWithGifFrame(
-        width: 20,
-        height: 20,
+        width: 14,
+        height: 14,
         user: comment?.sender,
         ifEdited: false,
       ),

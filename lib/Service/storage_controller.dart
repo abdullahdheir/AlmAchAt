@@ -12,7 +12,7 @@ class StorageController {
   final _lang =
       ReadWriteValue(Constants.langKey, Get.deviceLocale!.languageCode);
   final _accessToken = ReadWriteValue(Constants.accessToken, '');
-  final _userId = ReadWriteValue(Constants.userId, 0);
+  final _userId = ReadWriteValue(Constants.userId, 059);
   final _user = ReadWriteValue(Constants.userKey, '');
 
   // final _theme = ReadWriteValue(Constants.themeKey, ThemeColor.light.name);

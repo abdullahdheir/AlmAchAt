@@ -35,10 +35,10 @@ class MicSeat extends StatelessWidget {
                   minRadius: 20,
                   ripplesCount: 13,
                   duration: const Duration(milliseconds: 1200),
-                  child: ProfileImageWithGifFrame(
+                  child: ProfileImageWithGifFrame(findRoomController: true,
                       width: 40, height: 40, user: user!, ifEdited: false),
                 )
-              : ProfileImageWithGifFrame(
+              : ProfileImageWithGifFrame(findRoomController: true,
                   width: 40, height: 40, user: user!, ifEdited: false),
         )),
         (muted ?? false)

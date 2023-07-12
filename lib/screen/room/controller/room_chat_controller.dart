@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:alma_chat/Model/message_text.dart';
+import 'package:alma_chat/Model/mic_request.dart';
 import 'package:alma_chat/Model/user.dart';
 import 'package:alma_chat/Model/user_settings.dart';
 import 'package:alma_chat/Repository/room_repo.dart';
@@ -19,6 +21,7 @@ import 'package:alma_chat/widgets/loading_dialog.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide SearchController;
+import 'package:flutter/services.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:get/get.dart';
@@ -26,6 +29,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 import 'package:livekit_client/livekit_client.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:wakelock/wakelock.dart';
 
@@ -33,12 +37,14 @@ import '../../../Model/public_gift.dart';
 import '../../../Model/room.dart' as m;
 import '../../../Model/room.dart';
 import '../../../Repository/room_gift_repository.dart';
+import '../../../Repository/room_requests_repositry.dart';
 import '../../../Repository/telegram_repository.dart';
-import '../../../Service/Router/routes.dart';
+// import '../../../Service/Router/routes.dart';
 import '../../../Service/util.dart';
 import '../../search/controller/search_controller.dart';
 import '../widgets/accpet_invite.dart';
 import '../widgets/profile_room_card.dart';
+import '../widgets/request_sent_dialog.dart';
 import 'mixin/room_mixin.dart';
 
 class RoomChatController extends GetxController
@@ -53,6 +59,7 @@ class RoomChatController extends GetxController
   final storage = GetStorage();
   late Rx<m.Room?> room = Get.find<PartyController>().selectedRoom;
   final roomGiftRepository = sl<RoomGiftRepository>();
+  final roomMicsRequestsRepository = sl<RoomMicsRequestsRepository>();
   late TabController tabController;
   final player = AudioPlayer();
   final RxBool _permissionsGranted = false.obs;
@@ -70,22 +77,29 @@ class RoomChatController extends GetxController
 
   Rx<PublicGift?> activeBanner = Rxn<PublicGift>();
   final RxString _token = ''.obs;
+  List<String> emojiImgs = Utils.emojiImgs;
+  final RxString selectedEmoji = ''.obs;
   final RxBool showingJoins = false.obs;
   final RxBool disabledGifs = false.obs;
   final RxBool muteAllSound = false.obs;
+  final RxBool emojiset = false.obs;
+  final RxInt emojisenderId = 0.obs;
+  final RxString emoji = "".obs;
   final RxBool micMuted = false.obs;
   final RxBool showMembers = false.obs;
   final RxList<User> onMicUsers = <User>[].obs;
+  User? emojiSender;
   final RxBool _showLevelUp = false.obs;
   final _uriCtrl = livekit_server;
-  final RxBool _playing = false.obs;
+  // final RxBool _playing = false.obs;
   Rx<Offset> tapDownPosition = (TapDownDetails().globalPosition).obs;
   final mentionKey = GlobalKey<FlutterMentionsState>();
   final RxBool _loadingGif = false.obs;
+  final RxBool isMicRequestSend = false.obs;
   final bool _simulcast = true;
   final bool _adaptiveStream = true;
   final bool _dynacast = true;
-  final bool _busy = false;
+  // final bool _busy = false;
   final bool _fastConnect = false;
 
   // This is for comments animations
@@ -136,7 +150,7 @@ class RoomChatController extends GetxController
   ].obs;
 
   final RxList<MessageText?> messages = <MessageText?>[].obs;
-
+final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
   // late RxBool ownerOnMic;
 
   final RxBool _openComments = true.obs;
@@ -145,6 +159,7 @@ class RoomChatController extends GetxController
 
   bool isPlaying = false;
   RxBool giftGifVisible = false.obs;
+  RxBool isoptionsContainerVisable = false.obs;
   RxInt currentGifIndex = 0.obs;
   final kitRoom = lk.Room();
   EventsListener<RoomEvent>? kitListener;
@@ -154,6 +169,10 @@ class RoomChatController extends GetxController
   RxBool isBlocked = false.obs;
   final Rx<User?> _activeJoin = Rxn<User>();
   User? get activeJoin => _activeJoin.value;
+
+  showOptionsContainer() {
+    isoptionsContainerVisable.value = !isoptionsContainerVisable.value;
+  }
 
   pickImage() async {
     XFile? pickedFile = await ImagePicker().pickImage(
@@ -173,6 +192,47 @@ class RoomChatController extends GetxController
         Utils.showToast(r.message.toString());
       });
     }
+  }
+
+  replaceWithEmojiSeat() {
+    emojiset.value = true;
+    Get.back();
+    Future.delayed(Duration(seconds: 7)).then((value) {
+      emojiset.value = false;
+    });
+  }
+
+//ارسال الايموجي عبر الشات تم اضافتها
+  sendEmoji() async {
+    Utils.openLoadingDialog();
+    final tempDir = await getTemporaryDirectory();
+    final imagname = selectedEmoji.value.split("/")[3];
+    File? file;
+    // final oldfile =  File('${tempDir.path}/$imagname');
+
+    // if (oldfile.path.isEmpty) {
+    //   final data = await rootBundle.load(selectedEmoji.value);
+
+    //   final bytes = data.buffer.asUint8List();
+
+    //   file = await File('${tempDir.path}/$imagname').writeAsBytes(bytes);
+    // } else {
+    //   file = oldfile;
+    // }
+    final data = await rootBundle.load(selectedEmoji.value);
+
+    final bytes = data.buffer.asUint8List();
+
+    file = await File('${tempDir.path}/$imagname').writeAsBytes(bytes);
+    var res = await RoomRepository().imageServerPath(filePath: file.path);
+    // Get.back();
+    res.fold((l) {
+      l.trim();
+      sendMessage(message: l, type: 'img');
+      Get.back();
+    }, (r) {
+      Utils.showToast(r.message.toString());
+    });
   }
 
   addSystemMessage({required String msg, User? userToShow, Function? onTap}) {
@@ -260,8 +320,26 @@ class RoomChatController extends GetxController
         messages.refresh();
       }
     } else {
-      messages.add(newMessage);
-      messages.refresh();
+      bool onmicSender = false;
+      onMicUsers.forEach((element) {
+        if (element.id == newMessage.sender!.id) {
+          onmicSender = true;
+        }
+      });
+      if (newMessage.text!.contains(".gif") && onmicSender) {
+     //   print("helloxxxxxxxxxxxxxxxxx");
+
+        emojiSender = newMessage.sender!;
+         // log(newMessage.text);
+        selectedEmoji.value=newMessage.text!;
+        emojiset.value = true;
+        Future.delayed(Duration(seconds: 7)).then((value) {
+          emojiset.value = false;
+        });
+      } else {
+        messages.add(newMessage);
+        messages.refresh();
+      }
     }
   }
 
@@ -302,9 +380,8 @@ class RoomChatController extends GetxController
         (error, stackTrace) async {
           log('join room error $error');
           try {
-            await leave().then((value) {
-              Get.until((route) => Get.currentRoute == AppRoute.MAIN_HOME);
-            });
+            await leave();
+                Get.back();
             // Get.delete<RoomChatController>();
           } catch (e) {
             log(e.toString());
@@ -457,7 +534,49 @@ class RoomChatController extends GetxController
     Get.delete<RoomUserOperationsController>(force: true);
     Get.delete<UserListController>(force: true);
     Get.delete<RoomTransactionController>(force: true);
+    
   }
+
+  // refreshValues() {
+  //   _permissionsGranted.value = false;
+  //   _sessionId.value = '';
+  //   _onMic.value = false;
+  //   showEmoji.value = false;
+  //   _loading.value = true;
+  //   musicData.value = <Uint8List>[];
+  //   mentions.value = <Map<String, dynamic>>[];
+  //   _showEditBox.value = false;
+
+  //   bannerQueue = <PublicGift>[].obs;
+
+  //   activeBanner = Rxn<PublicGift>();
+
+  //   selectedEmoji.value = '';
+  //   showingJoins.value = false;
+  //   disabledGifs.value = false;
+  //   muteAllSound.value = false;
+  //   emojiset.value = false;
+  //   emojisenderId.value = 0;
+  //   emoji.value = "";
+  //   micMuted.value = false;
+  //   showMembers.value = false;
+  //   onMicUsers.value = <User>[];
+  //   emojiSender = null;
+  //   _showLevelUp.value = false;
+
+  //   _playing.value = false;
+
+  //   _loadingGif.value = false;
+
+  //   // This is for comments animations
+  //   isCommentsVisible = true;
+
+  //   // This is for music gif visibility
+  //   _isMusicGifVisible.value = false;
+  //   timer.cancel();
+  //   player.stop();
+  //   player.dispose();
+  // }
 
   Future<bool> leave() async {
     Wakelock.disable();
@@ -561,6 +680,100 @@ class RoomChatController extends GetxController
     }
   }
 
+isAdmin() {
+    final member = room.value?.members?.firstWhereOrNull(
+        (element) => element.id == appController.user?.id);
+   
+    if (member?.role == 'admin' || member?.role == 'owner') return true;
+    return false;
+  }
+
+sendMicRequest({required int micIndex ,/*required int roomUid*/  }) async {
+  
+  if(isAdmin()){
+     jumpOnMic(micIndex:micIndex );
+ 
+  }else{
+     if(onMic){
+   Get.dialog(InfoDialog(text:"غادر المايك الحالي اولا",)); 
+    
+   }else{
+if(!isMicRequestSend.value){
+ Utils.openLoadingDialog();
+  appController.requestMic(micIndex, room.value!.uID);
+  isMicRequestSend.value=true;
+ Get.back();
+ Get.dialog(InfoDialog(text: "requestsent".tr,));
+}else{
+   Get.dialog(InfoDialog(text:"تم ارسال طلب مسبقا ",));
+}
+   
+   }
+
+  }
+
+  }
+ isMember() {
+    final member = room.value?.members?.firstWhereOrNull(
+        (element) => element.id == appController.user?.id);
+   
+    if (member?.role != 'admin' && member?.role != 'owner') return true;
+    return false;
+  }
+  
+micRequestsListener(data){
+
+if(data["type"]=="new"){
+MicRequest? newRequest = MicRequest.fromJson(data["room_mic_request"],data["user"]);
+User user = User.fromJson(data["user"]);
+newRequest.copyWith(user: user);
+  MicRequests.add(newRequest);
+  if(isAdmin()){
+Get.dialog( InfoDialog(text: "newrequest".tr,));
+  }
+  
+}else if (data["type"]=="success"){
+  print("helloxxx");
+  if(data["user_id"]==appController.user!.id!&&isMember()){
+jumpOnMic(micIndex: data["mic_index"]);
+
+Get.dialog( InfoDialog(text: "requestaccepted".tr,));
+isMicRequestSend.value=false;
+  }
+MicRequests.removeWhere((element) => element! .userId==data["user_id"]);
+}else if (data["type"]=="remove"){
+ MicRequests.removeWhere((element) => element!.id==data["room_mic_request_id"]);
+   if(data["user_id"]==appController.user!.id!&&isMember()){
+
+isMicRequestSend.value=false;
+Get.dialog( InfoDialog(text: "requestrefuesed".tr,));
+  }
+}}
+Future getMicRequests()async{
+Utils.openLoadingDialog();
+final response = await roomMicsRequestsRepository.getMicRequests(roomId: room.value!.id!);
+response.fold((l) {
+MicRequests.value= l;
+Get.back();
+
+}, (r) {
+MicRequests.value= [];
+Get.back();
+Get.dialog(InfoDialog(text: "خطأ ما ، الرجاء المحاولة لاحقا",));
+});
+}
+approveOrDenyRequest({
+  required MicRequest micRequest
+ , required String type
+
+}){
+  print("hello");
+final micRequestId =micRequest.id;
+final roomUid =room.value !.uID;
+appController.approveOrDenyRequest(micRequestId, roomUid, type);
+
+}
+
   checkSelfJumpOnMicsView({required int micIndex}) async {
     User? tempUser = room.value?.members?.firstWhereOrNull(
         (element) => element.uID.toString() == mics[micIndex].userUid);
@@ -621,6 +834,7 @@ class RoomChatController extends GetxController
     appController.client.on('accept_invite', _onAcceptInviteMicResponse);
     appController.client.on('level_up', _onLevelUp);
     appController.client.on('public_gift', _onPublicGif);
+   appController.client.on('update_mic_request', micRequestsListener);
     appController.joinRoom(room.value!.uID);
   }
 
@@ -630,7 +844,7 @@ class RoomChatController extends GetxController
     appController.client.off('jumpOnMic');
     appController.client.off('self_join');
     appController.client.off('jumpMic');
-    appController.client.off('leave');
+     appController.client.off('leave');
     appController.client.off('updateRoom');
     appController.client.off('leave_mic');
     appController.client.off('members');
@@ -644,6 +858,7 @@ class RoomChatController extends GetxController
     appController.client.off('accept_invite');
     appController.client.off('level_up');
     appController.client.off('public_gift');
+    appController.client.off('update_mic_request');
   }
 
   onMuteResponse(data) {
@@ -804,10 +1019,13 @@ class RoomChatController extends GetxController
   }
 
   _updateRoomEmitter(data) async {
+    log(".xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
     final roomEmitter = m.Room.fromJson(data['room']);
+    
     if (roomEmitter.mics != room.value?.mics) {
       leaveMic();
     }
+    
     log("Update room emitter $roomEmitter");
     room.value = room.value?.copyWith(
       name: roomEmitter.name,
@@ -815,6 +1033,7 @@ class RoomChatController extends GetxController
       status: roomEmitter.status,
       type: roomEmitter.type,
       mics: roomEmitter.mics,
+      members:  roomEmitter.members,
       welcomeMessage: roomEmitter.welcomeMessage,
       pinnedMessage: roomEmitter.pinnedMessage,
       // cover: roomEmitter.cover,
@@ -1271,5 +1490,9 @@ class RoomChatController extends GetxController
       showingJoins.value = false;
     }
     refresh();
+  }
+
+  updateCover(String img) {
+    room.value!.cover = img;
   }
 }

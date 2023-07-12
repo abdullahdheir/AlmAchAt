@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 class BubbleView extends StatelessWidget {
   final User? user;
+
   final EdgeInsets? padding;
   final Widget child;
 
@@ -17,7 +18,7 @@ class BubbleView extends StatelessWidget {
         ? buildBubble()
         : Container(
             padding: padding ??
-                const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
                 color: Colors.black45,
@@ -38,7 +39,7 @@ class BubbleView extends StatelessWidget {
     log(bubble);
     return SizedBox(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
             image: DecorationImage(
                 image: MyImage(

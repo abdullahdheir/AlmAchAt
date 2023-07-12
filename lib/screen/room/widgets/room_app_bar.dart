@@ -34,7 +34,7 @@ class RoomAppBar extends StatelessWidget {
           child: Obx(
             () => Container(
               width: MediaQuery.of(context).size.width,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+              // padding: const EdgeInsets.symmetric(horizontal:0, vertical: 0),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(

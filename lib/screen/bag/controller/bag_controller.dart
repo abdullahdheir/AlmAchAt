@@ -2,6 +2,7 @@ import 'package:alma_chat/Model/store_category.dart';
 import 'package:alma_chat/Repository/bag_repositry.dart';
 import 'package:alma_chat/Repository/store_repository.dart';
 import 'package:alma_chat/app_controller.dart';
+import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
 import 'package:alma_chat/screen/user_profile/profile/controller/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -136,18 +137,25 @@ class BagController extends GetxController {
   //   return null;
   // }
 
-  wearProduct({required int productBagId}) async {
-    // log('product to wear id: $productBagId');
+  wearProduct({required BagProduct product}) async {
+
+     log('product to wear id: ${product.id}');
     _loadingR.value = true;
     Utils.openLoadingDialog();
     final result =
-        await StoreRepository().wearProductFromBag(productBagId.toString());
+        await StoreRepository().wearProductFromBag(product.id.toString());
     Get.back();
     result.fold((l) async {
       final profileCont = Get.find<ProfileController>();
       await profileCont.getUserById(userId: (profileCont.user.value.id)!);
+      // if(getNameCategory(catID: selectedCategory)=="خلفيات"||getNameCategory(catID: selectedCategory)=="background"){
+      //      final roomchatcontroller = Get.find<RoomChatController>();
+      //      roomchatcontroller.updateCover(product.product!.image!);
+      // }
+     
+
       fetchProduct();
-      Get.find<AppController>().refresh();
+   //   Get.find<AppController>().refresh();
       Utils.openSnackBar(title: 'success'.tr, message: 'wore successfully'.tr);
     }, (r) {
       Utils.openSnackBar(title: 'error'.tr, message: r.message!);
@@ -173,7 +181,7 @@ class BagController extends GetxController {
       final profileCont = Get.find<ProfileController>();
       await profileCont.getUserById(userId: (profileCont.user.value.id)!);
       fetchProduct();
-      Get.find<AppController>().refresh();
+   //   Get.find<AppController>().refresh();
       Utils.openSnackBar(
           title: 'success'.tr, message: 'un active product successfully'.tr);
     }, (r) {

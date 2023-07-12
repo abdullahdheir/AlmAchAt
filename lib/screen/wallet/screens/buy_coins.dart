@@ -115,6 +115,25 @@ class BuyCoins extends GetView<WalletController> {
                 )
               ],
             ),
+            Container(
+              
+              margin: EdgeInsets.symmetric(horizontal: 20,vertical: 20),
+              height: Utils.mySize(context, 80, height: true),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            color: Color(0xffFFF6DC),
+          ),
+        child: Row(
+          children: [
+            Container(
+              height:Utils.mySize(context, 80, height: true),
+              width: Utils.mySize(context, 80, height: false),
+              child: Image.asset("assets/images/money.gif",fit: BoxFit.contain,)),
+            Expanded(child: Text("buynote".tr))
+          ],
+        ),
+
+            ),
             Row(
               children: [
                 Padding(

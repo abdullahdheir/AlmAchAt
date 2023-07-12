@@ -55,4 +55,5 @@ class AppRoute {
   static String AllLevelPrizes = '/all_level_prizes';
   static String DIRECT_SUPPORT = '/direct-support';
   static String Security = '/security';
+  static String seatReservation = '/seatReservation';
 }

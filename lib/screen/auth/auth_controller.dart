@@ -11,6 +11,7 @@ import 'package:alma_chat/screen/private_messages/outer/controller/chats_control
 import 'package:dartz/dartz.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Service/Debug/print.dart';
 import '../../Service/Router/routes.dart';
@@ -71,7 +72,11 @@ class AuthController extends GetxController {
         log('${userData?.id} ${userData?.country?.nameEn}');
         AppController appCont = Get.find<AppController>();
         appCont.updateUser(newUser: userData);
-        storageController.accessToken = userData!.accessToken!;
+         final sharedoref = await SharedPreferences.getInstance();
+      sharedoref.setString("accessToken", socialToken!);
+      sharedoref.setInt("userId", userData!.id!);
+       await  Utils. storeString(socialToken,userData.id!);
+        storageController.accessToken = userData.accessToken!;
         appCont.token.value = userData.accessToken!;
         await appCont.closeConnection();
         await appCont.connect();

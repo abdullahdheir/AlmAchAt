@@ -75,6 +75,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return Portal(
       child: OverlaySupport.global(
         child: GetMaterialApp(

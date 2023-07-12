@@ -2,7 +2,7 @@
 
 import 'package:alma_chat/screen/home/screens/home_screen.dart';
 import 'package:alma_chat/screen/private_messages/outer/screens/outer_chats_screen.dart';
-import 'package:alma_chat/screen/room/widgets/exit_room.dart';
+
 import 'package:alma_chat/screen/system_messages/screen/system_messages_screen.dart';
 import 'package:alma_chat/screen/user_profile/profile/screens/edit_profile.dart';
 import 'package:alma_chat/screen/user_profile/profile/screens/profile.dart';
@@ -10,6 +10,8 @@ import 'package:alma_chat/widgets/exit_dialog.dart';
 import 'package:draggable_fab/draggable_fab.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+
 
 import '../../games/game_screen.dart';
 import '../../room/screens/minimized_room.dart';
@@ -23,7 +25,7 @@ class Home extends GetView<HomeController> {
   final bottomController = Get.find<BottomController>();
 
   final pages = [
-    GameScreen(),
+    GamesScreen(),
     const SystemMessagesScreen(),
     HomeScreen(),
     OuterChatsScreen(),

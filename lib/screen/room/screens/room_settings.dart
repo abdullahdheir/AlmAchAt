@@ -275,6 +275,7 @@ class RoomSettings extends GetView<CreateRoomController> {
                                   roomChatController.resetEmptyMics();
                                   roomChatController.update();
                                 }
+                              // ignore: unused_catch_stack
                               } on Exception catch (_, stacktrace) {}
 
                               showDialog(

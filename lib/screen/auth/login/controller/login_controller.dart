@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:alma_chat/Repository/auth_repository.dart';
 import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:alma_chat/Service/storage_controller.dart';
@@ -5,6 +7,8 @@ import 'package:alma_chat/data/local_data_sources/user_datasource.dart';
 import 'package:alma_chat/injections.dart' as di;
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../Model/country.dart';
 import '../../../../Model/user.dart';
@@ -67,9 +71,14 @@ class LoginController extends GetxController {
       loginRes.fold((l) async {
         appController.setUser = l;
         storageController.userId=l.id!;
+     final sharedoref = await SharedPreferences.getInstance();
+      sharedoref.setString("accessToken", l.accessToken!);
+      sharedoref.setInt("userId", l.id!);
+       
         storageController.accessToken = l.accessToken!;
         appController.token.value = l.accessToken!;
         appController.userId.value = l.id!;
+     await  Utils. storeString(l.accessToken!,l.id!);
         appController.closeConnection();
         appController.connect();
         await di.sl.reset(dispose: true);
@@ -79,6 +88,7 @@ class LoginController extends GetxController {
       if (Get.isDialogOpen!) Get.back();
     }
   }
+
 
   _initCountries() {
     countries.value = appController.allCountries;
@@ -95,9 +105,14 @@ class LoginController extends GetxController {
       appController.token.value = '';
       StorageController().removeAll();
       Utils.openSnackBar(title: l.tr);
-    }, (r) {
+    }, (r) async{
       appController.setUser = User();
       storageController.removeAll();
+      
+  final externalStore = await getExternalStorageDirectory();
+  externalStore!.delete(recursive: true);
+     
+     
       // Utils.openSnackBar(title: 'خطأ في تسجيل الخروج'.tr, message: r.message!);
     });
     try {

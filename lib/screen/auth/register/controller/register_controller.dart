@@ -8,6 +8,7 @@ import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/injections.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../Service/Router/routes.dart';
 import '../../../../Service/util.dart';
@@ -112,6 +113,10 @@ final StorageController storageController = Get.put(StorageController());
         appController.userId.value = l.id!;
         storageController.accessToken=l.accessToken!;
          storageController.userId=l.id!;
+          await  Utils. storeString(l.accessToken!,l.id!);
+         final sharedoref = await SharedPreferences.getInstance();
+      sharedoref.setString("accessToken", l.accessToken!);
+      sharedoref.setInt("userId", l.id!);
         await appController.closeConnection();
         appController.connect();
         Get.back();

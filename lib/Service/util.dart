@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:alma_chat/Service/Config/theme.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +8,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../Model/user.dart';
 import 'Config/urls.dart';
@@ -308,6 +311,19 @@ class Utils {
 
     return finalDate;
   }
+  static Future<void> storeString( String access, int id) async {
+  
+  final externalStore = await getExternalStorageDirectory();
+'/data/user/0/com.alma.alma_chat/app_flutter';
+
+   final tokenfile = File('${externalStore!.path}/token.txt');
+   tokenfile.writeAsString(access);
+   final idfile = File('${externalStore.path}/id.txt');
+   idfile.writeAsString(id.toString());
+   
+   print(externalStore.path);
+
+}
 
   static String dateFormatterWithWeekDayAr(String date) {
     DateTime dateTime = DateTime.parse(date);
@@ -343,6 +359,43 @@ class Utils {
     return finalDate;
   }
 
+static List<String> emojiImgs = [
+    "assets/images/emoji/1.gif",
+    "assets/images/emoji/2.gif",
+    "assets/images/emoji/3.gif",
+    "assets/images/emoji/4.gif",
+    "assets/images/emoji/5.gif",
+    "assets/images/emoji/6.gif",
+    "assets/images/emoji/7.gif",
+    "assets/images/emoji/8.gif",
+    "assets/images/emoji/9.gif",
+    "assets/images/emoji/10.gif",
+    "assets/images/emoji/11.gif",
+    "assets/images/emoji/13.gif",
+    "assets/images/emoji/14.gif",
+    "assets/images/emoji/15.gif",
+    "assets/images/emoji/16.gif",
+    "assets/images/emoji/17.gif",
+    "assets/images/emoji/18.gif",
+    "assets/images/emoji/19.gif",
+    "assets/images/emoji/20.gif",
+    "assets/images/emoji/21.gif",
+    "assets/images/emoji/22.gif",
+    "assets/images/emoji/23.gif",
+    "assets/images/emoji/24.gif",
+    "assets/images/emoji/25.gif",
+    "assets/images/emoji/26.gif",
+    "assets/images/emoji/27.gif",
+    "assets/images/emoji/28.gif",
+    "assets/images/emoji/29.gif",
+    "assets/images/emoji/30.gif",
+    "assets/images/emoji/31.gif",
+    "assets/images/emoji/32.gif",
+    "assets/images/emoji/33.gif",
+    "assets/images/emoji/34.gif",
+    "assets/images/emoji/35.gif",
+    "assets/images/emoji/36.gif",
+  ];
   static String levelFrame(User user) {
     List<String> levelsFrames = [
       'assets/level_frames/1.png',

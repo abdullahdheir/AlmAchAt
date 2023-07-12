@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../Service/Debug/print.dart';
 import '../app_controller.dart';
+import '../screen/room/controller/room_chat_controller.dart';
 import '../screen/user_profile/profile/binding/visit_profile_binding.dart';
 import '../screen/user_profile/profile/controller/profile_controller.dart';
 import '../screen/user_profile/profile/screens/visit_user.dart';
@@ -14,20 +15,27 @@ import 'my_image.dart';
 class ProfileImageWithGifFrame extends GetView<ProfileController> {
   final User? user;
   final bool ifEdited;
+  final bool findRoomController;
   final String? productFrame;
   final double? width;
   final double? height;
-  const ProfileImageWithGifFrame(
-      {required this.user,
+   ProfileImageWithGifFrame(
+      {
+         this.findRoomController= false,
+        required this.user,
       required this.ifEdited,
       this.width,
       this.height,
       this.productFrame,
       Key? key})
       : super(key: key);
+      
+
 
   @override
   Widget build(BuildContext context) {
+
+    RoomChatController? chatcontroller = !findRoomController?null: Get.find<RoomChatController>();
     return GestureDetector(
       onDoubleTap: () {
         log('visit user');
@@ -42,7 +50,8 @@ class ProfileImageWithGifFrame extends GetView<ProfileController> {
         clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
-          Container(
+       
+           Container(
             height: (width ?? 50) + 20,
             width: (height ?? 50) + 20,
             decoration: BoxDecoration(
@@ -54,11 +63,12 @@ class ProfileImageWithGifFrame extends GetView<ProfileController> {
                         File(controller.image.value!),
                       )
                     : MyImage(
-                        path: user?.profileImage,
+                        path:user?.profileImage,
                       ).myImageProvider(),
               ),
             ),
-          ),
+          )
+         ,
           Positioned(
             top: -12,
             bottom: -9,
@@ -81,6 +91,20 @@ class ProfileImageWithGifFrame extends GetView<ProfileController> {
               ),
             ),
           ),
+           
+        if(chatcontroller!=null)  Obx(()  
+          {
+         return  chatcontroller.emojiset.value&&user?.id==chatcontroller.emojiSender?.id?   Positioned(
+            top: 3,
+           
+            right: 3,
+            child: Container(
+            height: (width ?? 50) + 20,
+            width: (height ?? 50) + 20,
+          
+            child: Image.network(chatcontroller.selectedEmoji.value, fit: BoxFit.cover,),
+          ),
+          ):SizedBox();}),
         ],
       ),
     );

@@ -164,6 +164,7 @@ class VisitUser extends GetView<VisitProfileController> {
                       showImageView(user.profileImage ?? '');
                     },
                     child: ProfileImageWithGifFrame(
+                      
                       user: user,
                       ifEdited: false,
                     ),

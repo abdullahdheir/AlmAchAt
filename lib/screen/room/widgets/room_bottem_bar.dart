@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:alma_chat/Model/user.dart';
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/app_controller.dart';
@@ -8,6 +10,7 @@ import 'package:alma_chat/screen/room/widgets/music_library.dart';
 import 'package:alma_chat/screen/room/widgets/room_bt_sheet_butns.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
@@ -61,15 +64,33 @@ class RoomBottomBar extends StatelessWidget {
               ),
             Row(
               children: [
+                _buildCustemButton(CupertinoIcons.smiley, () {
+                  _showEmojiButtomSheet(context);
+                }, context),
+                SizedBox(
+                  width: 10,
+                ),
+                if (!controller.showEditBox && controller.onMic)
+                  _buildCustemButton(
+                      controller.micMuted.value
+                          ? CupertinoIcons.mic_slash_fill
+                          : CupertinoIcons.mic_fill, () {
+                    log('mute mic ${controller.micMuted.value}');
+                    if (controller.micMuted.value) {
+                      controller.unMute();
+                    } else {
+                      controller.muteMic();
+                    }
+                  }, context),
                 _textInput(controller),
-                if (!controller.showEditBox) _optionsButton(context),
+              
                 // if (!controller.showEditBox) _muteAllButton(controller),
                 const SizedBox(
                   width: 5,
                 ),
                 if (controller.showEditBox) _sendButton(controller, context),
-                if (!controller.showEditBox && controller.onMic)
-                  _muteMicButton(controller),
+                // if (!controller.showEditBox && controller.onMic)
+                //  _muteMicButton(controller),
                 const SizedBox(
                   width: 5,
                 ),
@@ -132,10 +153,18 @@ class RoomBottomBar extends StatelessWidget {
     return Get.dialog(const MusicLibrary());
   }
 
-  showBottomSheet(BuildContext context) {
-    final user = controller.room.value?.members
-        ?.firstWhereOrNull((element) => element.id == appController.user?.id);
+  Widget _buildCustemButton(
+      IconData img, void Function()? onTap, BuildContext context) {
+    return Container(
+      height: Utils.mySize(context, 37, height: true),
+      width: Utils.mySize(context, 37, height: true),
+      decoration: BoxDecoration(
+          color: Color(0xffD9D9D9), borderRadius: BorderRadius.circular(50)),
+      child: InkWell(onTap: onTap, child: Center(child: Icon(img))),
+    );
+  }
 
+  _showEmojiButtomSheet(BuildContext context) {
     return showModalBottomSheet(
       constraints: BoxConstraints(
         maxHeight: MediaQuery.of(context).size.height / 2.4,
@@ -150,83 +179,32 @@ class RoomBottomBar extends StatelessWidget {
         return GetBuilder<RoomChatController>(
           builder: (controller) {
             return Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: GridView.count(
-                crossAxisCount: 3, // Number of items in each row
-                crossAxisSpacing: 20, // Spacing between each item horizontally
-                mainAxisSpacing: 10,
+              padding:const EdgeInsets.symmetric(horizontal: 20),
+              child: GridView.builder(
+                gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 6, crossAxisSpacing: 10, mainAxisSpacing: 10),
+                itemCount: controller.emojiImgs.length,
+                itemBuilder: (context, index) {
+                  return  Container(
+                      width: Utils.mySize(context, 100.0, height: false),
+                      height: Utils.mySize(context, 100.0, height: true),
+                      decoration:const BoxDecoration(
+                        shape: BoxShape.circle,
+                      
+                      ),
+                      child: InkWell(
+                        onTap: () async{
+  
+controller.selectedEmoji.value=controller.emojiImgs[index];
+controller.sendEmoji();
+                          
+                        },
+                        child: ClipOval(
+                            child: Image.asset(controller.emojiImgs[index],fit: BoxFit.cover,)),
+                      ));
+                },
                 // childAspectRatio: 1.5,
                 padding: EdgeInsets.all(0),
-                children: [
-                  if (!controller.showEditBox) _imageButton(controller),
-                  if (!controller.showEditBox) _muteAllButton(controller),
-                  _effectBtn(context, controller),
-                  Column(
-                    children: [
-                      IconButton(
-                          onPressed: () {
-                            controller.sendDice(controller.appController,
-                                controller.room.value?.uID);
-                            Get.back();
-                          },
-                          icon: Image.asset("assets/rooms/dice/ic_dice.png",
-                              width: 50, height: 50)),
-                      Text('dice'.tr,
-                          style: const TextStyle(color: Colors.white))
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      IconButton(
-                          onPressed: () {
-                            controller.sendRoshambo(controller.appController,
-                                controller.room.value?.uID);
-                            Get.back();
-                          },
-                          icon: Image.asset(
-                              "assets/rooms/roshambo/ic_roshambo.png",
-                              width: 50,
-                              height: 50)),
-                      Text(
-                        'roshambo'.tr,
-                        style: const TextStyle(
-                          color: Colors.white,
-                        ),
-                      )
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      IconButton(
-                          onPressed: () {
-                            controller.sendLuckNumber(controller.appController,
-                                controller.room.value?.uID);
-                            Get.back();
-                          },
-                          icon: Image.asset(
-                              "assets/rooms/luck_num/ic_lucknumber.png",
-                              width: 50,
-                              height: 50)),
-                      Text('lucky numbers'.tr,
-                          style: const TextStyle(color: Colors.white))
-                    ],
-                  ),
-                  if (user != null &&
-                      (user.role == 'admin' || user.role == 'owner'))
-                    Column(
-                      children: [
-                        IconButton(
-                            onPressed: () {
-                              Get.back();
-                              showMusicMenu();
-                            },
-                            icon: Image.asset("assets/images/musical-note.png",
-                                width: 50, height: 50)),
-                        Text('music'.tr,
-                            style: const TextStyle(color: Colors.white))
-                      ],
-                    )
-                ],
               ),
             );
           },
@@ -235,43 +213,7 @@ class RoomBottomBar extends StatelessWidget {
     );
   }
 
-  _optionsButton(BuildContext context) {
-    return IconButton(
-      onPressed: () {
-        // _showMusicMenu();
-        showBottomSheet(context);
-      },
-      icon: const Icon(
-        FontAwesomeIcons.bars,
-        size: 20,
-        color: Colors.white70,
-      ),
-    );
-  }
-
-  _imageButton(controller) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(width: 1, color: Colors.grey)),
-      child: IconButton(
-        onPressed: () {
-          vipController.canSendImage()
-              ? {
-                  log('send image'),
-                  controller?.pickImage(),
-                }
-              : Get.dialog(VipMessage());
-        },
-        icon: const Icon(
-          FontAwesomeIcons.photoFilm,
-          color: Colors.white,
-          size: 27,
-        ),
-      ),
-    );
-  }
+  
 
   _getWidth(RoomChatController? controller) {
     double width = Get.width - 150;
@@ -364,6 +306,7 @@ class RoomBottomBar extends StatelessWidget {
                         Transform.scale(
                           scale: 0.7,
                           child: ProfileImageWithGifFrame(
+                            findRoomController: false,
                               user: User.fromJson(data), ifEdited: false),
                         ),
                         const SizedBox(
@@ -406,27 +349,7 @@ class RoomBottomBar extends StatelessWidget {
     );
   }
 
-  _muteAllButton(RoomChatController controller) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(width: 1, color: Colors.grey)),
-      child: GestureDetector(
-        onTap: () {
-          controller.muteOrUnMuteAllSound(
-              muteBool: !controller.muteAllSound.value);
-        },
-        child: Icon(
-          controller.muteAllSound.value
-              ? FontAwesomeIcons.volumeXmark
-              : FontAwesomeIcons.volumeLow,
-          color: Colors.white,
-          size: 27,
-        ),
-      ),
-    );
-  }
+  
 
   _sendButton(RoomChatController controller, BuildContext context) {
     return GestureDetector(
@@ -442,28 +365,4 @@ class RoomBottomBar extends StatelessWidget {
   }
 }
 
-_effectBtn(BuildContext context, RoomChatController? controller) {
-  return MediaQuery.of(context).viewInsets.bottom == 0
-      ? GestureDetector(
-          onTap: () {
-            controller!.disabledGifs.value = !controller.disabledGifs.value;
-            controller.update();
-          },
-          child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                      width: 1,
-                      color: controller!.disabledGifs.value
-                          ? Colors.white
-                          : Colors.white30)),
-              child: const Center(
-                  child: Icon(
-                FontAwesomeIcons.wandMagicSparkles,
-                color: Colors.white,
-                size: 27,
-              ))),
-        )
-      : const SizedBox();
-}
+

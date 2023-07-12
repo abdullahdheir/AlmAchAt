@@ -121,8 +121,9 @@ class Login extends GetView<LoginController> {
                         MyElevatedButton(
                           height: MediaQuery.of(context).size.height * 0.067,
                           width: MediaQuery.of(context).size.width * 0.56,
-                          onPressed: () {
+                          onPressed: () async{
                             controller.signIn();
+                       
                           },
                           borderRadius: BorderRadius.circular(
                             11,

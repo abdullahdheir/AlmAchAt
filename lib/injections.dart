@@ -23,7 +23,6 @@ import 'package:alma_chat/data/remote_data_sources/telegram_datasource.dart';
 import 'package:alma_chat/data/remote_data_sources/user_datasource.dart';
 import 'package:alma_chat/data/remote_data_sources/vip_datasource.dart';
 import 'package:alma_chat/data/remote_data_sources/music_datasource.dart';
-import 'package:alma_chat/screen/room/controller/music_library_controller.dart';
 import 'package:alma_chat/screen/room/controller/vip_controller.dart';
 import 'package:alma_chat/screen/security/controller/security_controller.dart';
 import 'package:alma_chat/screen/wallet/controllers/wallet_controller.dart';
@@ -33,6 +32,7 @@ import 'package:get/get.dart';
 import 'package:get_it/get_it.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+import 'Repository/room_requests_repositry.dart';
 import 'app_version.dart';
 
 final sl = GetIt.instance;
@@ -88,12 +88,15 @@ initInjections() async {
   sl.registerSingleton(RoomGiftRepository(
       localSource: sl<LocalRoomGiftDataSource>(),
       remoteSource: sl<RoomGiftDataSource>()));
+      
   sl.registerSingleton<SupportChatRepository>(
       SupportChatRepository(source: sl<SupportChatDatasource>()));
   sl.registerSingleton<TelegramRepository>(
       TelegramRepository(source: sl<TelegramDataSource>()));
   sl.registerSingleton<PaymentRepository>(
       PaymentRepository(source: sl<PaymentDataSource>()));
+      sl.registerSingleton<RoomMicsRequestsRepository>(
+      RoomMicsRequestsRepository());
   sl.registerSingleton<MusicLibraryRepository>(
       MusicLibraryRepository(remoteSource: sl<MusicDatasource>()));
   sl.registerSingleton<AgencyRepository>(AgencyRepository());

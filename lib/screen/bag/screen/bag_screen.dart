@@ -381,7 +381,7 @@ class BagScreen extends GetView<BagController> {
                       controller.unActiveProduct(productBagId: item.id!);
                       // controller.unActiveProduct(productId: item.product!.id!);
                     } else {
-                      controller.wearProduct(productBagId: item.id!);
+                      controller.wearProduct(product: item);
                     }
                   },
                   style: ElevatedButton.styleFrom(

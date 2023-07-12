@@ -265,7 +265,18 @@ class AppController extends GetxController {
   jumpOnMic(mic, roomId) {
     client.emit('jumpOnMic', {'room_uid': roomId, 'mic': mic});
   }
+ requestMic(mic, roomUid ) {
+  print("micRequestSend");
+    client.emit('request_mic', {'room_uid': roomUid, 'mic_index': mic,'user_id': user!.id,});
+  }
+  approveOrDenyRequest(micRequestId, roomUid ,type) {
+     print("hello");
+     print(roomUid);
+     print(micRequestId);
+     print(type);
 
+    client.emit('update_room_mic_request', {'room_uid': roomUid, 'room_mic_request_id': micRequestId,'status': type,});
+  }
   kickMic({
     required int roomUid,
     required int micIndex,

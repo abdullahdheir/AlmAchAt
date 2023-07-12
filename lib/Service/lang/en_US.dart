@@ -460,5 +460,16 @@ const Map<String, String> enUS = {
   'only_on_mic_users_run_music': 'Must be on mic to play music!',
   'access denied':'Access Denied \n You can not use this version',
   'check_your_country': 'Please Check your country in your profile',
-  'confirm exit app': 'Are you sure you want to exit the app?'
+  'confirm exit app': 'Are you sure you want to exit the app?',
+  'buynote':'Note: Shipping takes place 10 minutes after confirmation of purchase',
+  'back':'Back',
+  'note':'Note',
+  'img':'Send image',
+  'mutall':'Mute all',
+  'stopeffects':'Stop effects',
+  'requestsent':'Your request has been sent',
+  'newrequest':"New mic request,check mics requests",
+  'requestaccepted':"your request has been accepted",
+  'requestrefuesed':"your request has been refused",
+
 };

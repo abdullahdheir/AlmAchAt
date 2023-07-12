@@ -74,6 +74,7 @@ import '../../screen/notifications/screens/notifications_screen.dart';
 import '../../screen/private_messages/inner/screens/chat_screen.dart';
 import '../../screen/private_messages/outer/screens/outer_chats_screen.dart';
 import '../../screen/room/binding/deep_link_binding.dart';
+import '../../screen/room/screens/seat_reservation.dart';
 import '../../screen/search/screens/no_search_results_screen.dart';
 import '../../screen/search/screens/search_screen.dart';
 import '../../screen/trophy/screens/trophy_main_screen.dart';
@@ -322,5 +323,10 @@ final pages = <GetPage>[
     name: AppRoute.Security,
     page: () => const SecurityScreen(),
     binding: SecurityBinding(),
+  ),
+   GetPage(
+    name: AppRoute.seatReservation,
+    page: () => const SeatReservation(),
+    
   ),
 ];
