@@ -60,7 +60,7 @@ class SecurityController extends GetxController {
         signingCertHashes: [base64HashUploadKey, base64HashAppKey],
       ),
       watcherMail: 'almatest10@gmail.com',
-      isProd: true,
+      isProd: false,
     );
 
     final callback = ThreatCallback(
@@ -106,8 +106,7 @@ class SecurityController extends GetxController {
        },
     );
 
-    log("SecurityController: $checktexts");
-    print("SecurityController: $checktexts");
+   
 
     // Attaching listener
     Talsec.instance.attachListener(callback);

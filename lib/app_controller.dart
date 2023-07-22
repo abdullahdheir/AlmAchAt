@@ -243,6 +243,10 @@ class AppController extends GetxController {
     // log('mute my mic APPCont');
     client.emit('mute_mic', {'room_uid': roomUid, 'status': status});
   }
+    changeVolume({required int roomUid, required double vol}) {
+    // log('mute my mic APPCont');
+    client.emit('update_music_volume', {'room_uid': roomUid, 'volume': vol});
+  }
 
   sendMessage(
       {required String message,
@@ -266,15 +270,10 @@ class AppController extends GetxController {
     client.emit('jumpOnMic', {'room_uid': roomId, 'mic': mic});
   }
  requestMic(mic, roomUid ) {
-  print("micRequestSend");
+
     client.emit('request_mic', {'room_uid': roomUid, 'mic_index': mic,'user_id': user!.id,});
   }
   approveOrDenyRequest(micRequestId, roomUid ,type) {
-     print("hello");
-     print(roomUid);
-     print(micRequestId);
-     print(type);
-
     client.emit('update_room_mic_request', {'room_uid': roomUid, 'room_mic_request_id': micRequestId,'status': type,});
   }
   kickMic({

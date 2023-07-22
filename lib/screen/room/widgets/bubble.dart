@@ -17,11 +17,20 @@ class BubbleView extends StatelessWidget {
     return hasBubble()
         ? buildBubble()
         : Container(
+        
+        
             padding: padding ??
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Colors.black45,
+                borderRadius: BorderRadius.circular(15),
+                gradient: LinearGradient(
+                colors: [
+               const   Color.fromARGB(115, 60, 57, 57).withOpacity(0.5),
+                const  Color.fromARGB(115, 41, 39, 39).withOpacity(0.5),
+                ],
+                begin: Alignment.bottomRight,
+                end: Alignment.topLeft),
+             
                 border: Border.all(width: 1, color: Colors.white12)),
             child: child,
           );

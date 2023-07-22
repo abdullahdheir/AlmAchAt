@@ -95,12 +95,10 @@ class ProfileImageWithGifFrame extends GetView<ProfileController> {
         if(chatcontroller!=null)  Obx(()  
           {
          return  chatcontroller.emojiset.value&&user?.id==chatcontroller.emojiSender?.id?   Positioned(
-            top: 3,
            
-            right: 3,
             child: Container(
-            height: (width ?? 50) + 20,
-            width: (height ?? 50) + 20,
+            height: Utils.mySize(context, 70, height: true),
+            width:  Utils.mySize(context, 70, height: false),
           
             child: Image.network(chatcontroller.selectedEmoji.value, fit: BoxFit.cover,),
           ),

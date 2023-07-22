@@ -27,6 +27,7 @@ import 'package:flutter_overlay_window/flutter_overlay_window.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 import 'package:livekit_client/livekit_client.dart';
 import 'package:path_provider/path_provider.dart';
@@ -40,6 +41,8 @@ import '../../../Repository/room_gift_repository.dart';
 import '../../../Repository/room_requests_repositry.dart';
 import '../../../Repository/telegram_repository.dart';
 // import '../../../Service/Router/routes.dart';
+import '../../../Repository/user_repository.dart';
+import '../../../Service/Router/routes.dart';
 import '../../../Service/util.dart';
 import '../../search/controller/search_controller.dart';
 import '../widgets/accpet_invite.dart';
@@ -97,6 +100,7 @@ class RoomChatController extends GetxController
   final RxBool _loadingGif = false.obs;
   final RxBool isMicRequestSend = false.obs;
   final bool _simulcast = true;
+  bool isMicRequestsGet = false;
   final bool _adaptiveStream = true;
   final bool _dynacast = true;
   // final bool _busy = false;
@@ -150,7 +154,7 @@ class RoomChatController extends GetxController
   ].obs;
 
   final RxList<MessageText?> messages = <MessageText?>[].obs;
-final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
+  final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
   // late RxBool ownerOnMic;
 
   final RxBool _openComments = true.obs;
@@ -194,13 +198,13 @@ final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
     }
   }
 
-  replaceWithEmojiSeat() {
-    emojiset.value = true;
-    Get.back();
-    Future.delayed(Duration(seconds: 7)).then((value) {
-      emojiset.value = false;
-    });
-  }
+  // replaceWithEmojiSeat() {
+  //   emojiset.value = true;
+  //   Get.back();
+  //   Future.delayed(Duration(seconds: 7)).then((value) {
+  //     emojiset.value = false;
+  //   });
+  // }
 
 //ارسال الايموجي عبر الشات تم اضافتها
   sendEmoji() async {
@@ -327,11 +331,11 @@ final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
         }
       });
       if (newMessage.text!.contains(".gif") && onmicSender) {
-     //   print("helloxxxxxxxxxxxxxxxxx");
+        //   print("helloxxxxxxxxxxxxxxxxx");
 
         emojiSender = newMessage.sender!;
-         // log(newMessage.text);
-        selectedEmoji.value=newMessage.text!;
+        // log(newMessage.text);
+        selectedEmoji.value = newMessage.text!;
         emojiset.value = true;
         Future.delayed(Duration(seconds: 7)).then((value) {
           emojiset.value = false;
@@ -381,7 +385,7 @@ final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
           log('join room error $error');
           try {
             await leave();
-                Get.back();
+            //  Get.back();
             // Get.delete<RoomChatController>();
           } catch (e) {
             log(e.toString());
@@ -393,6 +397,14 @@ final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
     }
   }
 
+// internitLestiner(){
+//   InternetConnectionChecker.createInstance().onStatusChange.listen((event) {
+//     if(event==InternetConnectionStatus.disconnected){
+//       leave();
+//     }
+
+//   });
+// }
   keepInBackGround() {
     appController.activeRoom = true;
   }
@@ -534,7 +546,6 @@ final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
     Get.delete<RoomUserOperationsController>(force: true);
     Get.delete<UserListController>(force: true);
     Get.delete<RoomTransactionController>(force: true);
-    
   }
 
   // refreshValues() {
@@ -589,6 +600,9 @@ final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
 
     appController.activeRoom = false;
     Get.back();
+    if (Get.currentRoute == AppRoute.ROOM_CHAT) {
+      Get.back();
+    }
     disposeRoom();
     if (Get.isDialogOpen!) {
       Get.back();
@@ -680,99 +694,110 @@ final RxList<MicRequest?> MicRequests = <MicRequest?>[].obs;
     }
   }
 
-isAdmin() {
-    final member = room.value?.members?.firstWhereOrNull(
-        (element) => element.id == appController.user?.id);
-   
+  isAdmin() {
+    final member = room.value?.members
+        ?.firstWhereOrNull((element) => element.id == appController.user?.id);
+
     if (member?.role == 'admin' || member?.role == 'owner') return true;
     return false;
   }
 
-sendMicRequest({required int micIndex ,/*required int roomUid*/  }) async {
-  
-  if(isAdmin()){
-     jumpOnMic(micIndex:micIndex );
- 
-  }else{
-     if(onMic){
-   Get.dialog(InfoDialog(text:"غادر المايك الحالي اولا",)); 
-    
-   }else{
-if(!isMicRequestSend.value){
- Utils.openLoadingDialog();
-  appController.requestMic(micIndex, room.value!.uID);
-  isMicRequestSend.value=true;
- Get.back();
- Get.dialog(InfoDialog(text: "requestsent".tr,));
-}else{
-   Get.dialog(InfoDialog(text:"تم ارسال طلب مسبقا ",));
-}
-   
-   }
-
+  sendMicRequest({
+    required int micIndex,
+    /*required int roomUid*/
+  }) async {
+    if (isAdmin()) {
+      jumpOnMic(micIndex: micIndex);
+    } else {
+      if (onMic) {
+        Get.dialog(InfoDialog(
+          text: "غادر المايك الحالي اولا",
+        ));
+      } else {
+        if (!isMicRequestSend.value) {
+          Utils.openLoadingDialog();
+          appController.requestMic(micIndex, room.value!.uID);
+          isMicRequestSend.value = true;
+          if (Get.isDialogOpen!) {
+            Get.back();
+          }
+//  Get.dialog(InfoDialog(text: "requestsent".tr,));
+        } else {
+          Get.dialog(InfoDialog(
+            text: "تم ارسال طلب مسبقا ",
+          ));
+        }
+      }
+    }
   }
 
-  }
- isMember() {
-    final member = room.value?.members?.firstWhereOrNull(
-        (element) => element.id == appController.user?.id);
-   
+  isMember() {
+    final member = room.value?.members
+        ?.firstWhereOrNull((element) => element.id == appController.user?.id);
+
     if (member?.role != 'admin' && member?.role != 'owner') return true;
     return false;
   }
-  
-micRequestsListener(data){
 
-if(data["type"]=="new"){
-MicRequest? newRequest = MicRequest.fromJson(data["room_mic_request"],data["user"]);
-User user = User.fromJson(data["user"]);
-newRequest.copyWith(user: user);
-  MicRequests.add(newRequest);
-  if(isAdmin()){
-Get.dialog( InfoDialog(text: "newrequest".tr,));
+  micRequestsListener(data) {
+    if (data["type"] == "new") {
+      MicRequest? newRequest =
+          MicRequest.fromJson(data["room_mic_request"], data["user"]);
+      User user = User.fromJson(data["user"]);
+      newRequest.copyWith(user: user);
+      MicRequests.add(newRequest);
+//   if(isAdmin()){
+// Get.dialog( InfoDialog(text: "newrequest".tr,));
+//   }
+    } else if (data["type"] == "success") {
+      if (data["user_id"] == appController.user!.id! && isMember()) {
+        jumpOnMic(micIndex: data["mic_index"]);
+
+// Get.dialog( InfoDialog(text: "requestaccepted".tr,));
+        isMicRequestSend.value = false;
+      }
+      MicRequests.removeWhere((element) => element!.userId == data["user_id"]);
+    } else if (data["type"] == "remove") {
+      MicRequests.removeWhere(
+          (element) => element!.id == data["room_mic_request_id"]);
+      if (data["user_id"] == appController.user!.id! && isMember()) {
+        isMicRequestSend.value = false;
+        Get.dialog(InfoDialog(
+          text: "requestrefuesed".tr,
+        ));
+      }
+    }
   }
-  
-}else if (data["type"]=="success"){
-  print("helloxxx");
-  if(data["user_id"]==appController.user!.id!&&isMember()){
-jumpOnMic(micIndex: data["mic_index"]);
 
-Get.dialog( InfoDialog(text: "requestaccepted".tr,));
-isMicRequestSend.value=false;
+  Future getMicRequests() async {
+   if(!isMicRequestsGet){
+     Utils.openLoadingDialog();
+    final response = await roomMicsRequestsRepository.getMicRequests(
+        roomId: room.value!.id!);
+    response.fold((l) {
+      MicRequests.value = l;
+      if (Get.isDialogOpen!) {
+        Get.back();
+      }
+      isMicRequestsGet = true;
+    }, (r) {
+      MicRequests.value = [];
+      if (Get.isDialogOpen!) {
+        Get.back();
+      }
+      Get.dialog(const InfoDialog(
+        text: "خطأ ما ، الرجاء المحاولة لاحقا",
+      ));
+    });
+   }
   }
-MicRequests.removeWhere((element) => element! .userId==data["user_id"]);
-}else if (data["type"]=="remove"){
- MicRequests.removeWhere((element) => element!.id==data["room_mic_request_id"]);
-   if(data["user_id"]==appController.user!.id!&&isMember()){
 
-isMicRequestSend.value=false;
-Get.dialog( InfoDialog(text: "requestrefuesed".tr,));
+  approveOrDenyRequest({required MicRequest micRequest, required String type}) {
+    print("hello");
+    final micRequestId = micRequest.id;
+    final roomUid = room.value!.uID;
+    appController.approveOrDenyRequest(micRequestId, roomUid, type);
   }
-}}
-Future getMicRequests()async{
-Utils.openLoadingDialog();
-final response = await roomMicsRequestsRepository.getMicRequests(roomId: room.value!.id!);
-response.fold((l) {
-MicRequests.value= l;
-Get.back();
-
-}, (r) {
-MicRequests.value= [];
-Get.back();
-Get.dialog(InfoDialog(text: "خطأ ما ، الرجاء المحاولة لاحقا",));
-});
-}
-approveOrDenyRequest({
-  required MicRequest micRequest
- , required String type
-
-}){
-  print("hello");
-final micRequestId =micRequest.id;
-final roomUid =room.value !.uID;
-appController.approveOrDenyRequest(micRequestId, roomUid, type);
-
-}
 
   checkSelfJumpOnMicsView({required int micIndex}) async {
     User? tempUser = room.value?.members?.firstWhereOrNull(
@@ -834,7 +859,7 @@ appController.approveOrDenyRequest(micRequestId, roomUid, type);
     appController.client.on('accept_invite', _onAcceptInviteMicResponse);
     appController.client.on('level_up', _onLevelUp);
     appController.client.on('public_gift', _onPublicGif);
-   appController.client.on('update_mic_request', micRequestsListener);
+    appController.client.on('update_mic_request', micRequestsListener);
     appController.joinRoom(room.value!.uID);
   }
 
@@ -844,7 +869,7 @@ appController.approveOrDenyRequest(micRequestId, roomUid, type);
     appController.client.off('jumpOnMic');
     appController.client.off('self_join');
     appController.client.off('jumpMic');
-     appController.client.off('leave');
+    appController.client.off('leave');
     appController.client.off('updateRoom');
     appController.client.off('leave_mic');
     appController.client.off('members');
@@ -1021,11 +1046,11 @@ appController.approveOrDenyRequest(micRequestId, roomUid, type);
   _updateRoomEmitter(data) async {
     log(".xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
     final roomEmitter = m.Room.fromJson(data['room']);
-    
+
     if (roomEmitter.mics != room.value?.mics) {
       leaveMic();
     }
-    
+
     log("Update room emitter $roomEmitter");
     room.value = room.value?.copyWith(
       name: roomEmitter.name,
@@ -1033,7 +1058,7 @@ appController.approveOrDenyRequest(micRequestId, roomUid, type);
       status: roomEmitter.status,
       type: roomEmitter.type,
       mics: roomEmitter.mics,
-      members:  roomEmitter.members,
+      members: roomEmitter.members,
       welcomeMessage: roomEmitter.welcomeMessage,
       pinnedMessage: roomEmitter.pinnedMessage,
       // cover: roomEmitter.cover,
@@ -1494,5 +1519,21 @@ appController.approveOrDenyRequest(micRequestId, roomUid, type);
 
   updateCover(String img) {
     room.value!.cover = img;
+  }
+
+  Future getUserById() async {
+    Utils.openLoadingDialog();
+    final AppController appController = Get.find<AppController>();
+
+    var res = await UserRepository().getUserByID(appController.user!.id);
+    res.fold((l) {
+      // log('User:${user.value.vip}');
+      // log('new User:${fullUser.value?.user?.uID},${fullUser.value?.user?.firstName}');
+      appController.updateUser(newUser: l.user);
+      Get.back();
+    }, (r) {
+      Get.back();
+      Utils.openSnackBar(title: '${r.type}', message: '${r.message}');
+    });
   }
 }

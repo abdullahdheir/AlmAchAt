@@ -5,6 +5,7 @@ import 'package:alma_chat/app_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -15,6 +16,10 @@ import 'Config/urls.dart';
 import 'Debug/print.dart';
 
 class Utils {
+
+
+
+
   static void openSnackBar({String title = '', String message = ''}) {
     Get.snackbar(
       title,
@@ -66,6 +71,17 @@ class Utils {
           },
         ),
       ));
+  }
+ static void showUpperSnackBar(String text) {
+    Get.snackbar(
+      'sorry'.tr,
+      text,
+      snackPosition: SnackPosition.TOP,
+      borderRadius: 8.0,
+      backgroundColor: Colors.black.withOpacity(0.7),
+      colorText: Colors.white,
+      duration: const Duration(seconds: 2),
+    );
   }
 
   static Future<void> showNotification({String? title, String? body}) async {
@@ -315,13 +331,30 @@ class Utils {
   
   final externalStore = await getExternalStorageDirectory();
 '/data/user/0/com.alma.alma_chat/app_flutter';
-
-   final tokenfile = File('${externalStore!.path}/token.txt');
+ 
+   File  tokenfile = File('${externalStore!.path}/token.txt');
+   final fileExists =  await tokenfile.exists();
+   if(fileExists){
+    tokenfile.delete();
+    tokenfile = File('${externalStore.path}/token.txt');
    tokenfile.writeAsString(access);
-   final idfile = File('${externalStore.path}/id.txt');
-   idfile.writeAsString(id.toString());
+   }else{
+     tokenfile.writeAsString(access);
+   }
    
-   print(externalStore.path);
+   
+   File idfile = File('${externalStore.path}/id.txt');
+    final idfileExists =  await idfile.exists();
+   if(idfileExists){
+    idfile.delete();
+    idfile = File('${externalStore.path}/id.txt');
+   idfile.writeAsString(id.toString()); 
+   }else{
+     idfile.writeAsString(id.toString());
+   }
+   
+   
+
 
 }
 

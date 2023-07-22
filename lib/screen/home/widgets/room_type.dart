@@ -10,7 +10,7 @@ class RoomTypeWidget extends GetView<PartyController> {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => Container(
+          () => Container(
         width: Get.width,
         height: 50,
         padding: const EdgeInsets.symmetric(
@@ -43,7 +43,7 @@ class RoomTypeWidget extends GetView<PartyController> {
                 width: 10,
               ),
               Row(
-                children: [_search(), _notifications()],
+                children: [_search(), ],
               )
             ],
           ),
@@ -52,24 +52,7 @@ class RoomTypeWidget extends GetView<PartyController> {
     );
   }
 
-  _notifications() {
-    return InkWell(
-      onTap: () {
-        Get.toNamed(
-          AppRoute.NOTIFICATIONS,
-        );
-      },
-      child: Container(
-        margin: const EdgeInsets.only(top: 6),
-        child: Image.asset(
-          'assets/images/notify.png',
-          alignment: Alignment.center,
-          width: 52,
-          height: 52,
-        ),
-      ),
-    );
-  }
+
 
   _search() {
     return InkWell(
@@ -131,29 +114,29 @@ class RoomTypeWidget extends GetView<PartyController> {
             items: controller.allRoomTypes
                 .map(
                   (item) => DropdownMenuItem<String>(
-                    value: item.id!.toString(),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Get.locale == const Locale('ar')
-                            ? Text(
-                                item.nameAr!.toString(),
-                                textScaleFactor: 0.8,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                ),
-                              )
-                            : Text(
-                                item.nameEn!.toString(),
-                                textScaleFactor: 0.8,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                ),
-                              ),
-                      ],
+                value: item.id!.toString(),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Get.locale == const Locale('ar')
+                        ? Text(
+                      item.nameAr!.toString(),
+                      textScaleFactor: 0.8,
+                      style: const TextStyle(
+                        fontSize: 14,
+                      ),
+                    )
+                        : Text(
+                      item.nameEn!.toString(),
+                      textScaleFactor: 0.8,
+                      style: const TextStyle(
+                        fontSize: 14,
+                      ),
                     ),
-                  ),
-                )
+                  ],
+                ),
+              ),
+            )
                 .toList(),
             onChanged: (value) {
               controller.selectRoomType(value);

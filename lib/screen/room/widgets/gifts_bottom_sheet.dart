@@ -265,11 +265,15 @@ class GiftsBottomSheet extends GetView<GiftsRoomController> {
               borderRadius: BorderRadius.circular(11),
             ),
             child: FittedBox(
-              child: Text(
-                Utils.moneyFormatter(controller.appController.user?.coins),
-                style: const TextStyle(
-                  color: Color(0xffB55F11),
-                ),
+              child: Obx(
+                () {
+                  return Text(
+                    Utils.moneyFormatter(controller.appController.user?.coins ?? 0),
+                    style: const TextStyle(
+                      color: Color(0xffB55F11),
+                    ),
+                  );
+                }
               ),
             ),
           ),

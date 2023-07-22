@@ -5,11 +5,12 @@ import 'package:alma_chat/Service/Config/widgets.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/app_controller.dart';
-import 'package:alma_chat/screen/game/screens/gameScreen.dart';
+
 import 'package:alma_chat/screen/room/controller/music_library_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
-import 'package:alma_chat/screen/room/widgets/music_library.dart';
+
 import 'package:alma_chat/screen/room/widgets/room_app_bar.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -20,6 +21,8 @@ import 'package:marquee/marquee.dart';
 
 import '../../../Model/user.dart';
 import '../../../Service/Router/routes.dart';
+import '../../../widgets/my_image.dart';
+import '../../home/screens/party/controller/party_controller.dart';
 import '../../vip/screens/vip_message.dart';
 import '../controller/vip_controller.dart';
 import '../widgets/comment_view.dart';
@@ -31,6 +34,7 @@ import '../widgets/level_up_gif.dart';
 import '../widgets/mic_seat.dart';
 import '../widgets/mic_settings_drop_down.dart';
 import '../widgets/room_bottem_bar.dart';
+import 'music_screen.dart';
 
 //^ room screen
 
@@ -90,10 +94,10 @@ class _RoomChatViewState extends State<RoomChatView> {
 
   @override
   Widget build(BuildContext context) {
-     SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-        DeviceOrientation.portraitDown,
-      ]);
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
     return WillPopScope(
       onWillPop: () async {
         if (controller.showEmoji.value) {
@@ -140,7 +144,6 @@ class _RoomChatViewState extends State<RoomChatView> {
                       resizeToAvoidBottomInset: true,
                       backgroundColor: Colors.transparent,
                       appBar: const PreferredSize(
-                        
                           preferredSize: Size.fromHeight(120),
                           child: RoomAppBar(
                             dummy: false,
@@ -202,7 +205,9 @@ class _RoomChatViewState extends State<RoomChatView> {
                                             },
                                           ),
                                         ),
-                                      _clearButton(),
+                                      Align(
+                                          alignment: Alignment.centerRight,
+                                          child: _clearButton()),
                                       Expanded(
                                         //^ room chat event
                                         child: GestureDetector(
@@ -221,6 +226,9 @@ class _RoomChatViewState extends State<RoomChatView> {
                                             () => controller.hideComments.value
                                                 ? SizedBox.shrink()
                                                 : ListView.builder(
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                            horizontal: 10),
                                                     controller: controller
                                                         .scrollController,
                                                     scrollDirection:
@@ -274,50 +282,121 @@ class _RoomChatViewState extends State<RoomChatView> {
                                     init: controller.musicLibraryController,
                                     builder: (musicLibraryController) {
                                       return Positioned(
-                                        left: 10,
-                                        bottom: 280,
+                                        left: 0,
+                                        bottom: 220,
                                         child: GestureDetector(
                                           behavior: HitTestBehavior.translucent,
                                           onTap: () {
                                             showMusicMenu();
                                           },
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                border: Border.all(
-                                                    width: 3,
-                                                    color: Color(0xffda55b5))),
-                                            width: 48,
-                                            height: 48,
-                                            child: AnimatedSwitcher(
-                                              duration:
-                                                  Duration(milliseconds: 300),
-                                              switchInCurve: Curves.easeIn,
-                                              switchOutCurve: Curves.easeOut,
-                                              transitionBuilder:
-                                                  (child, animation) =>
-                                                      FadeTransition(
-                                                          opacity: animation,
-                                                          child: child),
-                                              child: (musicLibraryController
-                                                          .playingNow
-                                                          ?.playing ??
-                                                      false)
-                                                  ? Image.asset(
-                                                      'assets/rooms/music/music_gif.gif',
-                                                      key:
-                                                          ValueKey('music_gif'),
-                                                      width: 48,
-                                                      height: 48,
-                                                    )
-                                                  : Image.asset(
-                                                      'assets/rooms/music/music_fixed.png',
-                                                      key: ValueKey(
-                                                          'music_fixed'),
-                                                      width: 48,
-                                                      height: 48,
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Container(
+                                                    width: 35,
+                                                    height: 35,
+                                                    decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      border: Border.all(
+                                                          color:
+                                                              Color(0xffDA55B5),
+                                                          width: 2),
                                                     ),
-                                            ),
+                                                    child: Stack(
+                                                      children: [
+                                                        AnimatedSwitcher(
+                                                          duration: Duration(
+                                                              milliseconds:
+                                                                  300),
+                                                          switchInCurve:
+                                                              Curves.easeIn,
+                                                          switchOutCurve:
+                                                              Curves.easeOut,
+                                                          transitionBuilder: (child,
+                                                                  animation) =>
+                                                              FadeTransition(
+                                                                  opacity:
+                                                                      animation,
+                                                                  child: child),
+                                                          child: (musicLibraryController
+                                                                      .playingNow
+                                                                      ?.playing ??
+                                                                  false)
+                                                              ? Image.asset(
+                                                                  'assets/rooms/music/music_gif.gif',
+                                                                  key: ValueKey(
+                                                                      'music_gif'),
+                                                                  width: Utils.mySize(
+                                                                      context,
+                                                                      50,
+                                                                      height:
+                                                                          false),
+                                                                  height: Utils.mySize(
+                                                                      context,
+                                                                      50,
+                                                                      height:
+                                                                          true),
+                                                                )
+                                                              : Image.asset(
+                                                                  'assets/rooms/music/music_fixed.png',
+                                                                  key: ValueKey(
+                                                                      'music_fixed'),
+                                                                  width: Utils.mySize(
+                                                                      context,
+                                                                      50,
+                                                                      height:
+                                                                          false),
+                                                                  height: Utils.mySize(
+                                                                      context,
+                                                                      50,
+                                                                      height:
+                                                                          true),
+                                                                ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    width: 20.33,
+                                                    height: 1.33,
+                                                    decoration: BoxDecoration(
+                                                        color:
+                                                            Color(0xFFDA55B4)),
+                                                  ),
+                                                  Container(
+                                                    width: 8.67,
+                                                    height: 17.33,
+                                                    decoration: ShapeDecoration(
+                                                      color: Color(0xFFDA55B4),
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius.only(
+                                                                topRight: Radius
+                                                                    .circular(
+                                                                        12),
+                                                                bottomRight: Radius
+                                                                    .circular(
+                                                                        12)),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                    right: 6.0),
+                                                child: Text(
+                                                  "الموسيقى",
+                                                  style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 8),
+                                                ),
+                                              )
+                                            ],
                                           ),
                                         ),
                                       );
@@ -325,34 +404,59 @@ class _RoomChatViewState extends State<RoomChatView> {
                                   ),
 
                                   _buildCustomFloatingButton(
-                                    fromLeft: 10,
-                                    frombottom: 220,
+                                    label: "الطلبات",
+                                    fromLeft: 0,
+                                    frombottom: 160,
                                     path: 'assets/images/armchair.gif',
                                     onTap: () {
-                                      
-                                       controller.getMicRequests().then((value) {
-                                           Get.toNamed(AppRoute.seatReservation);
-                                       });
-                                    
+                                      controller.getMicRequests().then((value) {
+                                        Get.toNamed(AppRoute.seatReservation);
+                                      });
                                     },
                                   ),
 
+                                  Positioned(
+                                      left: 55,
+                                      bottom: 195,
+                                      child: Obx(() {
+                                        return CircleAvatar(
+                                          backgroundColor: const Color.fromARGB(
+                                              255, 203, 76, 67),
+                                          radius: 11,
+                                          child: Text(
+                                            controller.MicRequests.isEmpty
+                                                ? "0"
+                                                : controller.MicRequests.length
+                                                    .toString(),
+                                            style:
+                                                TextStyle(color: Colors.white),
+                                          ),
+                                        );
+                                      })),
+
                                   _buildCustomFloatingButton(
-                                    onTap: () {
-                                  //  Get.to(() =>GameScreen());
-                                  // _showgameButtomSheet(context);
-                                    },
-                                      fromLeft: 10,
-                                      frombottom: 160,
+                                      label: "الالعاب",
+                                      onTap: () {
+                                        // Get.to(() => GameScreen());
+                                        // _showgameButtomSheet(context);
+                                      },
+                                      fromLeft: 0,
+                                      frombottom: 105,
                                       path: 'assets/images/wheel.gif'),
                                   _buildCustomFloatingButton(
+                                      label: "المزيد",
                                       onTap: () {
                                         controller.showOptionsContainer();
-                                        print(controller.isoptionsContainerVisable);
+                                        print(controller
+                                            .isoptionsContainerVisable);
                                       },
-                                      fromLeft: 10,
-                                      frombottom: 100,
+                                      fromLeft: 0,
+                                      frombottom: 50,
                                       path: 'assets/images/s1.gif'),
+                                  Positioned(
+                                      bottom: 285,
+                                      left: 20,
+                                      child: addsBanner()),
                                   showoptionsContaier(context)
                                 ],
                               ),
@@ -380,20 +484,23 @@ class _RoomChatViewState extends State<RoomChatView> {
         ?.firstWhereOrNull((element) => element.id == appController.user?.id);
 
     return Obx(
-    () {
+      () {
         return Positioned(
-          bottom: .13*MediaQuery.of(context).size.height,
-          left: .17*MediaQuery.of(context).size.width,
+          bottom: .13 * MediaQuery.of(context).size.height,
+          left: .18 * MediaQuery.of(context).size.width,
           child: AnimatedContainer(
             duration: Duration(milliseconds: 600),
             alignment: Alignment.bottomLeft,
             curve: Curves.easeInOut,
-            height: controller.isoptionsContainerVisable.value ? Utils.mySize(context, 300, height: true) : 0,
-            width: controller.isoptionsContainerVisable.value ?  Utils.mySize(context, 300, height: false) : 0,
+            height: controller.isoptionsContainerVisable.value
+                ? Utils.mySize(context, 300, height: true)
+                : 0,
+            width: controller.isoptionsContainerVisable.value
+                ? Utils.mySize(context, 300, height: false)
+                : 0,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              color: Color(0xff7035A0).withOpacity(.7)),
-            
+                borderRadius: BorderRadius.circular(15),
+                color: Color(0xff7035A0).withOpacity(.7)),
             child: GridView.count(
               crossAxisCount: 3, // Number of items in each row
               crossAxisSpacing: 5, // Spacing between each item horizontally
@@ -401,11 +508,13 @@ class _RoomChatViewState extends State<RoomChatView> {
               // childAspectRatio: 1.5,
               padding: EdgeInsets.all(10),
               children: [
-                if (!controller.showEditBox)_buildCustemContainer( _imageButton(controller),'img'),
-                if (!controller.showEditBox)_buildCustemContainer( _muteAllButton(controller),'mutall'),
-               _buildCustemContainer( _effectBtn(context,controller),'stopeffects'),
-                _buildCustemContainer( 
-                
+                if (!controller.showEditBox)
+                  _buildCustemContainer(_imageButton(controller), 'img'),
+                if (!controller.showEditBox)
+                  _buildCustemContainer(_muteAllButton(controller), 'mutall'),
+                _buildCustemContainer(
+                    _effectBtn(context, controller), 'stopeffects'),
+                _buildCustemContainer(
                     IconButton(
                         onPressed: () {
                           controller.sendDice(controller.appController,
@@ -413,12 +522,13 @@ class _RoomChatViewState extends State<RoomChatView> {
                           // Get.back();
                         },
                         icon: Image.asset("assets/rooms/dice/ic_dice.png",
-                            width:  Utils.mySize(context, 50, height: false), height: Utils.mySize(context, 50, height: true))),'dice'
+                            width: Utils.mySize(context, 50, height: false),
+                            height: Utils.mySize(context, 50, height: true))),
+                    'dice'
                     // FittedBox(child: Text('dice'.tr, style: const TextStyle(color: Colors.white)))
-                  
-                ),
-                _buildCustemContainer( 
-               
+
+                    ),
+                _buildCustemContainer(
                     IconButton(
                         onPressed: () {
                           controller.sendRoshambo(controller.appController,
@@ -428,43 +538,46 @@ class _RoomChatViewState extends State<RoomChatView> {
                         icon: Image.asset(
                             "assets/rooms/roshambo/ic_roshambo.png",
                             width: Utils.mySize(context, 50, height: false),
-                            height: Utils.mySize(context, 50, height: true))),'roshambo'
+                            height: Utils.mySize(context, 50, height: true))),
+                    'roshambo'
                     // Text(
                     //   'roshambo'.tr,
                     //   style: const TextStyle(
                     //     color: Colors.white,
                     //   ),
                     // )
-                  
-                ),
-               _buildCustemContainer(  
+
+                    ),
+                _buildCustemContainer(
                     // Text('lucky numbers'.tr,
                     //     style: const TextStyle(color: Colors.white))
-                   IconButton(
+                    IconButton(
                         onPressed: () {
                           controller.sendLuckNumber(controller.appController,
                               controller.room.value?.uID);
-                              
+
                           // Get.back();
                         },
                         icon: Image.asset(
                             "assets/rooms/luck_num/ic_lucknumber.png",
                             width: Utils.mySize(context, 50, height: false),
-                            height: Utils.mySize(context, 50, height: true))),'lucky numbers'
-                ),
+                            height: Utils.mySize(context, 50, height: true))),
+                    'lucky numbers'),
                 if (user != null &&
                     (user.role == 'admin' || user.role == 'owner'))
-                _buildCustemContainer(    
+                  _buildCustemContainer(
                       IconButton(
                           onPressed: () {
                             // Get.back();
                             showMusicMenu();
                           },
                           icon: Image.asset("assets/images/musical-note.png",
-                              width: Utils.mySize(context, 50, height: false), height: Utils.mySize(context, 50, height: true))),'music'
+                              width: Utils.mySize(context, 50, height: false),
+                              height: Utils.mySize(context, 50, height: true))),
+                      'music'
                       // Text('music'.tr,
                       //     style: const TextStyle(color: Colors.white))
-                    )
+                      ),
               ],
             ),
           ),
@@ -473,84 +586,103 @@ class _RoomChatViewState extends State<RoomChatView> {
     );
   }
 
- Widget _buildCustemContainer(Widget child,String label) {
+  Widget _buildCustemContainer(Widget child, String label) {
     return Obx(() {
       return AnimatedContainer(
-    
-      duration:controller.isoptionsContainerVisable.value? Duration(milliseconds: 700):Duration(milliseconds: 400),
-      
-            alignment: Alignment.center,
-            curve: Curves.easeInOut,
-      width: controller.isoptionsContainerVisable.value ? Utils.mySize(context, 70, height: false) : 0,
-      height: controller.isoptionsContainerVisable.value ? Utils.mySize(context, 80, height: true) : 0,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-
-          AnimatedContainer(
-            duration:controller.isoptionsContainerVisable.value? Duration(milliseconds: 800):Duration(milliseconds: 400),
-            alignment: Alignment.center,
-            curve: Curves.easeInOut,
-              padding: EdgeInsets.all(5),
-       width: controller.isoptionsContainerVisable.value ? Utils.mySize(context, 70, height: false) : 0,
-      height:  controller.isoptionsContainerVisable.value ? Utils.mySize(context, 60, height: true) : 0,
-             decoration: BoxDecoration(
-              border: Border.all(color: Color(0xffDB5DC7),width: 3),
-        borderRadius: BorderRadius.circular(controller.isoptionsContainerVisable.value ? 20 : 0),
-        color: Color.fromARGB(255, 234, 177, 232)
-      ),
-            child:controller.isoptionsContainerVisable.value ? child:null),
-          SizedBox(height: 3,),
-         AnimatedContainer(
-             duration:controller.isoptionsContainerVisable.value? Duration(milliseconds: 800):Duration(milliseconds: 400),
-               width: controller.isoptionsContainerVisable.value ? Utils.mySize(context, 70, height: false) : 0,
-      height:  controller.isoptionsContainerVisable.value ? Utils.mySize(context, 20, height: true) : 0,
-           alignment: Alignment.center,
-            curve: Curves.easeInOut,
-           child: Text(label.tr, style:  TextStyle(color: Colors.white,fontSize:controller.isoptionsContainerVisable.value ? 10 :0)))
-        ],
-      ),
-    );
+        duration: controller.isoptionsContainerVisable.value
+            ? Duration(milliseconds: 700)
+            : Duration(milliseconds: 400),
+        alignment: Alignment.center,
+        curve: Curves.easeInOut,
+        width: controller.isoptionsContainerVisable.value
+            ? Utils.mySize(context, 70, height: false)
+            : 0,
+        height: controller.isoptionsContainerVisable.value
+            ? Utils.mySize(context, 80, height: true)
+            : 0,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+                duration: controller.isoptionsContainerVisable.value
+                    ? Duration(milliseconds: 800)
+                    : Duration(milliseconds: 400),
+                alignment: Alignment.center,
+                curve: Curves.easeInOut,
+                padding: EdgeInsets.all(5),
+                width: controller.isoptionsContainerVisable.value
+                    ? Utils.mySize(context, 70, height: false)
+                    : 0,
+                height: controller.isoptionsContainerVisable.value
+                    ? Utils.mySize(context, 60, height: true)
+                    : 0,
+                decoration: BoxDecoration(
+                    border: Border.all(color: Color(0xffDB5DC7), width: 3),
+                    borderRadius: BorderRadius.circular(
+                        controller.isoptionsContainerVisable.value ? 20 : 0),
+                    color: Color.fromARGB(255, 234, 177, 232)),
+                child:
+                    controller.isoptionsContainerVisable.value ? child : null),
+            SizedBox(
+              height: 3,
+            ),
+            AnimatedContainer(
+                duration: controller.isoptionsContainerVisable.value
+                    ? Duration(milliseconds: 800)
+                    : Duration(milliseconds: 400),
+                width: controller.isoptionsContainerVisable.value
+                    ? Utils.mySize(context, 70, height: false)
+                    : 0,
+                height: controller.isoptionsContainerVisable.value
+                    ? Utils.mySize(context, 20, height: true)
+                    : 0,
+                alignment: Alignment.center,
+                curve: Curves.easeInOut,
+                child: Text(label.tr,
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: controller.isoptionsContainerVisable.value
+                            ? 10
+                            : 0)))
+          ],
+        ),
+      );
     });
   }
 
- Widget _muteAllButton(RoomChatController controller) {
-    
-   
-   return  GestureDetector(
-        onTap: () {
-          controller.muteOrUnMuteAllSound(
-              muteBool: !controller.muteAllSound.value);
-        },
-        child: Icon(
-          controller.muteAllSound.value
-              ? FontAwesomeIcons.volumeXmark
-              : FontAwesomeIcons.volumeLow,
-          color: Colors.white,
-          size: 27,
-        ),
-      
+  Widget _muteAllButton(RoomChatController controller) {
+    return GestureDetector(
+      onTap: () {
+        controller.muteOrUnMuteAllSound(
+            muteBool: !controller.muteAllSound.value);
+      },
+      child: Icon(
+        controller.muteAllSound.value
+            ? FontAwesomeIcons.volumeXmark
+            : FontAwesomeIcons.volumeLow,
+        color: Colors.white,
+        size: 27,
+      ),
     );
   }
 
- Widget _imageButton(controller) {
-    return  IconButton(
-        onPressed: () {
-          vipController.canSendImage()
-              ? {
-                  log('send image'),
-                  controller?.pickImage(),
-                }
-              : Get.dialog(VipMessage());
-        },
-        icon: const Icon(
-          FontAwesomeIcons.photoFilm,
-          color: Colors.white,
-          size: 20,
-        ),
-      );
-    
+  Widget _imageButton(controller) {
+    return IconButton(
+      onPressed: () {
+        vipController.canSendImage()
+            ? {
+                log('send image'),
+                controller?.pickImage(),
+              }
+            : Get.dialog(VipMessage());
+      },
+      icon: const Icon(
+        FontAwesomeIcons.photoFilm,
+        color: Colors.white,
+        size: 20,
+      ),
+    );
   }
 
   _effectBtn(BuildContext context, RoomChatController? controller) {
@@ -561,7 +693,6 @@ class _RoomChatViewState extends State<RoomChatView> {
               controller.update();
             },
             child: Container(
-              
                 decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
@@ -583,6 +714,7 @@ class _RoomChatViewState extends State<RoomChatView> {
     required double fromLeft,
     required double frombottom,
     required String path,
+    required String label,
     void Function()? onTap,
   }) {
     return Positioned(
@@ -591,19 +723,50 @@ class _RoomChatViewState extends State<RoomChatView> {
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border.all(width: 3, color: Color(0xffDA55B5)),
-            shape: BoxShape.circle,
-          ),
-          width: 48,
-          height: 48,
-          child: ClipOval(
-            child: Image.asset(
-              path,
-              fit: BoxFit.cover,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 35,
+                  height: 35,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Color(0xffDA55B5), width: 2),
+                    image: DecorationImage(
+                      image: AssetImage(path),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 20.33,
+                  height: 1.33,
+                  decoration: BoxDecoration(color: Color(0xFFDA55B4)),
+                ),
+                Container(
+                  width: 8.67,
+                  height: 17.33,
+                  decoration: ShapeDecoration(
+                    color: Color(0xFFDA55B4),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(12),
+                          bottomRight: Radius.circular(12)),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.only(right: 6.0),
+              child: Text(
+                label,
+                style: TextStyle(color: Colors.white, fontSize: 8),
+              ),
+            )
+          ],
         ),
       ),
     );
@@ -618,7 +781,7 @@ class _RoomChatViewState extends State<RoomChatView> {
           controller.allMacTap = false;
           if (!(controller.mics[index].isLockedFromOwner ?? false)) {
             if (controller.mics[index].userUid == null) {
-             controller.sendMicRequest(micIndex: index);
+              controller.sendMicRequest(micIndex: index);
             } else {
               controller.checkSelfJumpOnMicsView(micIndex: index);
             }
@@ -699,54 +862,71 @@ class _RoomChatViewState extends State<RoomChatView> {
     );
   }
 
-  _clearButton() {
+  Widget _clearButton() {
     return controller.showEditBox
         ? const SizedBox()
-        : Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+        : Container(
+            margin: EdgeInsets.symmetric(horizontal: 10),
+            width: 300,
+            height: 30,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(11),
+              color: Color(0xff3C0E61).withOpacity(0.92),
+            ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 InkWell(
-                    onTap: () {
-                      controller.messages.clear();
-                    },
-                    child: Container(
-                      margin: EdgeInsets.only(bottom: 10),
-                      child: Image.asset(
-                        'assets/rooms/delete_icon.gif',
-                        width: 30,
-                        height: 30,
-                      ),
-                    )),
-                Text(
-                  'Comments wall'.tr,
-                  style: TextStyle(color: Colors.white, fontSize: 14),
-                ),
-                SizedBox(
-                  width: 9,
-                ),
-                SizedBox(
-                  width: 150,
-                  child: Divider(
-                    color: Colors.white,
-                    thickness: 1,
-                    height: 1,
-                  ),
-                ),
-                IconButton(
-                  onPressed: () {
+                  onTap: () {
                     controller.hideComments.value =
                         !controller.hideComments.value;
                   },
-                  icon: Obx(
-                    () => Icon(
-                      !controller.hideComments.value
-                          ? Icons.arrow_downward
-                          : Icons.arrow_upward,
-                      size: 18,
-                      color: Colors.white,
-                    ),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 5,
+                      ),
+                      Container(
+                        width: 29,
+                        height: 15,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(115),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(115),
+                          child: Image.asset(
+                            'assets/images/comm.gif',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 5,
+                      ),
+                      Text(
+                        'Comments wall'.tr,
+                        style: TextStyle(color: Colors.white, fontSize: 11),
+                      ),
+                    ],
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    controller.messages.clear();
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        'delete comments'.tr,
+                        style: TextStyle(color: Colors.white, fontSize: 10),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(bottom: 10),
+                        child: Image.asset('assets/rooms/delete_icon.gif',
+                            width: 25, height: 25),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -773,14 +953,54 @@ class _RoomChatViewState extends State<RoomChatView> {
         );
         return;
       }
-      return Get.dialog(const MusicLibrary());
+      Get.to(const MusicScreen());
     }
+  }
+
+  Widget addsBanner() {
+    PartyController partyController = Get.find<PartyController>();
+    return partyController.allAddsBanner.isNotEmpty
+        ? Container(
+            width: 55,
+            height: 77,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              shape: BoxShape.rectangle,
+              border: Border.all(
+                width: 0,
+              ),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: CarouselSlider.builder(
+                itemCount: partyController.allAddsBanner.length,
+                itemBuilder:
+                    (BuildContext context, int index, int pageViewIndex) =>
+                        SizedBox(
+                  width: Get.width,
+                  child: GestureDetector(
+                    onTap: () async => await partyController.bannerActions(
+                        banner: partyController.allAddsBanner[index]),
+                    child: MyImage(
+                      path: partyController.allAddsBanner[index]!.image!,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                options: CarouselOptions(
+                  viewportFraction: 1,
+                  autoPlay: true,
+                ),
+              ),
+            ),
+          )
+        : const SizedBox();
   }
   // _showgameButtomSheet(BuildContext context) {
   //   return showModalBottomSheet(
   //     isDismissible: false,
   //     enableDrag: false,
-      
+
   //     constraints: BoxConstraints(
   //       maxHeight: MediaQuery.of(context).size.height / 1.2,
   //     ),

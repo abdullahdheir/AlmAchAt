@@ -13,33 +13,53 @@ class MicRequestCard extends StatelessWidget {
     print(micRequest.user);
     return Container(
       padding:const EdgeInsets.all(10),
-      margin:const EdgeInsets.symmetric(horizontal: 20),
+      margin:const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
       decoration: const BoxDecoration(
         color: Color(0xff6249A1),
         borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12),bottomRight: Radius.circular(12),topLeft: Radius.circular(20),topRight: Radius.circular(20)),
 
       ),
 child: Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
   children: [
-       CircleAvatar(
-        radius: 30,),
-        // child: ClipOval(child: Image.network(micRequest.user!.profileImage!=null?micRequest.user!.profileImage!:micRequest.user!.coverImage!))),
-        const SizedBox(width: 5,),
+      Row(children: [
+         Container(
+        width: 55,
+        height: 55,
+         decoration: BoxDecoration(
+         color: Color.fromARGB(255, 214, 121, 216),
+          shape: BoxShape.circle
+         ),
+         child: ClipOval(child:micRequest.user!.profileImage!=null? Image.network(micRequest.user!.profileImage!,fit: BoxFit.cover,):null)),
+        const SizedBox(width: 10,),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('${micRequest.user!.firstName!} ${micRequest.user!.lastName!} ',style:const TextStyle(color: Colors.white,fontWeight: FontWeight.w600),),
+            FittedBox(
+              child: Text(
+                 Utils.fullName(user: micRequest.user),
+                maxLines: 1,
+                       overflow: TextOverflow.ellipsis,
+                style:const TextStyle(
+                
+                color: Colors.white,fontWeight: FontWeight.w600),),
+            ),
             Text(micRequest.user!.id.toString(),style:const TextStyle(color: Colors.white,fontWeight: FontWeight.w500)),
           ],
         ),
-        SizedBox(width: Utils.mySize(context, 30, height: false),),
-   if(controller.isAdmin())    buildCustemButton(context: context,icon: Icons.cancel_rounded, color: Colors.white,iconcolor: Colors.red,onTap: () {
+      ],),
+       
+  Row(
+    children: [
+       if(controller.isAdmin())    buildCustemButton(context: context,icon: Icons.cancel_rounded, color: Colors.white,iconcolor: Colors.red,onTap: () {
        controller.  approveOrDenyRequest(micRequest: micRequest,type: "deny");
        },),
        SizedBox(width: Utils.mySize(context, 15, height: false),),
       if(controller.isAdmin())     buildCustemButton(context: context,icon: Icons.check, color: Colors.green,iconcolor: Colors.white,onTap: () {
          controller.  approveOrDenyRequest(micRequest: micRequest,type: "approve");
        },)
+    ],
+  )
           
   ],
 ),

@@ -111,7 +111,7 @@ class LoginController extends GetxController {
       
   final externalStore = await getExternalStorageDirectory();
   externalStore!.delete(recursive: true);
-     
+
      
       // Utils.openSnackBar(title: 'خطأ في تسجيل الخروج'.tr, message: r.message!);
     });

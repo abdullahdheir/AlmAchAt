@@ -75,7 +75,7 @@ class AuthController extends GetxController {
          final sharedoref = await SharedPreferences.getInstance();
       sharedoref.setString("accessToken", socialToken!);
       sharedoref.setInt("userId", userData!.id!);
-       await  Utils. storeString(socialToken,userData.id!);
+       await  Utils. storeString( userData.accessToken!,userData.id!);
         storageController.accessToken = userData.accessToken!;
         appCont.token.value = userData.accessToken!;
         await appCont.closeConnection();
@@ -93,6 +93,7 @@ class AuthController extends GetxController {
         }
       }, (r) {
         print(r.type);
+        
         if (r.message == null) return;
         Utils.showToast(r.message!);
       });

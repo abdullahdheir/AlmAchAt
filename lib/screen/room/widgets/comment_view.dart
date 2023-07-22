@@ -42,29 +42,34 @@ class RoomComment extends GetView<RoomChatController> {
           }
         },
         child: Padding(
-          padding: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.only(top:10),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
+            
             children: [
-              const SizedBox(
-                width: 10,
-              ),
-              comment?.sender?.uID != -1 ? userMessage(comment) : Container(),
-              const SizedBox(
-                width: 3,
-              ),
               SizedBox(
-                width: Get.width / 1.5,
+                width: Get.width / 1.3,
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-                  child: Row(
-                    children: [
-                      Flexible(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            comment?.sender?.uID != -1
+                      const EdgeInsets.symmetric(horizontal: 5),
+                  child: BubbleView(
+                      padding: const EdgeInsets.only(
+                          top: 10, bottom: 15, left: 10, right: 15),
+                      user: comment?.sender,
+                      child: Row(
+                        children: [
+                          comment?.sender?.uID != -1
+                              ? userMessage(comment)
+                              : Container(),
+                          const SizedBox(
+                            width: 10,
+                          ),
+                          Flexible(
+                            
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                 comment?.sender?.uID != -1
                                 ? Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -77,7 +82,7 @@ class RoomComment extends GetView<RoomChatController> {
                                           overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
                                               color: Colors.white,
-                                              fontSize: 10),
+                                              fontSize: 12),
                                         ),
                                       ),
                                       UserBadges(user: comment?.sender)
@@ -85,18 +90,14 @@ class RoomComment extends GetView<RoomChatController> {
                                   )
                                 : Container(),
                             const SizedBox(
-                              height: 2,
+                              height: 5,
                             ),
-                        BubbleView(
-                                padding: const EdgeInsets.only(
-                                    top: 5, bottom: 5, left: 5, right: 5),
-                                user: comment?.sender,
-                                child: _message(comment!)),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                                _message(comment!),
+                              ],
+                            ),
+                          ),
+                        ],
+                      )),
                 ),
               ),
             ],
@@ -106,30 +107,25 @@ class RoomComment extends GetView<RoomChatController> {
     );
   }
 
-  _message(MessageText message) {
+  Widget _message(MessageText message) {
     if (message.type == MessageType.file) {
       return InkWell(
         onTap: () {
           showImageView(comment?.text?.trim() ?? '');
         },
-        child: 
-        comment!.text!.contains("gif")?
-        
-         MyImage(
-          height: Utils.iphoneSize(60, height: false),
-          width: Utils.iphoneSize(60, height: false),
-          path: comment?.text?.trim(),
-          defaultPath: 'assets/rooms/error-load-img.png',
-        )
-        
-        :
-        
-        MyImage(
-          height: Utils.iphoneSize(100, height: false),
-          width: Utils.iphoneSize(100, height: false),
-          path: comment?.text?.trim(),
-          defaultPath: 'assets/rooms/error-load-img.png',
-        ),
+        child: comment!.text!.contains("gif")
+            ? MyImage(
+                height: Utils.iphoneSize(60, height: false),
+                width: Utils.iphoneSize(60, height: false),
+                path: comment?.text?.trim(),
+                defaultPath: 'assets/rooms/error-load-img.png',
+              )
+            : MyImage(
+                height: Utils.iphoneSize(100, height: false),
+                width: Utils.iphoneSize(100, height: false),
+                path: comment?.text?.trim(),
+                defaultPath: 'assets/rooms/error-load-img.png',
+              ),
       );
     }
     if (message.type == MessageType.text) {

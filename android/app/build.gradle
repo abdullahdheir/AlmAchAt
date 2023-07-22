@@ -58,6 +58,7 @@ android {
 
         minSdkVersion 23
         targetSdkVersion 33
+        
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         multiDexEnabled true
@@ -101,5 +102,5 @@ dependencies {
     implementation 'com.google.android.gms:play-services-auth:20.4.0'
     implementation 'com.google.firebase:firebase-analytics-ktx'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-//  implementation project(':unityLibrary')
+    // implementation project(':unityLibrary')
 }
