@@ -34,7 +34,7 @@ homeAppBar(BuildContext context, User user) {
             clipBehavior: Clip.none,
             children: [
               Positioned(
-                top: 120,
+                top: 135,
                 child: SizedBox(
                   width: MediaQuery.of(context).size.width,
                   child: addsBanner(),
@@ -74,246 +74,296 @@ homeAppBar(BuildContext context, User user) {
                     ),
                   )),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 40),
-                          width: 50,
-                          height: 50,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                          ),
-                          child: ProfileImageWithGifFrame(
-                            width: 30,
-                            height: 30,
-                            user: user,
-                            ifEdited: false,
-                          ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 40),
+                        width: 50,
+                        height: 50,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        child: ProfileImageWithGifFrame(
+                          width: 60,
+                          height: 60,
+                          user: user,
+                          ifEdited: false,
+                        ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            height: 40,
+                          ),
+                          Container(
+                            constraints: const BoxConstraints(
+                              maxWidth: 105,
+                            ),
+                            child: Text(
+                              Utils.fullName(user: user),
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              GestureDetector(
+                                  child: const Icon(
+                                    Icons.copy,
+                                    color: Colors.white,
+                                    size: 20,
+                                  ),
+                                  onTap: () {
+                                    Clipboard.setData(ClipboardData(
+                                        text: user.uID.toString()));
+                                    Utils.showToast(
+                                      'copied'.tr,
+                                    );
+                                  }),
+                              const SizedBox(
+                                width: 5,
+                              ),
+                              Text(user.uID.toString(),
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700)),
+                              const SizedBox(
+                                width: 10,
+                              ),
+                            ],
+                          ),
+                          UserBadges(user: user),
+                        ],
+                      ),
+
+                      // const Spacer(),
+                    ],
+                  ),
+                  GetBuilder<HomeController>(
+                    builder: (homeController) {
+                      return Expanded(
+                        child: Column(
                           children: [
                             const SizedBox(
                               height: 40,
                             ),
-                            Container(
-                              constraints: const BoxConstraints(
-                                maxWidth: 105,
-                              ),
-                              child: Text(
-                                Utils.fullName(user: user),
-                                style: const TextStyle(color: Colors.white),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                            AppBarCustomButton(
+                              txt: 'agencys'.tr,
+                              onTap: () {
+                                //Get.to(()=>const Party());
+
+                                Get.toNamed(AppRoute.Agency);
+                              },
+                              btnColor: homeController.btnColors[0],
                             ),
-                            Row(
-                              children: [
-                                GestureDetector(
-                                    child: const Icon(
-                                      Icons.copy,
-                                      color: Colors.white,
-                                      size: 15,
-                                    ),
-                                    onTap: () {
-                                      Clipboard.setData(ClipboardData(
-                                          text: user.uID.toString()));
-                                      Utils.showToast(
-                                        'copied'.tr,
-                                      );
-                                    }),
-                                Text(user.uID.toString(),
-                                    style:
-                                        const TextStyle(color: Colors.white)),
-                                const SizedBox(
-                                  width: 10,
-                                ),
-                              ],
+                            const SizedBox(
+                              height: 5,
                             ),
-                            UserBadges(user: user),
+                            AppBarCustomButton(
+                              txt: 'family'.tr,
+                              onTap: () {
+                                //Get.to(()=>const Follow());
+
+                                homeController.btnColorSelect(1);
+                                homeController.tabController.index = 1;
+                              },
+                              btnColor: homeController.btnColors[1],
+                            ),
                           ],
                         ),
-
-                        GetBuilder<HomeController>(
-                          builder: (homeController) {
-                            return Expanded(
-                              child: Column(
-                                children: [
-                                  const SizedBox(
-                                    height: 40,
-                                  ),
-                                  CustomButton(
-                                    txt: 'live'.tr,
-                                    onTap: () {
-                                      //Get.to(()=>const Party());
-
-                                      homeController.btnColorSelect(0);
-                                      homeController.tabController.index = 0;
-                                    },
-                                    btnColor: homeController.btnColors[0],
-                                  ),
-                                  const SizedBox(
-                                    height: 5,
-                                  ),
-                                  CustomButton(
-                                    txt: 'following'.tr,
-                                    onTap: () {
-                                      //Get.to(()=>const Follow());
-
-                                      homeController.btnColorSelect(1);
-                                      homeController.tabController.index = 1;
-                                    },
-                                    btnColor: homeController.btnColors[1],
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                        // const Spacer(),
-                        Container(
-                            height: 62,
-                            margin: const EdgeInsets.only(top: 40, left: 10),
-                            child: const VerticalDivider(
-                              thickness: 1,
-                              width: 1,
-                            )),
-                        Container(
-                          height: 90,
-                          margin: const EdgeInsets.symmetric(vertical: 20),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: SizedBox(
-                              width: 110,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Flexible(
-                                    child: InkWell(
-                                      onTap: () {
-                                        Get.toNamed(AppRoute.DIRECT_SUPPORT);
-                                      },
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Image.asset(
-                                            'assets/mic-trophy/support.gif',
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width /
-                                                10.4,
-                                            height: MediaQuery.of(context)
-                                                    .size
-                                                    .width /
-                                                10.4,
-                                          ),
-                                          Text(
-                                            'direct support'.tr,
-                                            textAlign: TextAlign.center,
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 9,
-                                            ),
-                                          ),
-                                        ],
+                      );
+                    },
+                  ),
+                  Container(
+                    height: 90,
+                    margin: const EdgeInsets.symmetric(vertical: 20),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.35,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Flexible(
+                              flex: 1,
+                              child: InkWell(
+                                onTap: () {
+                                  Get.toNamed(
+                                    AppRoute.NOTIFICATIONS,
+                                  );
+                                },
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Image.asset(
+                                      'assets/images/notifi.gif',
+                                      width: MediaQuery.of(context).size.width /
+                                          10.4,
+                                      height:
+                                          MediaQuery.of(context).size.width /
+                                              10.4,
+                                    ),
+                                    Text(
+                                      'الاشعارات'.tr,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 7,
                                       ),
                                     ),
-                                  ),
-                                  Flexible(
-                                    child: FittedBox(
-                                      child: InkWell(
-                                        onTap: () {
-                                          Get.toNamed(AppRoute.Trophy);
-                                        },
-                                        child: Column(
-                                          children: [
-                                            Image.asset(
-                                              'assets/mic-trophy/كأس.gif',
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width /
-                                                  10.4,
-                                              height: MediaQuery.of(context)
-                                                      .size
-                                                      .width /
-                                                  10.4,
-                                            ),
-                                            Text(
-                                              'trophy'.tr,
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 9,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: FittedBox(
-                                      child: InkWell(
-                                        onTap: () async {
-                                          var controller =
-                                              Get.find<HomeController>();
-                                          final partyController =
-                                              Get.find<PartyController>();
-                                          if (controller.hasRoom.value) {
-                                            await partyController.joinToRoom(
-                                                room: controller.myRoom.value);
-                                          } else {
-                                            Get.toNamed(AppRoute.CREATE_ROOM);
-                                          }
-                                        },
-                                        child: Column(
-                                          children: [
-                                            Image.asset(
-                                              'assets/mic-trophy/mic.gif',
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width /
-                                                  10.4,
-                                              height: MediaQuery.of(context)
-                                                      .size
-                                                      .width /
-                                                  10.4,
-                                            ),
-                                            Text(
-                                              'room'.tr,
-                                              style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 9,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(width: 4),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
+                            Flexible(
+                              child: InkWell(
+                                onTap: () {
+                                  Get.toNamed(AppRoute.DIRECT_SUPPORT);
+                                },
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Image.asset(
+                                      'assets/mic-trophy/support.gif',
+                                      width: MediaQuery.of(context).size.width /
+                                          10.4,
+                                      height:
+                                          MediaQuery.of(context).size.width /
+                                              10.4,
+                                    ),
+                                    Text(
+                                      'direct support'.tr,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 9,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            // Flexible(
+                            //   child: FittedBox(
+                            //     child: InkWell(
+                            //       onTap: () {
+                            //         Get.toNamed(AppRoute.Trophy);
+                            //       },
+                            //       child: Column(
+                            //         children: [
+                            //           Image.asset(
+                            //             'assets/mic-trophy/كأس.gif',
+                            //             width:
+                            //                 MediaQuery.of(context).size.width /
+                            //                     10.4,
+                            //             height:
+                            //                 MediaQuery.of(context).size.width /
+                            //                     10.4,
+                            //           ),
+                            //           Text(
+                            //             'trophy'.tr,
+                            //             style: const TextStyle(
+                            //               color: Colors.white,
+                            //               fontSize: 9,
+                            //             ),
+                            //           ),
+                            //         ],
+                            //       ),
+                            //     ),
+                            //   ),
+                            // ),
+                            Flexible(
+                              child: FittedBox(
+                                child: InkWell(
+                                  onTap: () async {
+                                    var controller = Get.find<HomeController>();
+                                    final partyController =
+                                        Get.find<PartyController>();
+                                    if (controller.hasRoom.value) {
+                                      await partyController.joinToRoom(
+                                          room: controller.myRoom.value);
+                                    } else {
+                                      Get.toNamed(AppRoute.CREATE_ROOM);
+                                    }
+                                  },
+                                  child: Column(
+                                    children: [
+                                      Image.asset(
+                                        'assets/mic-trophy/mic.gif',
+                                        width:
+                                            MediaQuery.of(context).size.width /
+                                                10.4,
+                                        height:
+                                            MediaQuery.of(context).size.width /
+                                                10.4,
+                                      ),
+                                      Text(
+                                        'room'.tr,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 9,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 4),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
               ),
-              const Positioned(top: 275, child: RoomTypeWidget()),
             ],
           ),
         ),
       ),
     ),
   );
+}
+
+class AppBarCustomButton extends StatelessWidget {
+  final String txt;
+  void Function()? onTap;
+  final Color btnColor;
+
+  AppBarCustomButton({required this.txt, required this.btnColor, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 10),
+        width: 82,
+        height: 30,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+            color: btnColor, borderRadius: BorderRadius.circular(15)),
+        child: Text(
+          txt,
+          style: const TextStyle(
+              color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+        ),
+      ),
+    );
+  }
 }
 
 homeAppBar1(BuildContext context, User user) {
@@ -607,32 +657,4 @@ homeAppBar1(BuildContext context, User user) {
       ),
     ),
   );
-}
-
-class CustomButton extends StatelessWidget {
-  final String txt;
-  void Function()? onTap;
-  final Color btnColor;
-
-  CustomButton({required this.txt, required this.btnColor, this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 10),
-        width: 82,
-        height: 30,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-            color: btnColor, borderRadius: BorderRadius.circular(15)),
-        child: Text(
-          txt,
-          style: const TextStyle(
-              color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700),
-        ),
-      ),
-    );
-  }
 }

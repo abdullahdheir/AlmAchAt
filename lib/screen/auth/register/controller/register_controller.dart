@@ -119,7 +119,7 @@ final StorageController storageController = Get.put(StorageController());
       sharedoref.setInt("userId", l.id!);
         await appController.closeConnection();
         appController.connect();
-        Get.back();
+     
         Get.offAllNamed(AppRoute.CNGRATES);
       }, (r) => Utils.showToast(r.message!));
       if (Get.isDialogOpen!) Get.back();

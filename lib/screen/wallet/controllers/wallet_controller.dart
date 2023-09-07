@@ -8,6 +8,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../../../Model/charging_amount.dart';
+import '../../../Repository/agency_repository.dart';
+import '../../../injections.dart';
+import '../../host_management/controllers/main_host_controller.dart';
 import '../widgets/exchange_confirm.dart';
 
 class WalletController extends GetxController {
@@ -15,7 +18,13 @@ class WalletController extends GetxController {
   final InAppPurchase inAppPurchase;
   WalletController(this.inAppPurchase, this.repository);
   AppController appController = Get.find<AppController>();
+  AgencyRepository agencyRepository = sl<AgencyRepository>();
   final RxBool _storeAvailable = false.obs;
+  final RxBool showDetails = false.obs;
+  String? days = "0";
+  String? hours = "0";
+  String? dailySupports = "0";
+  String? numOfDonitores = "0";
   final RxBool _loading = true.obs;
   final Set<String> kids = <String>{
     '500',
@@ -44,6 +53,20 @@ class WalletController extends GetxController {
     final Stream<List<PurchaseDetails>> purchaseUpdates =
         inAppPurchase.purchaseStream;
     purchaseUpdates.listen(_purchaseListener);
+  }
+
+  getHostingDetails() async {
+    final response =
+        await agencyRepository.getHostParticipation(appController.user!.id!);
+    response.fold((l) {
+       print(l);
+      dailySupports = l!.dailyDoniation;
+      hours = l.hours;
+      days = l.days;
+      numOfDonitores = l.numOfDonitores;
+    }, (r) {
+     print(r.message);
+    });
   }
 
   _purchaseListener(List<PurchaseDetails> details) async {

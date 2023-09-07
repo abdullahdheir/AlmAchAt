@@ -35,7 +35,8 @@ class DirectSupportView extends GetView<DirectSupportController> {
                     children: [
                       Expanded(
                         flex: 9,
-                        child: ListView.builder(
+                        child:Obx(() =>  ListView.builder(
+                         reverse: true,
                             scrollDirection: Axis.vertical,
                             shrinkWrap: true,
                             itemCount: controller.messages.length,
@@ -52,8 +53,8 @@ class DirectSupportView extends GetView<DirectSupportController> {
                                     horizontal: 10, vertical: 10),
                                 child: ChatBubble(
                                   alignment: isSender
-                                      ? Alignment.topRight
-                                      : Alignment.topLeft,
+                                      ? Alignment.centerRight
+                                      : Alignment.centerLeft,
                                   clipper: ChatBubbleClipper4(
                                       type: isSender
                                           ? BubbleType.sendBubble
@@ -68,7 +69,7 @@ class DirectSupportView extends GetView<DirectSupportController> {
                                   ),
                                 ),
                               );
-                            }),
+                            })),
                       ),
                       const ChatTextFieldMessage()
                     ],

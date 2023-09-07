@@ -15,7 +15,8 @@ class OrderItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    print(request);
+    return request!.user==null? SizedBox():  Container(
       width: Utils.iphoneSize(400, height: false),
       height: Utils.iphoneSize(133, height: true),
       decoration: BoxDecoration(
@@ -55,7 +56,7 @@ class OrderItem extends StatelessWidget {
                           child: Transform.scale(
                             scale: 0.9,
                             child: ProfileImageWithGifFrame(
-                              user: request!.user!,
+                              user: request?.user,
                               ifEdited: false,
                             ),
                           ),
@@ -63,7 +64,7 @@ class OrderItem extends StatelessWidget {
                         Flexible(
                           child: FittedBox(
                             child: Text(
-                              'iD :${request!.user!.uID}',
+                              'iD :${request?.user?.uID}',
                               style: const TextStyle(
                                 color: Color(
                                   0xff595959,

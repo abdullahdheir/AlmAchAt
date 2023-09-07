@@ -24,10 +24,11 @@ class PrivacyPolicy extends GetView<AboutController> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 7),
             child: Obx(() {
+              
               return controller.isLoading.value
                   ? const Center(child: CircularProgressIndicator())
                   : Html(
-                      data: controller.about!.value ?? '',
+                      data: controller.about?.value ?? '',
                       style: {
                         'p': Style(color: Colors.black, fontSize: FontSize(22), alignment: Alignment.centerRight, textAlign: TextAlign.right),
                         'span': Style(color: Colors.black, fontSize: FontSize(22), alignment: Alignment.centerRight, textAlign: TextAlign.right)

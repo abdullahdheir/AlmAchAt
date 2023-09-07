@@ -1,3 +1,4 @@
+import 'package:alma_chat/Model/request.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
@@ -18,6 +19,7 @@ class AgencyController extends GetxController {
   TextEditingController agencyNumberTextEditing = TextEditingController();
   final RxList<Agency?> allAgencies = <Agency?>[].obs;
   final RxList<Invite?> myInvitesFromAdmin = <Invite?>[].obs;
+  final RxList<Request?> meRequests = <Request?>[].obs;
   late Rx<Agency?> searchedAgency;
   AppController appController = Get.find<AppController>();
 
@@ -25,7 +27,8 @@ class AgencyController extends GetxController {
 
   @override
   void onInit() {
-    getMyInvites();
+     getMyInvites();
+    getMyRequests();
     getAllAgencies();
     userInAgency = userInAgencyCheck();
     loadingAllAgencies.value = false;
@@ -47,6 +50,20 @@ class AgencyController extends GetxController {
       myInvitesFromAdmin.value = l;
       for (var invite in myInvitesFromAdmin) {
         agreedJoin[(invite?.agency?.uid)!] = false;
+      }
+    }, (r) {
+      log(r.message);
+    });
+  }
+   getMyRequests() async {
+    final controller = Get.find<AppController>();
+    final result = await agencyRepository.getMyRequests();
+    result.fold((l) {
+      meRequests.value = l;
+      meRequests.refresh();
+      print(meRequests.value);
+      for (var request in meRequests) {
+        agreedJoin[(request?.agency?.uid)!] = false;
       }
     }, (r) {
       log(r.message);
@@ -80,11 +97,14 @@ class AgencyController extends GetxController {
     final result = await agencyRepository.sendRequestToAgency(uid: agencyUid);
     Get.back();
     return result.fold((l) {
-      Utils.openSnackBar(title: l);
+       getMyRequests();
+     Utils.openSnackBar(
+          title:"ملاحظة", message: "تم ارسال الطلب بنجاح");
       return true;
     }, (r) {
+     
       Utils.openSnackBar(
-          title: r.type.toString(), message: r.message.toString());
+          title:r.message!, message: r.message!);
       return false;
     });
   }

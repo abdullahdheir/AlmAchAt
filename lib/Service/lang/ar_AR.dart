@@ -247,7 +247,7 @@ const Map<String, String> arAR = {
   'duties and progress': 'المهام و الانجاز',
   'participating and presence': 'المشاركة والحضور',
   'joining agencies': 'الإنضمام للوكالات',
-  'diamonds system': 'نظام ألماسات',
+  'diamonds system': 'نظام الما شات',
   'settings': 'الإعدادات',
   'about': 'حول',
   'host management': 'إدارة المضيفين',
@@ -483,5 +483,12 @@ const Map<String, String> arAR = {
 "playsongsandenjoy": "حمل اغاني شغلها و استمتع مع الاصدقاء",
 "playsongandenjoy":"شغل اغنية و استمتع بها",
 "volume":"حجم الصوت",
-
+"join invite":"دعوات الوكالات",
+"waiting":"قيد الانتظار",
+"no join requests":"لم ترسل اي طلبات انضمام",
+"no join invite":"لم تستقبل اي دعوات انضمام",
+"vip4":"خاصة ب vip4 فما فوق",
+"subscription":"انواع الاشتراكات",
+"agencys":"الوكالات",
+"family":"العائلات",
 };

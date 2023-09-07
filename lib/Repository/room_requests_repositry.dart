@@ -17,7 +17,7 @@ class RoomMicsRequestsRepository extends BaseRepository {
     final Response? response;
  
       response = await ApiRequest.get(
-          '$requestmicApi?room_id=$roomId',
+          '$API_URL/room/$roomId/room-mic-requests',
           withAuth: true);
  
 

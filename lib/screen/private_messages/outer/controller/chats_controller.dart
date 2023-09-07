@@ -85,7 +85,7 @@ class ChatsController extends GetxController {
 
   changeSender(OuterPrivateChat selectedChat) {
     if (selectedChat.sender?.id != appCont.user?.id) {
-      User tempUser = selectedChat.sender!;
+      User? tempUser = selectedChat.sender;
       selectedChat.sender = selectedChat.receiver!;
       selectedChat.receiver = tempUser;
       int tempId = selectedChat.senderId!;

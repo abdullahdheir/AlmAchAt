@@ -87,11 +87,10 @@ final bool isAdminRoom;
                         height: Utils.mySize(context, 25, height: true),
                         child: getCoinW(controller.liveRooms[idx]?.coins ?? 0)),
                   ),
-                  Positioned(
+                  Positioned(//followOptionButton(roomId: controller.liveRooms[idx]?.id
                     top: 10,
                     left: 10,
-                    child: getSpecsCard(controller.getRoomTypeNameById(
-                        controller.liveRooms[idx]?.type ?? 1)),
+                    child: followOptionButton(roomId: controller.liveRooms[idx]?.id),
                   ),
                   
                   Positioned(
@@ -107,9 +106,11 @@ final bool isAdminRoom;
           ),
           Obx(
             () => Positioned(
-              bottom: 12,
-              left: 0,
-              child: followOptionButton(roomId: controller.liveRooms[idx]?.id),
+              top:isAdminRoom?8 :40,
+              
+              left:isAdminRoom?70: 10,
+              child:getSpecsCard(controller.getRoomTypeNameById(
+                        controller.liveRooms[idx]?.type ?? 1)),
             ),
           ),
       if(isAdminRoom)   Positioned(

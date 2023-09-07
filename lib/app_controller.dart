@@ -19,6 +19,7 @@ import 'package:socket_io_client/socket_io_client.dart' as io;
 import 'Model/room.dart';
 import 'Model/support_chat_message.dart';
 import 'Repository/room_repo.dart';
+import 'Repository/user_repository.dart';
 import 'Service/Router/routes.dart';
 import 'Service/SystemMessage.dart';
 import 'Service/util.dart';
@@ -145,6 +146,7 @@ class AppController extends GetxController {
   connect() {
     token.value = StorageController().accessToken;
     client = io.io(
+      // "https://socket.alma-chat.com/",
         "http://$host:$port",
         io.OptionBuilder()
             .setTransports(['websocket'])
@@ -351,8 +353,9 @@ class AppController extends GetxController {
     log('support chat message $data');
     try {
       final controller = Get.find<DirectSupportController>();
-      SupportChatMessage message = SupportChatMessage.fromJson(data);
-      controller.messages.add(message);
+      SupportChatMessage message = SupportChatMessage.fromJson(data["data"]);
+      print(message.senderId);
+      controller.messages.insert(0,message);
       controller.messages.refresh();
       controller.maxScrollController();
     } catch (e) {
@@ -363,5 +366,20 @@ class AppController extends GetxController {
             Get.toNamed(AppRoute.DIRECT_SUPPORT);
           });
     }
+  }
+  updateUserFromDataBase() async {
+   
+
+    var res = await UserRepository().getUserByID(user!.id);
+
+    res.fold((l) {
+     
+      // log('User:${user.value.vip}');
+      // log('new User:${fullUser.value?.user?.uID},${fullUser.value?.user?.firstName}');
+      updateUser(newUser: l.user);
+    }, (r) {
+      print(r.message);
+      Utils.openSnackBar(title: '${r.type}', message: '${r.message}');
+    });
   }
 }

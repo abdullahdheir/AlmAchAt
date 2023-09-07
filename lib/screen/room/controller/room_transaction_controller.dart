@@ -5,7 +5,6 @@ import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-
 import '../../../Service/faileur.dart';
 
 class RoomTransactionController extends GetxController {

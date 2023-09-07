@@ -10,6 +10,7 @@ import 'package:alma_chat/Service/Config/urls.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/injections.dart';
+import 'package:alma_chat/screen/boom_game/controller/game_controller.dart';
 import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
 import 'package:alma_chat/screen/room/controller/gifts_room_controller.dart';
 import 'package:alma_chat/screen/room/controller/music_controller.dart';
@@ -17,6 +18,7 @@ import 'package:alma_chat/screen/room/controller/music_library_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_transaction_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_user_operations.dart';
 import 'package:alma_chat/screen/room/controller/user_list_controller.dart';
+import 'package:alma_chat/screen/user_profile/create%20room/controller/create_room_controller.dart';
 import 'package:alma_chat/widgets/loading_dialog.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
@@ -47,7 +49,7 @@ import '../../../Service/util.dart';
 import '../../search/controller/search_controller.dart';
 import '../widgets/accpet_invite.dart';
 import '../widgets/profile_room_card.dart';
-import '../widgets/request_sent_dialog.dart';
+import '../widgets/custom_dialog.dart';
 import 'mixin/room_mixin.dart';
 
 class RoomChatController extends GetxController
@@ -57,10 +59,12 @@ class RoomChatController extends GetxController
   Rx<bool> hideComments = false.obs;
 
   final appController = Get.find<AppController>();
+  // final boomGameController = Get.find<BoomGameController>();
   MusicLibraryController? _musicLibraryController;
   final telegramRepository = sl<TelegramRepository>();
   final storage = GetStorage();
   late Rx<m.Room?> room = Get.find<PartyController>().selectedRoom;
+   final partyController = Get.find<PartyController>();
   final roomGiftRepository = sl<RoomGiftRepository>();
   final roomMicsRequestsRepository = sl<RoomMicsRequestsRepository>();
   late TabController tabController;
@@ -70,6 +74,7 @@ class RoomChatController extends GetxController
   final RxBool _onMic = false.obs;
   final RxBool showEmoji = false.obs;
   final RxBool _loading = true.obs;
+  int? currentMicIndex;
   late Timer timer;
   final RxList<Uint8List> musicData = <Uint8List>[].obs;
   final RxList<Map<String, dynamic>> mentions = <Map<String, dynamic>>[].obs;
@@ -91,6 +96,7 @@ class RoomChatController extends GetxController
   final RxBool micMuted = false.obs;
   final RxBool showMembers = false.obs;
   final RxList<User> onMicUsers = <User>[].obs;
+  final RxMap emojiSenders = {}.obs;
   User? emojiSender;
   final RxBool _showLevelUp = false.obs;
   final _uriCtrl = livekit_server;
@@ -102,6 +108,7 @@ class RoomChatController extends GetxController
   final bool _simulcast = true;
   bool isMicRequestsGet = false;
   final bool _adaptiveStream = true;
+
   final bool _dynacast = true;
   // final bool _busy = false;
   final bool _fastConnect = false;
@@ -151,6 +158,12 @@ class RoomChatController extends GetxController
     Mic(index: 6),
     Mic(index: 7),
     Mic(index: 8),
+    Mic(index: 9),
+    Mic(index: 10),
+    Mic(index: 11),
+    Mic(index: 12),
+    Mic(index: 13),
+    Mic(index: 14),
   ].obs;
 
   final RxList<MessageText?> messages = <MessageText?>[].obs;
@@ -160,7 +173,7 @@ class RoomChatController extends GetxController
   final RxBool _openComments = true.obs;
 
   RxBool get openComments => _openComments;
-
+  late StreamSubscription<InternetConnectionStatus> internetCheaker;
   bool isPlaying = false;
   RxBool giftGifVisible = false.obs;
   RxBool isoptionsContainerVisable = false.obs;
@@ -208,10 +221,10 @@ class RoomChatController extends GetxController
 
 //ارسال الايموجي عبر الشات تم اضافتها
   sendEmoji() async {
-    Utils.openLoadingDialog();
-    final tempDir = await getTemporaryDirectory();
-    final imagname = selectedEmoji.value.split("/")[3];
-    File? file;
+    final imagname = selectedEmoji.value;
+
+    sendMessage(message: "emoji|${imagname}", type: 'text');
+    Get.back();
     // final oldfile =  File('${tempDir.path}/$imagname');
 
     // if (oldfile.path.isEmpty) {
@@ -223,20 +236,8 @@ class RoomChatController extends GetxController
     // } else {
     //   file = oldfile;
     // }
-    final data = await rootBundle.load(selectedEmoji.value);
 
-    final bytes = data.buffer.asUint8List();
-
-    file = await File('${tempDir.path}/$imagname').writeAsBytes(bytes);
-    var res = await RoomRepository().imageServerPath(filePath: file.path);
     // Get.back();
-    res.fold((l) {
-      l.trim();
-      sendMessage(message: l, type: 'img');
-      Get.back();
-    }, (r) {
-      Utils.showToast(r.message.toString());
-    });
   }
 
   addSystemMessage({required String msg, User? userToShow, Function? onTap}) {
@@ -260,7 +261,7 @@ class RoomChatController extends GetxController
     refresh();
   }
 
-  chkFreeMic(index) {
+  bool chkFreeMic(index) {
     if (index < 0) {
       return true;
     }
@@ -330,15 +331,34 @@ class RoomChatController extends GetxController
           onmicSender = true;
         }
       });
-      if (newMessage.text!.contains(".gif") && onmicSender) {
-        //   print("helloxxxxxxxxxxxxxxxxx");
+      if (newMessage.text!.contains("emoji") && onmicSender) {
+        //   print("helloxxxxxxxxxxxxxxxxx");//{newMessage.sender!.id!:newMessage.text!.split("|").last ,"setemoji":true}
+        if (emojiSenders[newMessage.sender!.id] == null) {
+          emojiSenders.putIfAbsent(
+              newMessage.sender!.id,
+              () =>
+                  {"img": newMessage.text!.split("|").last, "setemoji": true});
+        } else {
+          emojiSenders
+              .removeWhere((key, value) => key == newMessage.sender!.id);
+          emojiSenders.putIfAbsent(
+              newMessage.sender!.id,
+              () =>
+                  {"img": newMessage.text!.split("|").last, "setemoji": true});
+        }
 
-        emojiSender = newMessage.sender!;
+        print(emojiSenders[newMessage.sender!.id]);
+        // emojiSender = newMessage.sender!;
         // log(newMessage.text);
-        selectedEmoji.value = newMessage.text!;
-        emojiset.value = true;
-        Future.delayed(Duration(seconds: 7)).then((value) {
-          emojiset.value = false;
+        final emojisender = newMessage.sender!.id;
+        selectedEmoji.value = newMessage.text!.split("|").last;
+        // emojiset.value = true;
+        Future.delayed(const Duration(seconds: 7)).then((value) {
+          print(emojiSenders[emojisender]);
+          emojiSenders.removeWhere((key, value) => key == emojisender);
+
+          print(emojiSenders[emojisender]);
+          // emojiset.value = false;
         });
       } else {
         messages.add(newMessage);
@@ -348,8 +368,9 @@ class RoomChatController extends GetxController
   }
 
   joinKitRoom() async {
+   
     try {
-      await kitRoom
+       await kitRoom
           .connect(
         _uriCtrl,
         token,
@@ -378,33 +399,39 @@ class RoomChatController extends GetxController
                 microphone: const TrackOption(enabled: true),
                 camera: const TrackOption(enabled: false),
               )
-            : null,
-      )
-          .onError(
-        (error, stackTrace) async {
-          log('join room error $error');
-          try {
-            await leave();
-            //  Get.back();
-            // Get.delete<RoomChatController>();
-          } catch (e) {
-            log(e.toString());
-          }
-        },
-      );
+            : null,);
+      // ) .onError(
+      //   (error, stackTrace) async {
+      //     log('join room error $error');
+      //     try {
+      //       await leave();
+      //       //  Get.back();
+      //       // Get.delete<RoomChatController>();
+      //     } catch (e) {
+      //       log(e.toString());
+      //     }
+      //   },
+      // );
     } catch (e) {
       log('join $e');
     }
   }
 
-// internitLestiner(){
-//   InternetConnectionChecker.createInstance().onStatusChange.listen((event) {
-//     if(event==InternetConnectionStatus.disconnected){
-//       leave();
-//     }
+  internitLestiner() {
+    internetCheaker = InternetConnectionChecker.createInstance()
+        .onStatusChange
+        .listen((event) async {
+      if (event == InternetConnectionStatus.disconnected) {
+        if(Get.currentRoute==AppRoute.ROOM_CHAT){
+await leave();
+        await kitRoom.disconnect();
+        kitRoom.dispose();
+        }
+        
+      } else if (event == InternetConnectionStatus.connected) {}
+    });
+  }
 
-//   });
-// }
   keepInBackGround() {
     appController.activeRoom = true;
   }
@@ -419,6 +446,7 @@ class RoomChatController extends GetxController
   void onInit() {
     _initKitRoom();
     _showOverlay();
+    internitLestiner();
 
     tabController = TabController(length: 3, vsync: this);
     Wakelock.enable();
@@ -536,6 +564,9 @@ class RoomChatController extends GetxController
   }
 
   disposeRoom() {
+    // musicLibraryController.deleteAllMusic();
+   
+
     removeListeners();
     FlutterOverlayWindow.closeOverlay()
         .then((value) => log('STOPPED overlay: $value'));
@@ -546,6 +577,8 @@ class RoomChatController extends GetxController
     Get.delete<RoomUserOperationsController>(force: true);
     Get.delete<UserListController>(force: true);
     Get.delete<RoomTransactionController>(force: true);
+    Get.delete<BoomGameController>(force: true);
+    Get.delete<CreateRoomController>(force: true);
   }
 
   // refreshValues() {
@@ -590,7 +623,7 @@ class RoomChatController extends GetxController
   // }
 
   Future<bool> leave() async {
-    Wakelock.disable();
+   Wakelock.disable();
     showLoadingDialog(message: 'جار مغادرة الروم');
     await player.dispose();
 
@@ -611,6 +644,7 @@ class RoomChatController extends GetxController
     final partyContrller = Get.find<PartyController>();
     partyContrller.pageNumber.value = 1;
     partyContrller.isLoadingLiveRooms = true;
+   
     partyContrller.getLiveRoomPagination();
     partyContrller.update();
     return true;
@@ -706,6 +740,7 @@ class RoomChatController extends GetxController
     required int micIndex,
     /*required int roomUid*/
   }) async {
+    currentMicIndex = micIndex;
     if (isAdmin()) {
       jumpOnMic(micIndex: micIndex);
     } else {
@@ -770,26 +805,29 @@ class RoomChatController extends GetxController
   }
 
   Future getMicRequests() async {
-   if(!isMicRequestsGet){
-     Utils.openLoadingDialog();
-    final response = await roomMicsRequestsRepository.getMicRequests(
-        roomId: room.value!.id!);
-    response.fold((l) {
-      MicRequests.value = l;
-      if (Get.isDialogOpen!) {
-        Get.back();
-      }
-      isMicRequestsGet = true;
-    }, (r) {
-      MicRequests.value = [];
-      if (Get.isDialogOpen!) {
-        Get.back();
-      }
-      Get.dialog(const InfoDialog(
-        text: "خطأ ما ، الرجاء المحاولة لاحقا",
-      ));
-    });
-   }
+    print(room.value!.id);
+    if (!isMicRequestsGet) {
+      Utils.openLoadingDialog();
+      final response = await roomMicsRequestsRepository.getMicRequests(
+          roomId: room.value!.id!);
+      response.fold((l) {
+        MicRequests.value = l;
+        if (Get.isDialogOpen!) {
+          Get.back();
+        }
+        isMicRequestsGet = true;
+      }, (r) {
+        print("object");
+        print(r.message);
+        MicRequests.value = [];
+        if (Get.isDialogOpen!) {
+          Get.back();
+        }
+        Get.dialog(const InfoDialog(
+          text: "خطأ ما ، الرجاء المحاولة لاحقا",
+        ));
+      });
+    }
   }
 
   approveOrDenyRequest({required MicRequest micRequest, required String type}) {
@@ -820,13 +858,13 @@ class RoomChatController extends GetxController
         case 'success_move':
           log('successfully moved from the mic: $data}');
           micMuted.value = micMuted.value;
-          log("${mics}");
+         
           update();
           break;
         case 'success':
           try {
             _onMic.value = true;
-            unMute();
+            unMute();           
           } catch (e) {
             sendTelegramMessage(e.toString());
             log('um mute my mic error:$e');
@@ -864,6 +902,8 @@ class RoomChatController extends GetxController
   }
 
   removeListeners() {
+    internetCheaker.cancel();
+    
     appController.client.off('join');
     appController.client.off('message');
     appController.client.off('jumpOnMic');
@@ -938,7 +978,19 @@ class RoomChatController extends GetxController
   }
 
   muteMic() {
-    kitRoom.localParticipant?.setMicrophoneEnabled(false);
+     kitRoom.localParticipant?.setMicrophoneEnabled(false);
+    final index = mics.indexWhere(
+        (element) => element.userUid == appController.user?.uID.toString());
+    if (index != -1) {
+      mics[index].muted = true;
+      micMuted.value = true;
+      mics.refresh();
+      refresh();
+    }
+  }
+
+  muteUserMic() {
+       kitRoom.localParticipant?.setMicrophoneEnabled(false);
     final index = mics.indexWhere(
         (element) => element.userUid == appController.user?.uID.toString());
     if (index != -1) {
@@ -950,7 +1002,7 @@ class RoomChatController extends GetxController
   }
 
   unMute() async {
-    await Future.delayed(const Duration(milliseconds: 100));
+     await Future.delayed(const Duration(milliseconds: 100));
     final index = mics.indexWhere(
         (element) => element.userUid == appController.user?.uID.toString());
     if (index != -1) {
@@ -971,15 +1023,34 @@ class RoomChatController extends GetxController
           element.unsubscribe();
         }
       });
+      musicLibraryController.isMusicMute = true;
+      musicLibraryController.player.setVolume(0);
       muteAllSound.value = true;
+
+      // for (var element in mics) {
+      //   if ((element.userUid != appController.user?.uID.toString())) {
+      //     element.muted = true;
+      //   }
+      // }
+      // mics.refresh();
+
       refresh();
     } else {
+      musicLibraryController.isMusicMute=false;
+      musicLibraryController.player.setVolume(0.5);
+   
       kitRoom.participants.forEach((key, value) {
         for (var element in value.audioTracks) {
           element.subscribe();
         }
       });
       muteAllSound.value = false;
+      // for (var element in mics) {
+      //   if ((element.userUid != appController.user?.uID.toString())) {
+      //     element.muted = false;
+      //   }
+      // }
+      // mics.refresh();
       refresh();
     }
   }
@@ -1194,6 +1265,7 @@ class RoomChatController extends GetxController
 
   _addMemberIfNotExist(userMap, sid, {bool withMessage = false}) async {
     User user = User.fromJson(userMap);
+    print(userMap);
     user.role = userMap['role'] != null ? userMap['role']['guard_name'] : null;
     final index = room.value?.members?.indexWhere(
         (element) => element.uID.toString() == userMap['UID'].toString());
@@ -1223,7 +1295,8 @@ class RoomChatController extends GetxController
     room.refresh();
 
     myUpdateRole();
-    sendPlayToJoinedMember();
+
+    sendPlayToJoinedMember(user);
     if (withMessage) {
       addSystemMessage(
           msg: '${Utils.fullName(user: user)} ${"joined the room".tr}',
@@ -1237,7 +1310,7 @@ class RoomChatController extends GetxController
       // }
     }
     refresh();
-    musicLibraryController.sendPlayForNewMember();
+    musicLibraryController.sendPlayForNewMember(user);
   }
 
   displayProfileBottom(User user) {
@@ -1279,7 +1352,9 @@ class RoomChatController extends GetxController
 
   _onErrorJoin(data) {
     if (data['status'] == 'blocked') {
+      Utils.showToast("انت محظور من هذه الغرفة");
       isBlocked.value = true;
+      leave();
       return;
     } else {
       //TODO handle another types of error in join (locked)
@@ -1347,9 +1422,16 @@ class RoomChatController extends GetxController
           msg: '${"user".tr}: ${kickedUser.firstName ?? ''} '
               '${kickedUser.lastName ?? ''} ${"kicked".tr}');
     } else {
-      addSystemMessage(
-          msg: '${"user".tr}: ${kickedUser.firstName ?? ''} '
-              '${kickedUser.lastName ?? ''} ${"blocked".tr}');
+      //
+      if (data['type'] == 'un_block') {
+        addSystemMessage(
+            msg: '${"user".tr}: ${kickedUser.firstName ?? ''} '
+                '${kickedUser.lastName ?? ''} ${"unblocked successfully".tr}');
+      } else {
+        addSystemMessage(
+            msg: '${"user".tr}: ${kickedUser.firstName ?? ''} '
+                '${kickedUser.lastName ?? ''} ${"blocked".tr}');
+      }
     }
 
     if (appController.user?.uID.toString() == userUid) {
@@ -1536,4 +1618,7 @@ class RoomChatController extends GetxController
       Utils.openSnackBar(title: '${r.type}', message: '${r.message}');
     });
   }
+  // currentUserMic(){
+  //  onMicUsers
+  // }
 }

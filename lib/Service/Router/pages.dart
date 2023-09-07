@@ -60,6 +60,8 @@ import 'package:get/get.dart';
 
 import '../../injections.dart';
 import '../../screen/about/binding/about_binding.dart';
+import '../../screen/agency/screens/join_invitation_screen.dart';
+import '../../screen/agency/screens/join_requests_screen.dart';
 import '../../screen/auth/auth_binding.dart';
 import '../../screen/auth/complete_info/complete_info_binding.dart';
 import '../../screen/auth/congrats/binding/congrats_binding.dart';
@@ -226,7 +228,7 @@ final pages = <GetPage>[
   GetPage(
     name: AppRoute.ROOM_SETTINGS,
     page: () => const RoomSettings(),
-    binding: CreateRoomBinding(),
+    // binding: CreateRoomBinding(),
   ),
   GetPage(
     name: AppRoute.SETTINGS,
@@ -327,6 +329,16 @@ final pages = <GetPage>[
    GetPage(
     name: AppRoute.seatReservation,
     page: () => const SeatReservation(),
+    
+  ),
+   GetPage(
+    name: AppRoute.joinInvites,
+    page: () => const JoinInvitationsScreen(),
+   
+  ),
+   GetPage(
+    name: AppRoute.joinRequsts,
+    page: () => const JoinRequestsScreen(),
     
   ),
 ];

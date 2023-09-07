@@ -329,7 +329,29 @@ class UserRepository extends BaseRepository {
         message: response.data['message'] ?? 'server error');
     return Right(failure);
   }
+Future<Either<List<Notification?>, Failure>> sendNotification(Map data) async {
+    var response =
+        await ApiRequest.post('$getNotificationsApi?type=admin',data, withAuth: true);
+    Failure failure = Failure();
 
+    if (response == null) {
+      failure = Failure(message: 'network error', type: FailureType.network);
+      return Right(failure);
+    }
+    if (response.statusCode != 200) {
+      failure =
+          Failure(message: response.data['message'], type: FailureType.network);
+      return Right(failure);
+    }
+    if (response.data['status'] == 'success') {
+     
+     log(response.data);
+    }
+    failure = Failure(
+        type: FailureType.response,
+        message: response.data['message'] ?? 'server error');
+    return Right(failure);
+  }
   Future<Either<String, Failure>> readNotifications(List<int> ids) async {
     var response = await ApiRequest.post(
         readNotificationsApi, {'notifications': ids},
@@ -484,6 +506,7 @@ class UserRepository extends BaseRepository {
       }
       return Left(list);
     }
+    
     failure = Failure(
         type: FailureType.response,
         message: response.data['message'] ?? 'server error');

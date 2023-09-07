@@ -9,6 +9,7 @@ import 'package:alma_chat/Service/response_reader.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
+import '../Model/host-participation.dart';
 import '../Service/Config/urls.dart';
 import '../Service/request.dart';
 
@@ -58,7 +59,7 @@ class AgencyRepository extends BaseRepository {
   Future<Either<Agency?, Failure>> getMyAgencyDetails() async {
     Failure failure = Failure();
     final response = await ApiRequest.get(getAgencyDetails, withAuth: true);
-
+ print(response);
     if (response == null) {
       failure = Failure(message: 'network error', type: FailureType.network);
       return Right(failure);
@@ -67,6 +68,24 @@ class AgencyRepository extends BaseRepository {
       Agency agency = Agency.fromJson(response.data['data']);
 
       return Left(agency);
+    }
+    failure = Failure(
+        type: FailureType.response,
+        message: response.data['message'] ?? 'server error');
+    return Right(failure);
+  }
+  Future<Either<HostParticipation?, Failure>> getHostParticipation(int id) async {
+    Failure failure = Failure();
+    final response = await ApiRequest.get("${getHostparticipation}?user_id=${id}", withAuth: true);
+
+    if (response == null) {
+      failure = Failure(message: 'network error', type: FailureType.network);
+      return Right(failure);
+    }
+    if (response.data['status'] == 'success') {
+      HostParticipation hostParticipation = HostParticipation.fromJson(response.data['data']);
+
+      return Left(hostParticipation);
     }
     failure = Failure(
         type: FailureType.response,
@@ -98,7 +117,30 @@ class AgencyRepository extends BaseRepository {
         message: response.data['message'] ?? 'server error');
     return Right(failure);
   }
-
+ Future<Either<List<Request?>, Failure>> getMyRequests() async {
+    Failure failure = Failure();
+    final response = await ApiRequest.get(getMyRequestsApi, withAuth: true);
+   print(response?.data);
+    if (response == null) {
+      failure = Failure(message: 'network error', type: FailureType.network);
+      return Right(failure);
+    }
+    if (response.data['status'] == 'success') {
+      List<Request?> list = [];
+      for (var item in response.data['data']) {
+        Request invite = Request.fromJson(item);
+        if (invite.status == 'accepted') {
+          // continue;
+        }
+        list.add(invite);
+      }
+      return Left(list);
+    }
+    failure = Failure(
+        type: FailureType.response,
+        message: response.data['message'] ?? 'server error');
+    return Right(failure);
+  }
   Future<Either<String, Failure>> sendInviteToUser(String uid) async {
     Failure failure = Failure();
     final response =
@@ -154,9 +196,11 @@ class AgencyRepository extends BaseRepository {
   }
 
   Future<Either<List<Request?>, Failure>> getRequestsForAgencyAdmin() async {
+    print("response");
     Failure failure = Failure();
     final response =
         await ApiRequest.get(getRequestsForAgencyAdminApi, withAuth: true);
+      print(response);
     if (response == null) {
       failure = Failure(message: 'network error', type: FailureType.network);
       return Right(failure);

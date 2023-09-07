@@ -4,6 +4,7 @@ import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
 import 'package:alma_chat/screen/room/screens/room_black_list.dart';
+import 'package:alma_chat/screen/room/widgets/mices_number_row.dart';
 import 'package:alma_chat/screen/user_profile/create room/controller/create_room_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -133,55 +134,11 @@ class RoomSettings extends GetView<CreateRoomController> {
                       height: 10,
                     ),
                     _widgetWithPadding(
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              controller.selectedMics.value = 3;
-                              controller.room.value!.mics =
-                                  controller.selectedMics.value - 1;
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: controller.selectedMics.value == 3
-                                    ? Colors.white
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(
-                                  20,
-                                ),
-                              ),
-                              child: Image.asset(
-                                'assets/images/3_mics.png',
-                              ),
-                            ),
-                          ),
-                          InkWell(
-                            onTap: () {
-                              controller.selectedMics.value = 9;
-                              controller.room.value!.mics =
-                                  controller.selectedMics.value - 1;
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: controller.selectedMics.value == 9
-                                    ? Colors.white
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(
-                                  20,
-                                ),
-                              ),
-                              child: Image.asset(
-                                'assets/images/9_mics.png',
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                MicsNumberRow()    ),
                     const SizedBox(
                       height: 10,
                     ),
+                    
                     _widgetWithPadding(
                       Text(
                         'confirm changes'.tr,
@@ -223,90 +180,7 @@ class RoomSettings extends GetView<CreateRoomController> {
                         ),
                         InkWell(
                           onTap: () async {
-                            controller.saveChanges();
-
-                            // if (controller.room.value!.mics == 3) {
-                            //   controller.room.value!.mics = 2;
-                            // }
-                            // if (controller.room.value!.mics == 9) {
-                            //   controller.room.value!.mics = 8;
-                            // }
-                            log("Room controller mics ${controller.room.value!.mics}, seleted mics ${controller.selectedMics}, previous mics ${controller.previousMicsCount}");
-                            Utils.openLoadingDialog();
-                            final result = await RoomRepository().updateRoom(
-                              controller.room.value!,
-                              controller.room.value!.id!,
-                              controller.newImage.value,
-                              controller.newBgImage.value,
-                            );
-                            Get.back();
-                            result.fold((l) {
-                              final appController = Get.find<AppController>();
-                              if (appController.initialized) {
-                                appController.client
-                                    .emit('updateRoom', {'room_uid': l?.uID});
-                              }
-                              try {
-                                final partyController =
-                                    Get.find<PartyController>();
-                                final roomChatController =
-                                    Get.find<RoomChatController>();
-                                if (partyController.initialized) {
-                                  partyController.selectedRoom.value =
-                                      partyController.selectedRoom.value
-                                          ?.copyWith(
-                                    name: l?.name,
-                                    image: l?.image,
-                                    status: l?.status,
-                                    type: l?.type,
-                                    mics: l?.mics,
-                                    welcomeMessage: l?.welcomeMessage,
-                                    pinnedMessage: l?.pinnedMessage,
-                                    cover: l?.cover,
-                                  );
-                                  partyController.update();
-                                }
-                                if (roomChatController.initialized) {
-                                  if ((controller.selectedMics.value - 1) !=
-                                      controller.previousMicsCount.value) {
-                                    roomChatController
-                                        .updateRoomMics(l?.mics ?? 0);
-                                  }
-                                  roomChatController.resetEmptyMics();
-                                  roomChatController.update();
-                                }
-                              // ignore: unused_catch_stack
-                              } on Exception catch (_, stacktrace) {}
-
-                              showDialog(
-                                  context: context,
-                                  builder: (context) {
-                                    return AlertDialog(
-                                      title: Text(
-                                        'success'.tr,
-                                      ),
-                                      content: Text(
-                                        'updated successfully'.tr,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      actions: [
-                                        Center(
-                                          child: TextButton(
-                                            onPressed: () {
-                                              Get.back();
-                                              Get.back();
-                                            },
-                                            child: Text(
-                                              'ok'.tr,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    );
-                                  });
-                            }, (r) {
-                              Utils.openSnackBar(title: r.message!);
-                            });
+                          controller.updateRoomInfo(context);
                             log(controller.room.value?.toJson());
                           },
                           child: Container(
@@ -425,7 +299,7 @@ class RoomSettings extends GetView<CreateRoomController> {
                       Get.find<UserListController>();
                   userListCont.loadingBlocked.value = true;
                   userListCont.getBlockedUsers();
-                  Get.to(() => const RoomBlackListScreen());
+                  Get.to(() =>  RoomBlackListScreen());
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,

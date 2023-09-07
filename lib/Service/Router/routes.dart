@@ -56,4 +56,7 @@ class AppRoute {
   static String DIRECT_SUPPORT = '/direct-support';
   static String Security = '/security';
   static String seatReservation = '/seatReservation';
+    static String joinRequsts = '/joinRequsts';
+  static String joinInvites = '/joinInvites';
+  
 }

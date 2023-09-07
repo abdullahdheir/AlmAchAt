@@ -15,6 +15,8 @@ class BaseDataSource {
   final Dio dio;
   BaseDataSource({required this.dio, this.headers});
   Future<Map> get(String url) async {
+    print(url);
+    print(headers);
     try {
       final response = await dio.get(url, options: Options(headers: headers));
 
@@ -37,7 +39,7 @@ class BaseDataSource {
           Get.offAllNamed(AppRoute.Auth);
         }
       }
-
+log('dio error, ${e.response?.data}');
       log('dio error, ${e.response?.statusCode}');
       throw ResponseException(
           message: e.response?.data['message'] ?? 'server error');

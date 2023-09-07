@@ -2,6 +2,7 @@ import 'package:alma_chat/Repository/user_repository.dart';
 import 'package:alma_chat/Service/faileur.dart';
 import 'package:alma_chat/injections.dart';
 import 'package:alma_chat/screen/home/controller/home_controller.dart';
+import 'package:alma_chat/screen/home/screens/party/widgets/password_dialog.dart';
 import 'package:alma_chat/screen/search/controller/search_controller.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/cupertino.dart';
@@ -25,12 +26,13 @@ class PartyController extends GetxController {
   final Rx<RoomType?> selectedRoomType = RoomType().obs;
   final roomRepository = sl<RoomRepository>();
   Rx<int> selectedRoomTypeId = 0.obs;
+   Rx<bool> maximaizeMangementRoom = false.obs;
   RxList allRoomTypes = <RoomType?>[].obs;
 
   Rx<Country?> selectedCountryVal = Country().obs;
 
   final Rx<int> selectedCountryId = 0.obs;
-
+ final passContoller = TextEditingController();
   final AppController appController = Get.find<AppController>();
   final HomeController homeController = Get.find<HomeController>();
 
@@ -99,7 +101,8 @@ class PartyController extends GetxController {
   }
 
   RxInt pageNumber = 1.obs;
-
+   String roomPassword = "";
+   Room? lockedRoom ;
   Rx<RefreshController> refreshController = RefreshController().obs;
 
   fetchAddsBanner() async {
@@ -129,6 +132,7 @@ class PartyController extends GetxController {
   }
 
   joinToRoom({required Room? room}) async {
+    
     AppController appCont = Get.find<AppController>();
     appCont.room = room;
     if (selectedRoom.value?.uID == room?.uID && appCont.activeRoom) {
@@ -138,7 +142,26 @@ class PartyController extends GetxController {
         );
       }
     } else {
-      if (selectedRoom.value?.uID != null) {
+     if(room!.password==null){
+      
+    }else{
+  roomPassword= room.password!;
+  lockedRoom = room;
+ Get.dialog(RoomPasswordDialog());
+    }
+     }
+  }
+  checkPassword(){
+    if(passContoller.text==roomPassword){
+      Get.back();
+      _joinRoom(lockedRoom);
+    }else{
+      Utils.showToast("كلمة مرور خاطئة");
+    }
+  }
+
+  _joinRoom(room)async {
+    if (selectedRoom.value?.uID != null) {
         try {
           log('join to new room');
           RoomChatController oldRoomCont = Get.find<RoomChatController>();
@@ -147,13 +170,7 @@ class PartyController extends GetxController {
           log('no old room $e');
         }
       }
-      selectedRoom.value = room;
-      if (Get.currentRoute != AppRoute.ROOM_CHAT) {
-        Get.toNamed(AppRoute.ROOM_CHAT);
-      } else {
-        Get.offNamed(AppRoute.ROOM_CHAT);
-      }
-    }
+      _joinRoom(room);
   }
 
   getLiveRoomPagination() async {

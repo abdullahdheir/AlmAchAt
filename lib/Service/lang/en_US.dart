@@ -482,5 +482,12 @@ const Map<String, String> enUS = {
 "playsongsandenjoy": "Download songs, play them and have fun with friends",
 "playsongandenjoy":"Play a song and enjoy it",
 "volume":"Sound volume",
-
+"join invite":"Join invitation",
+"waiting":"Waiting",
+"no join requests":"You have not sent and join request",
+"no join invite":"You have not recieve and join invitation",
+"vip4":"password for VIP4 and up",
+"subscription":"Subscriptions types",
+"agencys":"Agencys",
+"family":"Families",
 };

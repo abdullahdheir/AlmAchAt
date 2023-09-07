@@ -30,8 +30,8 @@ class DirectSupportController extends GetxController {
   fetchMessages() async {
     final result = await repository.messages();
     result.fold((l) {
-      messages.addAll(l.reversed);
-
+      
+   messages.value=l;
       SchedulerBinding.instance.addPostFrameCallback((_) =>
           scrollController.jumpTo(scrollController.position.maxScrollExtent));
     }, (r) => Utils.showToast(r.message!));
@@ -42,6 +42,7 @@ class DirectSupportController extends GetxController {
     if (messageController.text.isEmpty) return;
     final message = messageController.text;
     messageController.clear();
-    appController.client.emit('send_support_message', {'message': message});
+    print(appController.token);
+    appController.client.emit('send_support_message', {'message': message, 'token': appController.token.value});
   }
 }

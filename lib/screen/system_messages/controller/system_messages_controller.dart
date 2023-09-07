@@ -19,7 +19,7 @@ class SystemMessagesController extends GetxController {
     loading.value = true;
     final result = await UserRepository().fetchSystemMessages();
     result.fold((l) {
-      allNotifications.value = l;
+      allNotifications.value = l.sublist(l.length-10);
     }, (r) {
       Utils.openSnackBar(title: 'failed'.tr);
     });

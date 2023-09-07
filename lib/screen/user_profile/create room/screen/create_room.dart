@@ -14,6 +14,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../Model/room.dart';
 import '../../../../Service/Debug/print.dart';
 import '../../../../Service/util.dart';
+import '../../../../widgets/my_elevated_btn.dart';
+import '../../widgets/subscription_dialog.dart';
 
 class CreateRoom extends GetView<CreateRoomController> {
   const CreateRoom({Key? key}) : super(key: key);
@@ -33,7 +35,6 @@ class CreateRoom extends GetView<CreateRoomController> {
             : Scaffold(
                 body: Column(
                   children: [
-                    _editProfileBar(),
                     Expanded(
                       child: SingleChildScrollView(
                         child: Padding(
@@ -42,143 +43,104 @@ class CreateRoom extends GetView<CreateRoomController> {
                             children: [
                               Directionality(
                                 textDirection: TextDirection.ltr,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                child: Stack(
                                   children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        _pickImage();
-                                      },
-                                      child: Column(
-                                        children: [
-                                          Container(
-                                            height: 30,
-                                            width: 30,
+                                    _editProfileBar(),
+                                    Positioned(
+                                      left: 170,
+                                      bottom: 2,
+                                      child: Container(
+                                        height: Get.height / 11.9,
+                                        width: Get.width / 7,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: Colors.white,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(0.3),
+                                              spreadRadius: 3,
+                                              blurRadius: 5,
+                                              offset: Offset(0, 3),
+                                            ),
+                                          ],
+                                        ),
+                                        child: Center(
+                                          child: Container(
+                                            height: Get.height / 13.9,
+                                            width: Get.width / 7.9,
                                             decoration: BoxDecoration(
-                                              // color: controller.editedProfileImage.value
-                                              //     ? Colors.green
-                                              color: Colors.red,
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                              image: const DecorationImage(
-                                                image: AssetImage(
-                                                    'assets/homecats/camera-profile.png'),
+                                              shape: BoxShape.circle,
+                                              image: DecorationImage(
+                                                fit: BoxFit.cover,
+                                                image: controller.hasFileImage.value
+                                                    ? FileImage(
+                                                  File(controller.image.value!),
+                                                )
+                                                    : MyImage(
+                                                  path: controller.image.value,
+                                                  defaultPath: controller.image.value,
+                                                ).myImageProvider(),
                                               ),
                                             ),
                                           ),
-                                          const SizedBox(
-                                            height: 3,
-                                          ),
-                                          Text(
-                                              style: text_style_vsmall_black
-                                                  .copyWith(fontSize: 7),
-                                              'change room image'.tr),
-                                        ],
+                                        ),
                                       ),
-                                    ),
-                                    Container(
-                                      height: Get.height / 11.9,
-                                      width: Get.width / 5.9,
-                                      decoration: BoxDecoration(
-                                        color: Colors.black,
-                                        borderRadius:
-                                            BorderRadius.circular(100),
-                                        image: DecorationImage(
-                                          fit: BoxFit.cover,
-                                          image: controller.hasFileImage.value
-                                              ? FileImage(
-                                                  File(controller.image.value!),
-                                                )
-                                              : MyImage(
-                                                  path: controller.image.value,
-                                                  defaultPath:
-                                                      controller.image.value,
-                                                ).myImageProvider(),
+                                    )
+,
+                                    Positioned(
+                                      left: 160,
+                                      bottom: 0,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          _pickImage();
+                                        },
+                                        child: Column(
+                                          children: [
+                                            Container(
+                                              height: 25,
+                                              width: 25,
+                                              decoration: BoxDecoration(
+                                                // color: controller.editedProfileImage.value
+                                                //     ? Colors.green
+                                                color: Colors.purple,
+                                                borderRadius:
+                                                BorderRadius.circular(25),
+                                               image: const DecorationImage(
+                                                  image: AssetImage(
+                                                      'assets/homecats/camera-profile.png'),
+                                                ),
+                                              ),
+                                              //child: Icon(Icons.photo_camera_back_sharp,color: Colors.white,size: 15,),
+                                            ),
+                                            const SizedBox(
+                                              height: 3,
+                                            ),
+
+                                          ],
                                         ),
                                       ),
                                     ),
-                                    //ProfileImageWithGifFrame(),
-                                    // SizedBox(
-                                    //   width: Get.width / 4.6,
-                                    // ),
-                                  ],
-                                ),
-                              ),
+
+
+                                  ],)),
                               const SizedBox(
-                                height: 15,
+                                height: 30,
                               ),
-                              Container(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.08,
-                                decoration: const BoxDecoration(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(
-                                      15,
-                                    ),
-                                  ),
-                                  gradient: LinearGradient(
-                                      colors: [
-                                        Color(
-                                          0XFF9f44d3,
-                                        ),
-                                        Colors.white,
-                                      ],
-                                      end: Alignment.bottomLeft,
-                                      begin: Alignment.topRight),
-                                  color: Color(
-                                    0XFF9f44d3,
-                                  ),
-                                ),
-                                //width: MediaQuery.of(context).size.width / 1.05,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    Text(
-                                      "choose type".tr,
-                                      style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white),
-                                    ),
-                                    SizedBox(
-                                      // height: 40,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.06,
-                                      width: MediaQuery.of(context).size.width *
-                                          0.48,
-                                      child: GetBuilder(
-                                        builder: ((CreateRoomController
-                                                controller) =>
-                                            _roomTypeDropDown()),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Row(
+                             SizedBox(height: 15,),
+                         /* Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text(
-                                    'number of mics:'.tr,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                    textDirection: TextDirection.ltr,
-                                  ),
+
                                   SizedBox(
                                     width:
                                         MediaQuery.of(context).size.width / 3.7,
                                     child: ListTile(
                                       title: const Text(
-                                        '9',
+                                        '6',
                                       ),
                                       leading: Radio(
                                         activeColor: const Color(0XFF9f44d3),
-                                        value: 9,
+                                        value: 6,
                                         groupValue:
                                             controller.selectedMics.value,
                                         onChanged: (x) {
@@ -196,11 +158,36 @@ class CreateRoom extends GetView<CreateRoomController> {
                                         MediaQuery.of(context).size.width / 3.7,
                                     child: ListTile(
                                       title: const Text(
-                                        '3',
+                                        '9',
                                       ),
                                       leading: Radio(
                                         activeColor: const Color(0XFF9f44d3),
-                                        value: 3,
+                                        value: 9,
+                                        groupValue:
+                                            controller.selectedMics.value,
+                                        onChanged: (value) {
+                                          controller.selectedMics.value =
+                                              value as int;
+                                          controller.room.value!.mics =
+                                              controller.selectedMics.value - 1;
+                                          log(controller.room.value!.mics);
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                   SizedBox(
+                                    width:
+                                        MediaQuery.of(context).size.width / 2.7,
+                                    child: ListTile(
+
+                                      title: const Text(
+
+                                        '15',
+                                        style: TextStyle(),
+                                      ),
+                                      leading: Radio(
+                                        activeColor: const Color(0XFF9f44d3),
+                                        value: 15,
                                         groupValue:
                                             controller.selectedMics.value,
                                         onChanged: (value) {
@@ -214,11 +201,12 @@ class CreateRoom extends GetView<CreateRoomController> {
                                     ),
                                   ),
                                 ],
-                              ),
+                              ),*/
+
                               const SizedBox(
                                 height: 5,
                               ),
-                              Row(
+                            /*  Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
@@ -234,50 +222,54 @@ class CreateRoom extends GetView<CreateRoomController> {
                                     },
                                   ),
                                 ],
-                              ),
-                              TextField(
-                                onChanged: (value) {
-                                  controller.room.value!.name =
-                                      controller.nameController.text;
-                                },
-                                textInputAction: TextInputAction.next,
-                                controller: controller.nameController,
-                                keyboardType: TextInputType.name,
-                                cursorColor: const Color(0XFF9f44d3),
-                                decoration: InputDecoration(
-                                  labelText: 'room name'.tr,
-                                  labelStyle:
-                                      const TextStyle(color: Colors.black54),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Color(0XFF9f44d3),
-                                    ),
+                              ),*/
+                              Container(
+                                width: 384,
+                                height: MediaQuery.of(context).size.height * 0.09,
+                                decoration: ShapeDecoration(
+                                  color: Color(0xFFF5E9F8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(11),
                                   ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
+                                ),
+                                child: TextField(
+                                  
+                                  onChanged: (value) {
+                                    controller.room.value!.name =
+                                        controller.nameController.text;
+                                  },
+                                  textInputAction: TextInputAction.next,
+                                  controller: controller.nameController,
+                                  keyboardType: TextInputType.name,
+                                  cursorColor: const Color(0XFF9f44d3),
+                                  decoration: InputDecoration(
+                                    contentPadding: EdgeInsets.symmetric(
+                                      vertical: 15,
+                                      horizontal: 20,
                                     ),
-                                    borderSide: const BorderSide(
-                                      color: Color(0XFF9f44d3),
+                                    labelText: 'room name'.tr,
+                                    labelStyle:
+                                        const TextStyle(color: Colors.black),
+                                        border: InputBorder.none,
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(15),
+                                      borderSide: BorderSide(color: Colors.purple),
                                     ),
-                                  ),
-                                  errorBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
+                                    errorBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        15,
+                                      ),
+                                      borderSide: const BorderSide(
+                                        color: Colors.red,
+                                      ),
                                     ),
-                                    borderSide: const BorderSide(
-                                      color: Colors.red,
-                                    ),
-                                  ),
-                                  focusedErrorBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Colors.red,
+                                    focusedErrorBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        15,
+                                      ),
+                                      borderSide: const BorderSide(
+                                        color: Colors.red,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -285,49 +277,56 @@ class CreateRoom extends GetView<CreateRoomController> {
                               const SizedBox(
                                 height: 12,
                               ),
-                              TextField(
-                                onChanged: (value) {
-                                  controller.room.value!.pinnedMessage =
-                                      controller.pinnedMessageController.text;
-                                },
-                                textInputAction: TextInputAction.next,
-                                controller: controller.pinnedMessageController,
-                                keyboardType: TextInputType.name,
-                                cursorColor: const Color(0XFF9f44d3),
-                                decoration: InputDecoration(
-                                  labelText: 'pinned message'.tr,
-                                  labelStyle:
-                                      const TextStyle(color: Colors.black54),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Color(0XFF9f44d3),
-                                    ),
+                              Container(
+                                width: 384,
+                                height: MediaQuery.of(context).size.height * 0.09,
+                                decoration: ShapeDecoration(
+                                  color: Color(0xFFF5E9F8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(11),
                                   ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
+                                ),
+                                child: TextField(
+                                  onChanged: (value) {
+                                    controller.room.value!.pinnedMessage =
+                                        controller.pinnedMessageController.text;
+                                  },
+                                  textInputAction: TextInputAction.next,
+                                  controller: controller.pinnedMessageController,
+                                  keyboardType: TextInputType.name,
+                                  cursorColor: const Color(0XFF9f44d3),
+                                  decoration: InputDecoration(
+                                    contentPadding: EdgeInsets.symmetric(
+                                      vertical: 15,
+                                      horizontal: 20,
                                     ),
-                                    borderSide: const BorderSide(
-                                      color: Color(0XFF9f44d3),
+                                    labelText: 'pinned message'.tr,
+                                    labelStyle:
+                                    const TextStyle(color: Colors.black),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        15,
+                                      ),
+                                      borderSide: const BorderSide(
+                                        color: Color(0XFF9f44d3),
+                                      ),
                                     ),
-                                  ),
-                                  errorBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
+                                    errorBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        15,
+                                      ),
+                                      borderSide: const BorderSide(
+                                        color: Colors.red,
+                                      ),
                                     ),
-                                    borderSide: const BorderSide(
-                                      color: Colors.red,
-                                    ),
-                                  ),
-                                  focusedErrorBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Colors.red,
+                                    border: InputBorder.none,
+                                    focusedErrorBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        15,
+                                      ),
+                                      borderSide: const BorderSide(
+                                        color: Colors.red,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -335,57 +334,263 @@ class CreateRoom extends GetView<CreateRoomController> {
                               const SizedBox(
                                 height: 12,
                               ),
-                              TextField(
-                                onChanged: (value) {
-                                  controller.room.value!.welcomeMessage =
-                                      controller.welcomeMessageController.text;
-                                },
-                                textInputAction: TextInputAction.next,
-                                controller: controller.welcomeMessageController,
-                                keyboardType: TextInputType.name,
-                                cursorColor: const Color(0XFF9f44d3),
-                                decoration: InputDecoration(
-                                  labelText: 'welcome message'.tr,
-                                  labelStyle:
-                                      const TextStyle(color: Colors.black54),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Color(0XFF9f44d3),
-                                    ),
+                              Container(
+                                width: 384,
+                                height: MediaQuery.of(context).size.height * 0.08,
+                                decoration: ShapeDecoration(
+                                  color: Color(0xFFF5E9F8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(11),
                                   ),
-                                  focusedBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
+                                ),
+
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Text(
+                                      "choose type".tr,
+                                      textAlign: TextAlign.right,
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 15,
+
+                                      ),
                                     ),
-                                    borderSide: const BorderSide(
-                                      color: Color(0XFF9f44d3),
+
+                                    Container(
+                                      color: Colors.transparent,
+                                      child: GetBuilder(
+                                        builder: ((CreateRoomController
+                                        controller) =>
+                                            _roomTypeDropDown()),
+                                      ),
                                     ),
+
+
+
+
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 12,
+                              ),
+                              Container(
+                                width: 384,
+                                height: MediaQuery.of(context).size.height * 0.14,
+                                decoration: ShapeDecoration(
+                                  color: Color(0xFFF5E9F8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(11),
                                   ),
-                                  errorBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Colors.red,
-                                    ),
-                                  ),
-                                  focusedErrorBorder: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      15,
-                                    ),
-                                    borderSide: const BorderSide(
-                                      color: Colors.red,
-                                    ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 8,top: 5),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      SizedBox(
+                                        width: 161,
+                                        height: 37,
+                                        child: Text(
+                                          'welcome message'.tr,
+                                          textAlign: TextAlign.right,
+                                          style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ),
+                                      ),
+                                      Container(
+                                        width: 362,
+                                        height: 66,
+                                        decoration: ShapeDecoration(
+                                          color: Color(0xFFFFFEFF),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(11),
+                                          ),
+                                        ),
+                                        child: TextField(
+                                          onChanged: (value) {
+                                            if (value.length <= 100) {
+                                              controller.room.value!.welcomeMessage =
+                                                  controller.welcomeMessageController.text;
+                                            } else {
+
+                                            }
+                                          },
+                                          textInputAction: TextInputAction.next,
+                                          controller: controller.welcomeMessageController,
+                                          keyboardType: TextInputType.name,
+                                          cursorColor: const Color(0XFFfffff),
+                                          maxLength: 100,
+                                          decoration: InputDecoration(
+                                            border: InputBorder.none,
+                                            errorBorder: OutlineInputBorder(
+                                              borderRadius: BorderRadius.circular(
+                                                15,
+                                              ),
+                                              borderSide: const BorderSide(
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                            focusedErrorBorder: OutlineInputBorder(
+                                              borderRadius: BorderRadius.circular(
+                                                15,
+                                              ),
+                                              borderSide: const BorderSide(
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
                               const SizedBox(
                                 height: 12,
                               ),
-                              TextField(
+                              Container(
+                                width: 383,
+                                height: MediaQuery.of(context).size.height * 0.08,
+                                decoration: ShapeDecoration(
+                                  color: Color(0xFFF5E9F8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(11),
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    SizedBox(width: 9),
+                                    Text(
+                                      'number of mics:'.tr,
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                       color: Colors.black
+                                      ),
+                                      textDirection: TextDirection.ltr,
+                                    ),
+                                    SizedBox(width: 9),
+                                    _buildSelectableRadioButton(6),
+                                    SizedBox(width: 9),
+                                    _buildSelectableRadioButton(9),
+                                    SizedBox(width: 9),
+                                    _buildSelectableRadioButton(15),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 12,
+                              ),
+                              Container(
+                                width: 384,
+                                height: MediaQuery.of(context).size.height * 0.08,
+                                decoration: ShapeDecoration(
+                                  color: Color(0xFFF5E9F8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(11),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 8,top: 5),
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'password'.tr,
+                                            textAlign: TextAlign.right,
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 15,
+                                              fontFamily: 'Cairo',
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                          Text(
+                                            'خاصةبـ VIP4 | فما فوق',
+                                            style: TextStyle(
+                                              color: Color(0xFFFF0000),
+                                              fontSize: 11,
+                                              fontFamily: 'Cairo',
+                                              fontWeight: FontWeight.w600,
+                                              height: 1.23,
+                                            ),
+                                          ),
+                                          Text(
+                                            'مكونة من اربعة ارقام',
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 9,
+                                              fontFamily: 'Cairo',
+                                              fontWeight: FontWeight.w400,
+                                              height: 1.23,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      SizedBox(width: 16,),
+                                      Container(
+                                        width: 180,
+                                        height: 45,
+                                        decoration: ShapeDecoration(
+                                          color: Color(0xFFFFFEFF),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(11),
+                                          ),
+                                        ),
+                                        child: TextField(
+                                          onChanged: (value) {
+                                            controller.room.value!.password =
+                                                controller.passwordController.text;
+                                          },
+
+                                          textInputAction: TextInputAction.next,
+                                          controller: controller.passwordController,
+                                          keyboardType: TextInputType.visiblePassword,
+                                          cursorColor: const Color(0XFF9f44d3),
+                                          maxLength: 4,
+                                          textAlign: TextAlign.center,
+
+                                          decoration: InputDecoration(
+                                            counterText: '',
+                                            border: InputBorder.none,
+                                            errorBorder: OutlineInputBorder(
+                                              borderRadius: BorderRadius.circular(
+                                                15,
+                                              ),
+                                              borderSide: const BorderSide(
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                            focusedErrorBorder: OutlineInputBorder(
+                                              borderRadius: BorderRadius.circular(
+                                                15,
+                                              ),
+                                              borderSide: const BorderSide(
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+
+                                   
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 12,
+                              ),
+                              
+                              /*TextField(
                                 onChanged: (value) {
                                   controller.room.value!.password =
                                       controller.passwordController.text;
@@ -430,10 +635,8 @@ class CreateRoom extends GetView<CreateRoomController> {
                                     ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(
-                                height: 12,
-                              ),
+                              ),*/
+
                               // InkWell(
                               //   onTap: () {},
                               //   child: Row(
@@ -462,15 +665,35 @@ class CreateRoom extends GetView<CreateRoomController> {
                               //     ],
                               //   ),
                               // ),
-                              ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  // backgroundColor: const Color(
-                                  //   0XFF9f44d3,
-                                  // ),
-                                  backgroundColor: const Color(
-                                    0XFF9f44d3,
-                                  ),
-                                ),
+                                 MyElevatedButton(
+                                        onPressed: () {
+                                          Get.dialog(const SubscriptionDialog());
+                                      },
+                                      borderRadius: BorderRadius.circular(15),
+                                      color: Color.fromARGB(255, 233, 189, 58),
+                                        child: const Text("اختيار باقة لكلمة المرور"),
+                                      ),
+                          Container(
+                            width: 365.93,
+                            height: 48.79,
+                            decoration: ShapeDecoration(
+                              gradient: const LinearGradient(
+                                begin: Alignment(0.00, -1.00),
+                                end: Alignment(0, 1),
+                                colors: [Color(0xFF802AB4), Color(0xFFA12AB4)],
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(11),
+                              ),
+                            ),
+                             child: ElevatedButton(style: ElevatedButton.styleFrom(
+                               primary: Colors.transparent,
+                               onPrimary: Colors.white,
+                               shape: RoundedRectangleBorder(
+                                 borderRadius: BorderRadius.circular(11),
+                               ),
+                               elevation: 2, // ا
+                             ),
                                 onPressed: () async {
                                   if (controller.room.value!.mics == 3) {
                                     controller.room.value!.mics = 2;
@@ -488,8 +711,13 @@ class CreateRoom extends GetView<CreateRoomController> {
                                   controller.isUpdateRoom
                                       ? 'Update room'.tr
                                       : 'Create room'.tr,
+                                  style: TextStyle(color: Colors.white,
+                                    fontSize: 20,
+                                    fontFamily: 'Cairo',
+                                    fontWeight: FontWeight.w700,),
                                 ),
-                              ),
+                             )
+                          ),
                               Visibility(
                                 visible: controller.isUpdateRoom,
                                 child: ElevatedButton(
@@ -569,7 +797,7 @@ class CreateRoom extends GetView<CreateRoomController> {
   }
 
   _editProfileBar() {
-    return Container(
+   return Container(
       height: Get.height / 3.3,
       width: Get.width,
       color: Colors.white24,
@@ -584,7 +812,7 @@ class CreateRoom extends GetView<CreateRoomController> {
                   bottom: 6,
                 ),
                 decoration: const BoxDecoration(
-                  color: Colors.white,
+                  color: Colors.purple,
                   borderRadius: BorderRadius.only(
                     bottomRight: Radius.circular(
                       35,
@@ -655,7 +883,7 @@ class CreateRoom extends GetView<CreateRoomController> {
                                         decoration: BoxDecoration(
                                           // color: controller.editedProfileImage.value
                                           //     ? Colors.green
-                                          color: Colors.red,
+                                          color: Colors.purple,
                                           borderRadius:
                                               BorderRadius.circular(100),
                                           image: const DecorationImage(
@@ -667,12 +895,12 @@ class CreateRoom extends GetView<CreateRoomController> {
                                       const SizedBox(
                                         height: 3,
                                       ),
-                                      Text(
+                                      /*Text(
                                           style:
                                               text_style_vsmall_black.copyWith(
                                                   fontSize: 7,
                                                   color: Colors.red),
-                                          'change room bg'.tr),
+                                          'change room bg'.tr),*/
                                       const SizedBox(
                                         width: 3,
                                       ),
@@ -831,4 +1059,79 @@ class CreateRoom extends GetView<CreateRoomController> {
       itemHeight: 40,
     );
   }
+  Widget _buildSelectableRadioButton(int value) {
+    return Obx(
+          () => GestureDetector(
+        onTap: () {
+          controller.selectedMics.value = value;
+          controller.room.value!.mics = controller.selectedMics.value - 1;
+        },
+
+        child: Container(
+          width: 70,
+          height: 48,
+
+          decoration: ShapeDecoration(
+            color: controller.selectedMics.value == value
+                ? Colors.purple
+                : Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (controller.selectedMics.value == value)
+                Padding(
+                  padding: const EdgeInsets.only(right: 55, top: 5),
+                  child: Icon(
+                    Icons.check_circle,
+                    size: 12,
+                    color: Colors.white,
+                  ),
+                )
+              else
+                SizedBox(height: 15),
+              SizedBox(width: 9),
+              Center(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '$value\n',
+                        style: TextStyle(
+                          color: controller.selectedMics.value == value
+                              ? Colors.white
+                              : Colors.black,
+                          fontSize: 18,
+                          fontFamily: 'Cairo',
+                          fontWeight: FontWeight.w700,
+                          height: 0.70,
+                        ),
+                      ),
+                      TextSpan(
+                        text: 'مقاعد',
+                        style: TextStyle(
+                          color: controller.selectedMics.value == value
+                              ? Colors.white
+                              : Colors.black,
+                          fontSize: 14,
+                          fontFamily: 'Cairo',
+                          fontWeight: FontWeight.w400,
+                          height: 1,
+                        ),
+                      ),
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
 }

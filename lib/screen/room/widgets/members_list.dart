@@ -150,7 +150,7 @@ class _MembersListState extends State<MembersList> {
                                     ),
                                   ),
                                   if (widget.type == 'admin' &&
-                                      userListController.isAdmin &&
+                                      // userListController.isAdmin &&
                                       index != 0)
                                     GestureDetector(
                                       onTap: () {

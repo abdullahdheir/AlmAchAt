@@ -65,6 +65,7 @@ class GiftsRoomController extends GetxController
       required List<int?> acceptorsUid,
       required int giftId,
       required int quantity}) {
+        print(quantity);
     appController.client.emit('room_gift', {
       'room_uid': roomUid,
       'acceptor_uid': acceptorsUid,
@@ -78,6 +79,7 @@ class GiftsRoomController extends GetxController
     User? acceptor = User.fromJson(data['acceptor']);
     RoomGifts? gift = RoomGifts.fromJson(data['gift']);
     int quantity = data['quantity'];
+
 
     double total =
         (gift.price! * quantity) + (roomController.room.value?.coins ?? 0);
@@ -282,5 +284,10 @@ class GiftsRoomController extends GetxController
       log('animation controller disposed');
     } catch (e) {}
     super.onClose();
+  }
+
+  updateUser() {
+    final AppController appController = Get.find<AppController>();
+    appController.updateUserFromDataBase();
   }
 }

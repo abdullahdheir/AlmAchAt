@@ -4,12 +4,16 @@ import 'package:alma_chat/screen/user_profile/profile/controller/profile_control
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:alma_chat/widgets/image_preview.dart';
+import '../../../Service/Router/routes.dart';
 import '../../../Service/util.dart';
+import '../../../app_controller.dart';
 import '../../../widgets/profile_image_with_gif_fram.dart';
 import '../../home/controller/bottom_bar_controller.dart';
+import '../../wallet/style.dart';
 
 class BarProfile extends GetView<ProfileController> {
   final bottomController = Get.find<BottomController>();
+ final appcontroller = Get.find<AppController>();
 
   BarProfile({Key? key}) : super(key: key);
 
@@ -50,7 +54,12 @@ class BarProfile extends GetView<ProfileController> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Flexible(
+                            GestureDetector(
+                              onTap: () {
+                                // Get.toNamed(AppRoute.EDIT_PROFILE);
+                                Get.back();
+                                bottomController.selectedIndex.value = 5;
+                              },
                               child: Text(
                                   overflow: TextOverflow.fade,
                                   style: text_style_profile_name.copyWith(
@@ -105,18 +114,115 @@ class BarProfile extends GetView<ProfileController> {
                       SizedBox(
                         height: Utils.iphoneSize(10, height: false),
                       ),
-                      UserBadges(user: controller.user.value)
+                      //UserBadges(user: controller.user.value)
+                      Row(children: [
+                        Container(
+                          width: 59.64,
+                          height: 21,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment(0.71, -0.71),
+                              end: Alignment(-0.71, 0.71),
+                              colors: [Color(0xFFFFE5FB), Color(0xFFFA75E6)],
+                            ),
+                            borderRadius: BorderRadius.circular(41),
+                          ),
+                          child: _diamonds(
+                              diamonds:
+                                  controller.appController.user?.diamonds ?? 0),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Container(
+                            width: 71.39,
+                            height: 21,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment(0.80, -0.10),
+                                end: Alignment(-0.10, 0.80),
+                                colors: [
+                                  Color(0xFFB7FDB1),
+                                  Color(0xFF0D7B18),
+                                ],
+                              ),
+                              borderRadius: BorderRadius.circular(41),
+                            ),
+                            child: _coins(
+                                coins:
+                                    controller.appController.user?.coins ?? 0)),
+                        FittedBox(
+                          child: InkWell(
+                            onTap: () {
+                              Get.toNamed(AppRoute.Trophy);
+                            },
+                            child: Column(
+                              children: [
+                                Image.asset('assets/mic-trophy/img.png',
+                                    width: 30, height: 30),
+                              ],
+                            ),
+                          ),
+                        ),
+                        FittedBox(
+                          child: InkWell(
+                            onTap: () {
+                              Get.toNamed(AppRoute.VipScreen);
+                            },
+                            child: Column(
+                              children: [
+                                Image.asset('assets/images/vipp.png',
+                                    width: 30, height: 30),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 5,),
+                        FittedBox(
+                          child: InkWell(
+                            onTap: () {
+                              Get.toNamed(AppRoute.MainLevel);
+                            },
+                            child: Column(
+                              children: [
+                                Container(
+                                  alignment: Alignment.center,
+                                  padding: EdgeInsets.all(2),
+                                  height:30,
+                                  width: 30,
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(50),
+                                      gradient: const LinearGradient(
+                                          colors: [
+                                            Color.fromARGB(255, 238, 94, 142),
+                                            Color.fromARGB(255, 215, 173, 187),
+                                          ],
+                                          begin: Alignment.bottomLeft,
+                                          end: Alignment.topRight)),
+                                          child: Text("LV ${appcontroller.user!.attractionProgress?.attractionLevel?.id}",style: const TextStyle(color: Colors.white,fontSize: 7,fontWeight: FontWeight.bold),),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ])
                     ],
                   ),
                 ],
               ),
+            ),
+            SizedBox(
+              height: 30,
             ),
             Text(
                 style: text_style_page_title.copyWith(
                     fontSize: 13, fontWeight: FontWeight.w400),
                 controller.user.value.bio ?? ''),
             SizedBox(
-              height: Get.height / 17,
+              height: 30,
+            ),
+            SizedBox(
+              height: Get.height / 15,
               child: GetBuilder<ProfileController>(builder: (logic) {
                 return _friendsBar();
               }),
@@ -204,6 +310,56 @@ class BarProfile extends GetView<ProfileController> {
             ),
           ),
         ),
+      ],
+    );
+  }
+
+  Widget _coins({required coins}) {
+    String temp = Utils.moneyFormatter(coins);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Padding(
+          padding: EdgeInsets.all(4),
+          child: Image(image: AssetImage('assets/wallet/coins-in-banner.gif')),
+        ),
+        FittedBox(
+            child: Text(
+          temp,
+          style: TextStyle(
+              color: Colors.white,
+              fontSize: temp.length > 5
+                  ? 8
+                  : temp.length > 4
+                      ? 12
+                      : 15),
+        )),
+      ],
+    );
+  }
+
+  Widget _diamonds({required diamonds}) {
+    // Utils.moneyFormatter(diamonds)
+    String temp = Utils.moneyFormatter(diamonds);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(4),
+          child: const Image(
+              image: AssetImage('assets/wallet/daiamonds-in-banner.gif')),
+        ),
+        FittedBox(
+            child: Text(
+                maxLines: 1,
+                style: TextStyle(
+                    fontSize: temp.length > 5
+                        ? 8
+                        : temp.length > 4
+                            ? 12
+                            : 15,
+                    color: Colors.white),
+                temp)),
       ],
     );
   }

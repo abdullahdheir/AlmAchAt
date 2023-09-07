@@ -101,7 +101,7 @@ class RoomMiddleScreen extends GetView<RoomUserOperationsController> {
                           UserListController userListCont = Get.find<UserListController>();
                           userListCont.loadingBlocked.value = true;
                           userListCont.getBlockedUsers();
-                          Get.to(() => const RoomBlackListScreen());
+                          Get.to(() =>  RoomBlackListScreen());
                         },
                         child: Column(
                           children: [

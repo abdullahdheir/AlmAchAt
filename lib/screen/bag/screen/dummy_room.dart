@@ -104,6 +104,8 @@ class _DummyRoomState extends State<DummyRoom> {
                                     Expanded(
                                       flex: 1,
                                       child: MicSeat(
+                                        
+                                        userUid: null,
                                         height: Utils.mySize(context, 80,
                                             height: true),
                                         width: Utils.mySize(context, 80,

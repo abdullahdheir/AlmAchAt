@@ -68,6 +68,7 @@ class MainHostController extends GetxController {
     result.fold((l) {
       agency.value = l!;
     }, (r) {
+      print(r.message);
       Utils.showToast(r.message!);
     });
     loading.value = false;

@@ -1,7 +1,7 @@
 import 'package:get/state_manager.dart';
 
 class BottomController extends GetxController {
-  RxInt selectedIndex = 2.obs;
+  RxInt selectedIndex = 0.obs;
   RxInt unreadMessagesCount = 0.obs;
 
   bool noUnreadMessages() => unreadMessagesCount.value == 0;

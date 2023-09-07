@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../../../Model/user.dart';
 import '../../../Service/Debug/print.dart';
+import '../widgets/loading_dialog.dart';
 
 ///get black list
 ///get admins list
@@ -64,9 +65,10 @@ class UserListController extends GetxController {
   }
 
   unBlockUser(int userUid) async {
+    Utils.openLoadingDialog();
     RoomChatController roomCont = Get.find<RoomChatController>();
 
-    Utils.openLoadingDialog();
+  
     log('un block user from room');
     AppController appController = Get.find<AppController>();
     appController.blockOrKickUser(
@@ -75,7 +77,26 @@ class UserListController extends GetxController {
       roomUid: roomCont.room.value!.uID!,
     );
     await getBlockedUsers();
-    Get.back();
+  if(Get.isDialogOpen??false){
+      Get.back();
+  }
+  }
+  unBlockAllUser() async {
+    Utils.showToast("جاري ازالة الحظر عن جميع المستخدمين");
+    Get.dialog(
+     const LoadingDialog(),
+     barrierDismissible: false
+    );
+   
+
+    for (var element in blockedList) {
+      unBlockUser(element!.uID!);
+    }
+  Future.delayed(const Duration(seconds: 4)).then((value){
+
+Get.back();
+  });
+   
   }
 
   revokeAdmin({required int userUid}) async {

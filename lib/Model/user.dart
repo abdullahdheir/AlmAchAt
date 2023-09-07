@@ -35,6 +35,7 @@ class User {
   int? chargingBalance;
   Country? country;
   bool? hasAgency;
+  bool? islockedRoomSubscribed;
   List<SocialAccount>? socialAccounts;
   int? visitors;
   int? followers;
@@ -50,6 +51,7 @@ class User {
   int? unreadMessagesCount;
 
   User.fromJson(Map json) {
+    islockedRoomSubscribed = json["is_locked_room_subscribed"];
     id = Utils.parse(json['id']);
     firstName = json['first_name'];
     lastName = json['last_name'];
@@ -102,7 +104,8 @@ class User {
   }
 
   User(
-      {this.id,
+      {this.islockedRoomSubscribed,
+      this.id,
       this.firstName,
       this.lastName,
       this.accessToken,
@@ -143,6 +146,7 @@ class User {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
+    data['is_locked_room_subscribed'] = islockedRoomSubscribed;
     data['first_name'] = firstName;
     data['last_name'] = lastName;
     data['coins'] = coins;

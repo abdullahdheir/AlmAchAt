@@ -25,7 +25,7 @@ class MainLevelScreen extends GetView<LevelController> {
         children: [
           _getTopSection(context),
           const SizedBox(height: 15),
-          const LevelProgressBar(),
+           LevelProgressBar(),
           const SizedBox(height: 15),
           Expanded(
             child: SingleChildScrollView(

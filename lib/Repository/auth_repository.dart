@@ -162,7 +162,7 @@ class AuthRepository extends BaseRepository {
 
   Future<Either<List<About?>, Failure>> getAbout() async {
     Failure failure = Failure();
-    var response = await ApiRequest.get(getAboutApi, withAuth: true);
+    var response = await ApiRequest.get(getAboutApi, withAuth: false);
     if (response == null) {
       failure = Failure(message: 'network error', type: FailureType.network);
       return Right(failure);

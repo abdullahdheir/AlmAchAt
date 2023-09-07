@@ -9,17 +9,28 @@ Widget addsBanner() {
   return partyController.allAddsBanner.isNotEmpty
       ? Container(
         height: 180,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15)
+        ),
         child: CarouselSlider.builder(
             itemCount: partyController.allAddsBanner.length,
             itemBuilder: (BuildContext context, int index, int pageViewIndex) =>
                 SizedBox(
-                    width: Get.width,
+                    width: Get.width*0.95,
                     child: GestureDetector(
                       onTap: () async => await partyController.bannerActions(
                           banner: partyController.allAddsBanner[index]),
-                      child: MyImage(
-                        path: partyController.allAddsBanner[index]!.image!,
-                        fit: BoxFit.cover,
+                      child: Container(
+                         decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15)
+        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(15),
+                          child: MyImage(
+                            path: partyController.allAddsBanner[index]!.image!,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
                     )),
             options: CarouselOptions(

@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../Model/room.dart';
+import '../../../../Model/subscription.dart';
+import '../../../../Repository/subscription_repo.dart';
 import '../../../../Service/util.dart';
 import '../../../../app_controller.dart';
 import '../../../home/controller/home_controller.dart';
@@ -18,8 +20,8 @@ class CreateRoomController extends GetxController {
   TextEditingController passwordController = TextEditingController();
   HomeController homeController = Get.find<HomeController>();
 
-  Rx<int> selectedMics = 3.obs;
-  Rx<int> previousMicsCount = 3.obs;
+  Rx<int> selectedMics = 6.obs;
+  Rx<int> previousMicsCount = 6.obs;
 
   Rx<String?> image = 'assets/images/charctars/Group_1321317292.png'.obs;
   Rx<String?> bgCover = 'assets/homecats/logo.png'.obs;
@@ -33,8 +35,10 @@ class CreateRoomController extends GetxController {
   RxBool isLive = true.obs;
 
   final AppController appController = Get.find<AppController>();
+  final subscriptionRepository = SubscribtionRepository();
   final Rx<RoomType?> selectedRoomType = RoomType().obs;
   Rx<int> selectedRoomTypeId = 1.obs;
+  final RxList<Subscription> subscriptions = <Subscription>[].obs;
   Rx<Room?> room = Room().obs;
   bool isUpdateRoom = false;
 
@@ -49,6 +53,7 @@ class CreateRoomController extends GetxController {
 
   @override
   void onInit() async {
+    _getSubscription();
     if (appController.allRoomTypes.isEmpty) {
       await appController.fetchRoomTypes().then((va) {
         allRoomTypes.value = appController.allRoomTypes;
@@ -57,18 +62,16 @@ class CreateRoomController extends GetxController {
       allRoomTypes.value = appController.allRoomTypes;
     }
     final response = await RoomRepository().getMyRoom();
-    response.fold(
-        (l) => {
-              room.value = l,
-              isUpdateRoom = true,
-              isLoading.value = false,
-            },
-        (r) => {
-              room.value = Room(),
-              room.value!.mics = selectedMics.value,
-              room.value!.type = selectedRoomTypeId.value,
-              isLoading.value = false,
-            });
+    response.fold((l) {
+      room.value = l;
+      isUpdateRoom = true;
+      isLoading.value = false;
+    }, (r) {
+      room.value = Room();
+      room.value!.mics = selectedMics.value;
+      room.value!.type = selectedRoomTypeId.value;
+      isLoading.value = false;
+    });
     if (room.value?.live != null) {
       log(room.value?.live);
       if (room.value?.live == 1) {
@@ -96,7 +99,9 @@ class CreateRoomController extends GetxController {
       selectRoomType(selectedRoomTypeId.value.toString());
     }
     if (room.value?.mics != null) {
-      if (room.value?.mics == 2 || room.value?.mics == 8) {
+      if (room.value?.mics == 5 ||
+          room.value?.mics == 8 ||
+          room.value?.mics == 14) {
         selectedMics.value = room.value!.mics! + 1;
         previousMicsCount.value = room.value?.mics ?? 0;
       }
@@ -180,6 +185,18 @@ class CreateRoomController extends GetxController {
 
   createRoom() async {
     if (!validate()) return;
+    final priority = appController.user!.vip?.priority ?? 0;
+    if ((room.value!.password != null || room.value!.password != "") &&
+        (priority > 3 || appController.user!.islockedRoomSubscribed == true)) {
+      _createRoom();
+    } else if (room.value!.password == null || room.value!.password == "") {
+      _createRoom();
+    } else {
+      Utils.showToast("vip4".tr);
+    }
+  }
+
+  _createRoom() async {
     Utils.openLoadingDialog();
     final result = await RoomRepository().createRoom(room.value!);
     Get.back();
@@ -220,6 +237,19 @@ class CreateRoomController extends GetxController {
     );
   }
 
+  _getSubscription() async {
+    var res = await subscriptionRepository.getSubscriptions();
+    res.fold((l) {
+      if (l.isNotEmpty) {
+        subscriptions.value = l;
+      }
+    }, (r) {
+      Utils.showToast(
+        '${r.message}',
+      );
+    });
+  }
+
   selectRoomType(value) {
     for (var item in allRoomTypes) {
       if (item!.id! == int.parse(value)) {
@@ -253,5 +283,92 @@ class CreateRoomController extends GetxController {
     room.value?.pinnedMessage = pinnedMessageController.text;
     room.value?.welcomeMessage = welcomeMessageController.text;
     room.value?.password = passwordController.text;
+  }
+
+  updateRoomInfo(BuildContext context) async {
+    Utils.openLoadingDialog();
+    final result = await RoomRepository().updateRoom(
+      room.value!,
+      room.value!.id!,
+      newImage.value,
+      newBgImage.value,
+    );
+    Get.back();
+    result.fold((l) {
+      final homeController = Get.find<HomeController>();
+      homeController.getMyRoom();
+      final appController = Get.find<AppController>();
+      if (appController.initialized) {
+        appController.client.emit('updateRoom', {'room_uid': l?.uID});
+      }
+      try {
+        final partyController = Get.find<PartyController>();
+        final roomChatController = Get.find<RoomChatController>();
+        if (partyController.initialized) {
+          partyController.selectedRoom.value =
+              partyController.selectedRoom.value?.copyWith(
+            name: l?.name,
+            image: l?.image,
+            status: l?.status,
+            type: l?.type,
+            mics: l?.mics,
+            welcomeMessage: l?.welcomeMessage,
+            pinnedMessage: l?.pinnedMessage,
+            cover: l?.cover,
+          );
+          partyController.update();
+        }
+        if (roomChatController.initialized) {
+          if ((selectedMics.value - 1) != previousMicsCount.value) {
+            roomChatController.updateRoomMics(l?.mics ?? 0);
+          }
+          roomChatController.resetEmptyMics();
+          roomChatController.update();
+        }
+        // ignore: unused_catch_stack
+      } on Exception catch (_, stacktrace) {}
+
+      showDialog(
+          context: context,
+          builder: (context) {
+            return AlertDialog(
+              title: Text(
+                'success'.tr,
+              ),
+              content: Text(
+                'updated successfully'.tr,
+                textAlign: TextAlign.center,
+              ),
+              actions: [
+                Center(
+                  child: TextButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    child: Text(
+                      'ok'.tr,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          });
+    }, (r) {
+      Utils.openSnackBar(title: r.message!);
+    });
+  }
+
+  subscribe(int id) async {
+    Get.back();
+    Get.back();
+    Utils.openLoadingDialog();
+
+    final response = await subscriptionRepository.subscribe(id);
+
+    if (Get.isDialogOpen ?? false) {
+      Get.back();
+    }
+
+    Utils.showToast(response);
   }
 }

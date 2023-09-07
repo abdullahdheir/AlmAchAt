@@ -33,6 +33,7 @@ class RoomComment extends GetView<RoomChatController> {
 
   @override
   Widget build(BuildContext context) {
+    print(  comment!.text!.split("|"));
     log("user id ${comment?.sender?.uID}");
     return Expanded(
       child: GestureDetector(
@@ -113,14 +114,8 @@ class RoomComment extends GetView<RoomChatController> {
         onTap: () {
           showImageView(comment?.text?.trim() ?? '');
         },
-        child: comment!.text!.contains("gif")
-            ? MyImage(
-                height: Utils.iphoneSize(60, height: false),
-                width: Utils.iphoneSize(60, height: false),
-                path: comment?.text?.trim(),
-                defaultPath: 'assets/rooms/error-load-img.png',
-              )
-            : MyImage(
+        child: 
+             MyImage(
                 height: Utils.iphoneSize(100, height: false),
                 width: Utils.iphoneSize(100, height: false),
                 path: comment?.text?.trim(),
@@ -145,7 +140,13 @@ class RoomComment extends GetView<RoomChatController> {
           const SizedBox(
             width: 5,
           ),
-          Text(comment?.text ?? '',
+
+       comment!.text!.contains("emoji")
+            ? Image.asset(
+                height: Utils.iphoneSize(60, height: false),
+                width: Utils.iphoneSize(60, height: false),
+             comment!.text!.split("|").last,
+              ) :  Text(comment?.text ?? '',
               softWrap: true,
               style: const TextStyle(color: Colors.white, fontSize: 10))
         ]),
@@ -204,8 +205,8 @@ class RoomComment extends GetView<RoomChatController> {
         }
       },
       child: ProfileImageWithGifFrame(
-        width: 14,
-        height: 14,
+        width: 35,
+        height: 35,
         user: comment?.sender,
         ifEdited: false,
       ),

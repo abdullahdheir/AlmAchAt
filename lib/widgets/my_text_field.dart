@@ -11,6 +11,9 @@ class MyTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final Widget? icon;
   final bool? readOnly;
+  final Color color;
+  final Color side;
+  final double borderredu;
   final void Function(String)? submittedFun;
   final TextStyle? textStyle;
 
@@ -18,6 +21,9 @@ class MyTextField extends StatelessWidget {
       {Key? key,
       this.textStyle,
       this.cont,
+        this.color = Colors.white,
+        this.side = Colors.black,
+        this.borderredu = 10.0,
       this.width,
       required this.height,
       this.icon,
@@ -47,8 +53,11 @@ class MyTextField extends StatelessWidget {
         style: textStyle,
         decoration: InputDecoration(
           alignLabelWithHint: true,
-          suffixIcon: icon ?? icon,
-          fillColor: Colors.white,
+          suffixIcon: Padding(
+            padding: EdgeInsets.only(right: 8,left: 8),
+            child: icon ?? icon,
+          ),
+       fillColor: color,
           hintText: hint ?? '',
           hintStyle: const TextStyle(
             color: Colors.grey,
@@ -56,13 +65,16 @@ class MyTextField extends StatelessWidget {
             fontWeight: FontWeight.w400,
             fontStyle: FontStyle.normal,
           ),
+
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10.0),
+            borderSide: BorderSide(color: side),
+            borderRadius: BorderRadius.circular(borderredu),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10.0),
+            borderRadius: BorderRadius.circular(borderredu),
+            borderSide: BorderSide(color: side),
           ),
-          filled: true,
+
         ),
       ),
     );

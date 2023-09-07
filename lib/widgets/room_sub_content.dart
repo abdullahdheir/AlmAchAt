@@ -4,6 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../screen/room/widgets/room_image.dart';
+
 
 
 class RommContectPage extends StatefulWidget {
@@ -12,9 +14,11 @@ class RommContectPage extends StatefulWidget {
  final Widget child ;
   final double? childToRight ;
   final double? hight ;
+  final bool useRoomImage ;
   final double? childToTop ;
   const RommContectPage({
     this.hight,
+     this.useRoomImage = false,
     required this.childToRight,
     required this.childToTop,
     required this.lable,required this.imgPath,required this.child,super.key});
@@ -46,7 +50,7 @@ class _RommContectScreenState extends State<RommContectPage> {
                 
             ),
             Positioned(
-                top: 10,
+                top: 40,
                 right: Get.locale == const Locale('ar')
                     ? .33 * MediaQuery.of(context).size.width
                     : null,
@@ -100,7 +104,7 @@ class _RommContectScreenState extends State<RommContectPage> {
                         borderRadius: BorderRadius.circular(100),
                         shape: BoxShape.rectangle),
                     child: ClipOval(
-                      child: Image.asset(widget.imgPath,
+                      child:widget.useRoomImage?RoomImage(): Image.asset(widget.imgPath,
                           fit: BoxFit.cover),
                     ))),
             Positioned(

@@ -2,9 +2,11 @@ import 'dart:convert';
 
 import 'package:alma_chat/Model/frequent_gifts.dart';
 import 'package:alma_chat/Model/friends.dart';
+import 'package:alma_chat/Repository/agency_repository.dart';
 import 'package:alma_chat/Repository/user_repository.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/util.dart';
+import 'package:alma_chat/screen/host_management/controllers/main_host_controller.dart';
 import 'package:alma_chat/screen/user_profile/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -23,9 +25,13 @@ import '../screens/friends_details.dart';
 class ProfileController extends GetxController {
   // final AppController appController = Get.find<AppController>();
   final UserRepository repository = sl<UserRepository>();
+  final AgencyRepository agencyRepository = sl<AgencyRepository>();
+  final AppController appController = Get.find<AppController>();
+  
+    // final MainHostController mainHostController = Get.find<MainHostController>();
   RxInt filterFriends = 0.obs;
   RxInt friendsIndexer = 0.obs;
-
+  RxInt hostsCount = 0.obs;
   final Rx<User> user = User().obs;
 
   final RxBool _agreedEdit = false.obs;
@@ -66,7 +72,21 @@ class ProfileController extends GetxController {
 
   Rx<RefreshController> refreshController = RefreshController().obs;
   late Rx<FullProfile?> fullUser;
+ getAgencyDetails()async{
 
+if(appController.user!.hasAgency??false){
+  final response =
+        await agencyRepository.getMyAgencyDetails();
+    response.fold(
+        (l) {
+         
+        hostsCount.value=l!.hostsCount??0;
+        },
+        (r) {
+           print(r);
+        });
+
+}}
   @override
   Future<void> onInit() async {
     await _initVariables();
@@ -178,6 +198,8 @@ class ProfileController extends GetxController {
     res.fold((l) {
       if (l.isNotEmpty) {
         followers.value = l;
+      
+      
       }
     }, (r) {
       Utils.showToast(

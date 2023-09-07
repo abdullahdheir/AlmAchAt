@@ -7,11 +7,13 @@ import 'package:alma_chat/screen/room/widgets/roshambo.dart';
 import 'package:get/get.dart';
 import 'package:alma_chat/Model/luck_num.dart';
 
+import '../../../../Model/user.dart';
+
 mixin RoomMixin {
-  sendPlayToJoinedMember() {
+  sendPlayToJoinedMember(User user) {
     try {
       final controller = Get.find<MusicLibraryController>();
-      controller.sendPlayForNewMember();
+      controller.sendPlayForNewMember(user);
     } catch (e) {
       // music controller not found
     }

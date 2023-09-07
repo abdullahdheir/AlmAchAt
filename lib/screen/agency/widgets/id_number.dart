@@ -4,7 +4,9 @@ import '../style.dart';
 
 class IdNumber extends StatelessWidget {
   final Color color;
-  const IdNumber({required this.color, super.key});
+    final String label;
+    final String labelen;
+  const IdNumber({required this.color,required this.label,required this.labelen, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,13 +15,13 @@ class IdNumber extends StatelessWidget {
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(style: agencyNumberText.copyWith(color: color), 'رقم الوكالة'),
+            Text(style: agencyNumberText.copyWith(color: color),label ),
             const SizedBox(
               height: 5,
             ),
             Text(
                 style: agencyNumberText.copyWith(color: color, fontSize: 10),
-                'ID NUMBER'),
+               labelen),
           ],
         ),
         VerticalDivider(

@@ -1,13 +1,15 @@
-import 'package:alma_chat/Service/Config/widgets.dart';
-import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
-import 'package:alma_chat/widgets/my_image.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../Model/user.dart';
+import '../Service/Config/widgets.dart';
 import '../Service/util.dart';
+import '../screen/home/screens/party/controller/party_controller.dart';
 import '../screen/user_profile/styles.dart';
 import 'package:intl/intl.dart' as intl;
+
+import 'my_image.dart';
 
 Widget getDiamonds(diamondsNumber) {
   return Container(
@@ -209,7 +211,7 @@ Widget getVipLevel({int? vipNumber, required User? user}) {
 Widget getOnlineCard(isOnline) {
   if (isOnline) {
     return Container(
-      width: Get.width / 5.8,
+      width: Get.width / 5.5,
       padding: const EdgeInsets.all(5),
       decoration: const BoxDecoration(
         image: DecorationImage(
@@ -239,18 +241,17 @@ Widget getOnlineCard(isOnline) {
 Widget getSpecsCard(spec) {
   return Container(
     // width: 70,
-    height: 20,
-    padding: const EdgeInsets.symmetric(horizontal: 10),
+    height: 25,
+    alignment: Alignment.center,
+    padding: const EdgeInsets.only(right: 10,left: 10,bottom: 5),
     decoration: const BoxDecoration(
       image: DecorationImage(
           fit: BoxFit.fill, image: AssetImage("assets/images/specs_back.png")),
     ),
-    child: Center(
-      child: Text(
-        '$spec',
-        style:
-            const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
-      ),
+    child: Text(
+      '$spec',
+      style:
+          const TextStyle(fontSize: 13, color: Colors.white),
     ),
   );
 }
@@ -281,78 +282,55 @@ Widget getCoinW(double count) {
 
 Widget followOptionButton({required int? roomId}) {
   PartyController controller = Get.find<PartyController>();
-  return SizedBox(
-    height: Get.height / 26,
-    width: Get.width / 13,
-    child: PopupMenuButton(
-        splashRadius: 0.2,
-        tooltip: 'follow options',
-        icon: const Icon(Icons.more_vert_outlined, color: Colors.white),
-        constraints: BoxConstraints(
-          maxWidth: Get.width / 2.5,
-          maxHeight: Get.height / 10,
+  return   controller.isFollowedRoom(roomId)
+      ?GestureDetector(
+      onTap: () {
+        Get.back();
+        controller.unFollowRoom(roomId);
+      },
+      child: Container(
+        width: 54,
+        height: 22,
+        decoration: ShapeDecoration(
+          color: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(11),
-          side: const BorderSide(
-            width: 0.5,
-            color: Colors.white,
+        child: Center(
+          child: Text(
+            'unfollow'.tr,
+            style: const TextStyle(fontSize: 9,color: Colors.red, fontFamily: 'Tajawal',
+              ),
+            textAlign: TextAlign.center,
+            maxLines: 1,
           ),
         ),
-        padding: const EdgeInsets.all(0),
-        elevation: 0.5,
-        offset: const Offset(0, 30),
-        color: Colors.white,
-        itemBuilder: (context) {
-          return [
-            controller.isFollowedRoom(roomId)
-                ? PopupMenuItem(
-                    onTap: () {
-                      Get.back();
-                      controller.unFollowRoom(roomId);
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Image.asset(
-                          height: Get.height / 32,
-                          width: Get.width / 16,
-                          'assets/homecats/un-follow-room.png',
-                        ),
-                        Flexible(
-                          child: Text(
-                            'unfollow'.tr,
-                            style: const TextStyle(fontSize: 14),
-                            textAlign: TextAlign.right,
-                            maxLines: 1,
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                : PopupMenuItem(
-                    onTap: () {
-                      Get.back();
-                      controller.followRoom(roomId);
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Image.asset(
-                          height: Get.height / 32,
-                          width: Get.width / 16,
-                          'assets/homecats/follow-room.png',
-                        ),
-                        Text(
-                          'follow room'.tr,
-                          style: const TextStyle(fontSize: 14),
-                          textAlign: TextAlign.right,
-                        ),
-                      ],
-                    )),
-          ];
-        }),
-  );
+      ),
+    )
+      :  GestureDetector(
+        onTap: () {
+          Get.back();
+          controller.followRoom(roomId);
+        },
+        child: Container(
+         
+          alignment: Alignment.center,
+          width: 54,
+          height: 24,
+          padding: EdgeInsets.only(bottom: 3),
+          decoration: ShapeDecoration(
+            color: Color(0xFF369427),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+          ),
+          child: Text(
+            
+            'follow room'.tr,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12,color: Colors.white, fontFamily: 'Tajawal',
+              fontWeight: FontWeight.w600,),
+           
+          ),
+        ));
+
 }
 
 Widget getRoomAvatars(numberOfMics, List<User>? list, int? count) {
@@ -362,7 +340,8 @@ Widget getRoomAvatars(numberOfMics, List<User>? list, int? count) {
   } else {
     idx = list?.length ?? 0;
   }
-  return Row(children: [
+  return Row(
+      children: [
     Text(
       '${count ?? 0}',
       style: const TextStyle(

@@ -1,10 +1,12 @@
-import 'package:alma_chat/Service/Config/widgets.dart';
-import 'package:alma_chat/screen/auth/register/controller/register_controller.dart';
-import 'package:alma_chat/widgets/drop_down.dart';
-import 'package:alma_chat/widgets/my_elevated_btn.dart';
-import 'package:alma_chat/widgets/my_text_field.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../../../../Service/Config/widgets.dart';
+import '../../../../widgets/drop_down.dart';
+import '../../../../widgets/my_elevated_btn.dart';
+import '../../../../widgets/my_text_field.dart';
+import '../controller/register_controller.dart';
 
 class Register extends GetView<RegisterController> {
   const Register({Key? key}) : super(key: key);
@@ -16,10 +18,7 @@ class Register extends GetView<RegisterController> {
         width: Get.width,
         height: Get.height,
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/login_bg.jpg'),
-            fit: BoxFit.fill,
-          ),
+         color: Color(0xFF310062)
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
@@ -34,24 +33,66 @@ class Register extends GetView<RegisterController> {
                 : SingleChildScrollView(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 20.0,
+                        horizontal:16,
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height / 6,
+                          Stack(
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Stack(
+                                    children: [
+                                      Container(
+                                        width: 290,
+                                        height: 280,
+                                        decoration: BoxDecoration(
+                                          image: DecorationImage(
+                                            image: AssetImage('assets/images/imageregister.gif'),
+                                            fit: BoxFit.cover,
+                                          ),
+                                          borderRadius: BorderRadius.only(
+                                            topRight: Radius.circular(213.50),
+                                            bottomLeft: Radius.circular(213.50),
+                                            bottomRight: Radius.circular(213.50),
+                                          ),
+                                        ),
+                                      ),
+                                      Container(
+                                        width: 290,
+                                        height: 280,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.only(
+                                            topRight: Radius.circular(213.50),
+                                            bottomLeft: Radius.circular(213.50),
+                                            bottomRight: Radius.circular(213.50),),
+                                          color: Color.fromRGBO(85, 7, 183, 0.6),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              Positioned(
+                                  right: 30,
+                                  top: 60,
+                                  child: Image.asset('assets/images/img_6.png',width: 150,height: 150,)),
+
+                            ],
                           ),
-                          Image.asset("assets/images/user_box.png"),
+
                           const SizedBox(
-                            height: 20,
+                            height: 10,
                           ),
-                          FittedBox(
+                       /*   FittedBox(
                             child: Text(
                               "register new host".tr,
                               style: text_style_page_title,
                             ),
-                          ),
+                          ),*/
                           const SizedBox(
                             height: 40,
                           ),
@@ -61,11 +102,16 @@ class Register extends GetView<RegisterController> {
                               Expanded(
                                 flex: 1,
                                 child: MyTextField(
+                                  textStyle: TextStyle(
+                                      color: Colors.white
+                                  ),
+                                  side: Colors.white,
                                   textInputAction: TextInputAction.next,
                                   textInputType: TextInputType.name,
                                   cont: controller.firstNameController,
                                   height: 60,
                                   hint: 'first name'.tr,
+                                  color: Colors.transparent,
                                 ),
                               ),
                               const SizedBox(
@@ -74,52 +120,17 @@ class Register extends GetView<RegisterController> {
                               Expanded(
                                 flex: 1,
                                 child: MyTextField(
+                                  textStyle: TextStyle(
+                                      color: Colors.white
+                                  ),
+                                  side: Colors.white,
                                   textInputAction: TextInputAction.next,
                                   textInputType: TextInputType.name,
                                   cont: controller.lastNameController,
                                   height: 60,
                                   hint: 'last name'.tr,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          GetBuilder(
-                              builder: ((RegisterController controller) =>
-                                  _countryDropDown())),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Expanded(
-                                flex: 3,
-                                child: MyTextField(
-                                  textInputAction: TextInputAction.next,
-                                  textInputType: TextInputType.phone,
-                                  cont: controller.phoneController,
-                                  height: 60,
-                                  hint: 'phone number'.tr,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 10,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: MyTextField(
-                                  textInputAction: TextInputAction.next,
-                                  textInputType: TextInputType.phone,
-                                  height: 60,
-                                  readOnly: true,
-                                  hint: controller.selectedCountry!.phoneCode !=
-                                          null
-                                      ? controller.selectedCountry!.phoneCode
-                                          .toString()
-                                      : '0',
+                                  color: Colors.transparent,
+
                                 ),
                               ),
                             ],
@@ -128,24 +139,125 @@ class Register extends GetView<RegisterController> {
                             height: 10,
                           ),
                           MyTextField(
+                            textStyle: TextStyle(
+                                color: Colors.white
+                            ),
+                            side: Colors.white,
                             isPassword: true,
                             textInputAction: TextInputAction.next,
                             textInputType: TextInputType.visiblePassword,
                             cont: controller.passwordController,
                             height: 60,
                             hint: 'password'.tr,
+                            color: Colors.transparent,
                           ),
                           const SizedBox(
                             height: 10,
                           ),
                           MyTextField(
+                            height: 52,
+                            textStyle: TextStyle(
+                                color: Colors.white
+                            ),
+                            side: Colors.white,
                             isPassword: true,
                             textInputAction: TextInputAction.next,
                             textInputType: TextInputType.visiblePassword,
                             cont: controller.confirmController,
-                            height: 60,
                             hint: 'confirm password'.tr,
+                            color: Colors.transparent,
                           ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Container(
+                            height: 52.44,
+                            decoration: ShapeDecoration(
+                              shape: RoundedRectangleBorder(
+                                side: BorderSide(width: 0.50, color: Color(0xFFD2B0FF)),
+                                borderRadius: BorderRadius.circular(11),
+                              ),
+                            ),
+                            child: GetBuilder(
+                                builder: ((RegisterController controller) =>
+                                    _countryDropDown())),
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'تاريخ الميلاد',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Color(0xFFD2B0FF),
+                                  fontSize: 12,
+                                  fontFamily: 'Cairo',
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 15,
+                              ),
+                              _widgetFillColor(77.0, "اليوم"),
+                              const SizedBox(
+                                width: 10,
+                              ),
+                              _widgetFillColor(109.0, "الشهر"),
+                              const SizedBox(
+                                width: 10,
+                              ),
+                              _widgetFillColor(79.0, "السنة")
+                            ],
+                          )
+                          ,const SizedBox(
+                            height: 10,
+                          ),
+
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                flex: 3,
+                                child: MyTextField(
+                                  textStyle: TextStyle(
+                                      color: Colors.white
+                                  ),
+                                  side: Colors.white,
+                                  textInputAction: TextInputAction.next,
+                                  textInputType: TextInputType.phone,
+                                  cont: controller.phoneController,
+                                  height: 60,
+                                  hint: 'phone number'.tr,
+                                  color: Colors.transparent,
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 10,
+                              ),
+                              Expanded(
+                                flex: 1,
+                                child:Container(
+                                  decoration: ShapeDecoration(
+                                    color: Color(0xFF7E46B6),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(7),
+                                    ),
+
+                                  ),
+                                  child: GetBuilder(
+                                    builder: ((RegisterController controller) => _countryDropDownP()),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+
                           const SizedBox(
                             height: 10,
                           ),
@@ -154,17 +266,40 @@ class Register extends GetView<RegisterController> {
                             id: controller.gender,
                             builder: ((RegisterController controller) => Row(
                                   children: [
+                                    Container(
+                                      width: 100,
+                                      height: 55,
+                                      decoration: ShapeDecoration(
+                                        shape: RoundedRectangleBorder(
+                                          side: BorderSide(width: 0.50, color: Color(0xFFD2B0FF)),
+                                          borderRadius: BorderRadius.circular(11),
+                                        ),
+                                      ),
+                                      child: Center(
+                                        child: Text(
+                                          'اختر الجنس',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 16,
+                                            fontFamily: 'Cairo',
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: 20,),
                                     Expanded(
                                       child: ElevatedButton(
                                         style: ElevatedButton.styleFrom(
                                           side: BorderSide(
                                             width: 2,
-                                            color: controller.gender == "female"
-                                                ? Colors.red
-                                                : Colors.white,
+                                            color: Color(0xFF7E46B6),
                                             style: BorderStyle.solid,
                                           ),
-                                          backgroundColor: Colors.white,
+                                          backgroundColor: controller.gender == "female"
+                                          ? Color(0xFF7E46B6)
+                                    : Colors.transparent,
                                           minimumSize: const Size(
                                             174,
                                             45,
@@ -189,7 +324,7 @@ class Register extends GetView<RegisterController> {
                                             Text(
                                               "female".tr,
                                               style: const TextStyle(
-                                                color: Colors.black,
+                                                color: Colors.white,
                                                 fontSize: 18,
                                                 fontWeight: FontWeight.normal,
                                               ),
@@ -214,12 +349,12 @@ class Register extends GetView<RegisterController> {
                                         style: ElevatedButton.styleFrom(
                                           side: BorderSide(
                                             width: 2,
-                                            color: controller.gender == "male"
-                                                ? Colors.blue
-                                                : Colors.white,
+                                            color:Color(0xFF7E46B6),
                                             style: BorderStyle.solid,
                                           ),
-                                          backgroundColor: Colors.white,
+                                          backgroundColor: controller.gender == "male"
+                                              ? Color(0xFF7E46B6)
+                                              : Colors.transparent,
                                           minimumSize: const Size(
                                             174,
                                             45,
@@ -244,7 +379,7 @@ class Register extends GetView<RegisterController> {
                                             Text(
                                               "male".tr,
                                               style: const TextStyle(
-                                                color: Colors.black,
+                                                color: Colors.white,
                                                 fontSize: 18,
                                                 fontWeight: FontWeight.normal,
                                               ),
@@ -306,13 +441,14 @@ class Register extends GetView<RegisterController> {
                                   ),
                                   controller.agreed
                                       ? MyElevatedButton(
+                                    color: Color(0xFFC9299C),
                                           height: 51,
                                           width: 240,
                                           onPressed: () {
                                             controller.signUp();
                                           },
                                           borderRadius:
-                                              BorderRadius.circular(15),
+                                              BorderRadius.circular(11),
                                           child: Text(
                                             'continue'.tr,
                                             style: btn_text_style,
@@ -347,8 +483,7 @@ class Register extends GetView<RegisterController> {
                   height: 25,
                   width: 25,
                   decoration: BoxDecoration(
-                      image:
-                          DecorationImage(image: NetworkImage(element.flag!))),
+                      image: DecorationImage(image: NetworkImage(element.flag!))),
                 ),
                 const SizedBox(
                   width: 5,
@@ -360,12 +495,127 @@ class Register extends GetView<RegisterController> {
             )))
         .toList();
     return DropDownList(
+      dropdownColor:  Color(0xFF7E46B6),
+      colorText: Colors.white,
+      color: Colors.transparent,
       items: items,
       onChanged: ((value) {
         controller.selectCountry(value);
       }),
       hint: 'country'.tr,
       value: controller.countryId.toString(),
+
+    );
+  }
+
+  Widget _widgetFillColor(width,text){
+    return Container(
+      width: width,
+      height: 43,
+      decoration: ShapeDecoration(
+        color: Color(0xFF7E46B6),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(7),
+        ),
+
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontFamily: 'Cairo',
+              fontWeight: FontWeight.w400,
+            ),),
+      PopupMenuButton<String>(
+        icon: Icon(
+          Icons.arrow_drop_down,
+          color: Colors.white,
+        ),
+        onSelected: (String value) {
+         //
+        },
+        itemBuilder: (BuildContext context) {
+          return <PopupMenuEntry<String>>[
+            PopupMenuItem<String>(
+              value: 'يناير',
+              child: Text('يناير'),
+            ),
+            PopupMenuItem<String>(
+              value: 'فبراير',
+              child: Text('فبراير'),
+            ),
+            PopupMenuItem<String>(
+              value: 'مارس',
+              child: Text('مارس'),
+            ),
+            PopupMenuItem<String>(
+              value: 'مارس',
+              child: Text('مارس'),
+            ),
+            PopupMenuItem<String>(
+              value: 'مارس',
+              child: Text('مارس'),
+            ),
+            PopupMenuItem<String>(
+              value: 'مارس',
+              child: Text('مارس'),
+            ),
+          ];
+        },)
+        ],
+      ),
+    );
+  }
+  _countryDropDownP() {
+    List<DropdownMenuItem<String>> items = controller.countries
+        .map(
+          (element) => DropdownMenuItem(
+        value: element!.id!.toString(),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              height: 20,
+              width: 20,
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: NetworkImage(element.flag!),
+                ),
+              ),
+            ),
+            const SizedBox(
+              width: 2,
+            ),
+            Text(
+              element.phoneCode.toString(),
+              textScaleFactor: 0.8,
+            ),
+          ],
+        ),
+      ),
+    )
+        .toList();
+    return Center(
+      child: items.isNotEmpty
+          ? DropdownButton(
+        dropdownColor: Color(0xFF7E46B6),
+        style: TextStyle(color: Colors.white),
+        underline: SizedBox(),
+        items: items,
+        onChanged: ((value) {
+          controller.selectCountry(value);
+        }),
+        menuMaxHeight: 225,
+        hint:Text( 'country'.tr),
+        value: controller.countryId.toString(),
+      )
+          : const SizedBox(),
     );
   }
 }
+

@@ -33,6 +33,7 @@ class MyImage extends StatelessWidget {
       return CachedNetworkImage(
         height: height,
         width: width,
+        
         fit: fit,
         color: color,
         errorWidget: (context, url, error) {

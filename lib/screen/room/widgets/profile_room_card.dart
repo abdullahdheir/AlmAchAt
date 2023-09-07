@@ -1,20 +1,21 @@
-import 'package:alma_chat/Service/Router/routes.dart';
-import 'package:alma_chat/app_controller.dart';
-import 'package:alma_chat/screen/host_management/widgets/guest_activity_details.dart';
-import 'package:alma_chat/screen/room/controller/gifts_room_controller.dart';
+
 import 'package:alma_chat/screen/room/widgets/user_badges.dart';
-import 'package:alma_chat/widgets/image_preview.dart';
-import 'package:alma_chat/widgets/my_image.dart';
-import 'package:alma_chat/widgets/profile_image_with_gif_fram.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart' as intl;
 
 import '../../../Model/user.dart';
 import '../../../Service/Debug/print.dart';
+import '../../../Service/Router/routes.dart';
 import '../../../Service/util.dart';
+import '../../../app_controller.dart';
+import '../../../widgets/image_preview.dart';
+import '../../../widgets/my_image.dart';
+import '../../../widgets/profile_image_with_gif_fram.dart';
 import '../../private_messages/outer/controller/chats_controller.dart';
+import '../controller/gifts_room_controller.dart';
 import '../controller/room_user_operations.dart';
+import 'custom_dialog.dart';
 import 'gifts_bottom_sheet.dart';
 
 //^ show bootomsheet when tap on message chat
@@ -288,15 +289,65 @@ class ProfileRoomCard extends GetView<RoomUserOperationsController> {
             child: SizedBox(
               child: Column(
                 children: [
-                  Image.asset(
-                    'assets/homecats/send-gift.png',
-                    width: MediaQuery.of(context).size.width / 8,
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: ShapeDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment(0.00, -1.00),
+                        end: Alignment(0, 1),
+                        colors: [Color(0xFFE6E6E6), Color(0xFFCFCFCF)],
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(300),
+                      ),
+                    ),
+                    child: Center(
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: ShapeDecoration(
+                          gradient: const LinearGradient(
+                            begin: Alignment(0.00, -1.00),
+                            end: Alignment(0, 1),
+                            colors: [Color(0xFFA312D7), Color(0xFFDD33B8)],
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                        ),
+                        child:   Center(
+                          child: Container(
+                            width: 30,
+                            height: 30,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              image: DecorationImage(
+                                image: AssetImage(  'assets/images/gift_image.png',),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                  Text(
-                    'gift send'.tr,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Colors.white, fontSize: 9),
-                  ),
+                  Container(
+                    width: 70,
+                    height: 40,
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage('assets/images/img_11.png'),
+                        fit: BoxFit.fill,
+                      )),
+                    child: Center(
+                      child: Text(
+                        'gift send'.tr,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: Colors.white, fontSize: 9),
+                      ),
+                    ),)
+
                 ],
               ),
             ),
@@ -321,16 +372,65 @@ class ProfileRoomCard extends GetView<RoomUserOperationsController> {
                             child: SizedBox(
                               child: Column(
                                 children: [
-                                  Image.asset(
-                                    'assets/homecats/kick-mic-room.png',
-                                    width:
-                                        MediaQuery.of(context).size.width / 8,
+                                  Container(
+                                    width: 50,
+                                    height: 50,
+                                    decoration: ShapeDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment(0.00, -1.00),
+                                        end: Alignment(0, 1),
+                                        colors: [Color(0xFFE6E6E6), Color(0xFFCFCFCF)],
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(300),
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Container(
+                                        width: 40,
+                                        height: 40,
+                                        decoration: ShapeDecoration(
+                                          gradient: const LinearGradient(
+                                            begin: Alignment(0.00, -1.00),
+                                            end: Alignment(0, 1),
+                                            colors: [Color(0xFFA312D7), Color(0xFFDD33B8)],
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(100),
+                                          ),
+                                        ),
+                                        child:   Center(
+                                          child: Container(
+                                            width: 30,
+                                            height: 30,
+                                            decoration: const BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              image: DecorationImage(
+                                                image: AssetImage( 'assets/homecats/mickik.gif',),
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  Text(
-                                    'kick from mic'.tr,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                        color: Colors.white, fontSize: 9),
+                                  Container(
+                                    width: 70,
+                                    height: 40,
+                                    decoration: const BoxDecoration(
+                                        image: DecorationImage(
+                                          image: AssetImage('assets/images/img_11.png'),
+                                          fit: BoxFit.fill,
+                                        )),
+                                    child: Center(
+                                      child: Text(
+                                        'kick from mic'.tr,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                            color: Colors.white, fontSize: 9),
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -341,28 +441,80 @@ class ProfileRoomCard extends GetView<RoomUserOperationsController> {
                   controller.canShowButtons(role: 'all')
                       ? InkWell(
                           onTap: () {
-                            log('block user button');
+                          Get.dialog( InfoDialog(text: "هل انت متأكد من حظر المستخدم",makeButtons: true,onPressed: (){
+                             log('block user button');
                             controller.appController.blockOrKickUser(
                                 userUid: (member.uID)!,
                                 type: 'block',
                                 roomUid: (controller
                                     .roomController.room.value?.uID)!);
                             Get.back();
+                             Get.back();
+                           },));
                           },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                             child: SizedBox(
                               child: Column(
                                 children: [
-                                  Image.asset(
-                                    'assets/homecats/block-user-room.png',
-                                    width:
-                                        MediaQuery.of(context).size.width / 8,
+                                  Container(
+                                    width: 50,
+                                    height: 50,
+                                    decoration: ShapeDecoration(
+                                      gradient: const LinearGradient(
+                                        begin: Alignment(0.00, -1.00),
+                                        end: Alignment(0, 1),
+                                        colors: [Color(0xFFE6E6E6), Color(0xFFCFCFCF)],
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(300),
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Container(
+                                        width: 40,
+                                        height: 40,
+                                        decoration: ShapeDecoration(
+                                          gradient: const LinearGradient(
+                                            begin: Alignment(0.00, -1.00),
+                                            end: Alignment(0, 1),
+                                            colors: [Color(0xFFA312D7), Color(0xFFDD33B8)],
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(100),
+                                          ),
+                                        ),
+                                        child:   Center(
+                                          child: Container(
+                                            width: 30,
+                                            height: 30,
+                                            decoration: const BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              image: DecorationImage(
+                                                image: AssetImage( 'assets/homecats/block4.gif',),
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  Text(
-                                    'block user'.tr,
-                                    style: const TextStyle(
-                                        color: Colors.white, fontSize: 9),
+                                  Container(
+                                    width: 70,
+                                    height: 40,
+                                    decoration: const BoxDecoration(
+                                        image: DecorationImage(
+                                          image: AssetImage('assets/images/img_11.png'),
+                                          fit: BoxFit.fill,
+                                        )),
+                                    child: Center(
+                                      child: Text(
+                                        'block user'.tr,
+                                        style: const TextStyle(
+                                            color: Colors.white, fontSize: 9),
+                                      ),
+                                    ),
                                   )
                                 ],
                               ),
@@ -387,17 +539,66 @@ class ProfileRoomCard extends GetView<RoomUserOperationsController> {
                             child: SizedBox(
                               child: Column(
                                 children: [
-                                  Image.asset(
-                                    'assets/homecats/make-admin-room.png',
-                                    width:
-                                        MediaQuery.of(context).size.width / 8,
+                                  Container(
+                                    width: 50,
+                                    height: 50,
+                                    decoration: ShapeDecoration(
+                                      gradient: const LinearGradient(
+                                        begin: Alignment(0.00, -1.00),
+                                        end: Alignment(0, 1),
+                                        colors: [Color(0xFFE6E6E6), Color(0xFFCFCFCF)],
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(300),
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Container(
+                                        width: 40,
+                                        height: 40,
+                                        decoration: ShapeDecoration(
+                                          gradient: const LinearGradient(
+                                            begin: Alignment(0.00, -1.00),
+                                            end: Alignment(0, 1),
+                                            colors: [Color(0xFFA312D7), Color(0xFFDD33B8)],
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(100),
+                                          ),
+                                        ),
+                                        child:   Center(
+                                          child: Container(
+                                            width: 30,
+                                            height: 30,
+                                            decoration: const BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              image: DecorationImage(
+                                                image: AssetImage( 'assets/homecats/Super.gif',),
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  Text(
-                                    member.role == null
-                                        ? 'promote admin'.tr
-                                        : 'revoke admin'.tr,
-                                    style: const TextStyle(
-                                        color: Colors.white, fontSize: 9),
+                                  Container(
+                                    width: 70,
+                                    height: 40,
+                                    decoration: const BoxDecoration(
+                                        image: DecorationImage(
+                                          image: AssetImage('assets/images/img_11.png'),
+                                          fit: BoxFit.fill,
+                                        )),
+                                    child: Center(
+                                      child: Text(
+                                        member.role == null
+                                            ? 'promote admin'.tr
+                                            : 'revoke admin'.tr,
+                                        style: const TextStyle(
+                                            color: Colors.white, fontSize: 9),
+                                      ),
+                                    ),
                                   )
                                 ],
                               ),
@@ -418,14 +619,64 @@ class ProfileRoomCard extends GetView<RoomUserOperationsController> {
                       child: SizedBox(
                         child: Column(
                           children: [
-                            Image.asset(
-                              'assets/images/mention.png',
-                              width: MediaQuery.of(context).size.width / 8,
+                            Container(
+                              width: 50,
+                              height: 50,
+                              decoration: ShapeDecoration(
+                                gradient: const LinearGradient(
+                                  begin: Alignment(0.00, -1.00),
+                                  end: Alignment(0, 1),
+                                  colors: [Color(0xFFE6E6E6), Color(0xFFCFCFCF)],
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(300),
+                                ),
+                              ),
+                              child: Center(
+                                child: Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: ShapeDecoration(
+                                    gradient: const LinearGradient(
+                                      begin: Alignment(0.00, -1.00),
+                                      end: Alignment(0, 1),
+                                      colors: [Color(0xFFA312D7), Color(0xFFDD33B8)],
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(100),
+                                    ),
+                                  ),
+                                  child:   Center(
+                                    child: Container(
+                                      width: 30,
+                                      height: 30,
+                                      decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        image: DecorationImage(
+                                          image: AssetImage( 'assets/homecats/shere.gif',),
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
-                            Text(
-                              'mention'.tr,
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 9),
+                            Container(
+                              width: 70,
+                              height: 40,
+                              decoration: const BoxDecoration(
+                                  image: DecorationImage(
+                                    image: AssetImage('assets/images/img_11.png'),
+                                    fit: BoxFit.fill,
+                                  )),
+                              child: Center(
+                                child: Text(
+                                  'mention'.tr,
+                                  style: const TextStyle(
+                                      color: Colors.white, fontSize: 9),
+                                ),
+                              ),
                             )
                           ],
                         ),

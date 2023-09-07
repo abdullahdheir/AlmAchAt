@@ -1,4 +1,6 @@
 import 'package:alma_chat/Model/agency.dart';
+import 'package:alma_chat/Model/request.dart';
+import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/screen/agency/controller/agency_controller.dart';
 import 'package:alma_chat/screen/agency/screens/agency_details.dart';
@@ -55,31 +57,83 @@ class AgencyScreen extends GetView<AgencyController> {
                     ),
                   ),
                   _bestAgencies(),
-                  Container(
-                    margin: const EdgeInsets.all(15),
-                    height: Utils.iphoneSize(50, height: false),
-                    width: MediaQuery.of(Get.context!).size.width,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(11),
-                      gradient: reqJoinAgencyContainerBG,
-                    ),
-                    child: Center(
-                      child:
-                          Text(style: joinAgencyTextArabic, 'join requests'.tr),
-                    ),
+                  SizedBox(height: 60,),
+                  Row(
+                    children: [
+                      InkWell(
+                          onTap: () {
+                          Get.toNamed( AppRoute.joinRequsts);
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.all(15),
+                          height: Utils.iphoneSize(50, height: false),
+                          width: MediaQuery.of(Get.context!).size.width / 2.5,
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color.fromARGB(255, 50, 50, 50).withOpacity(0.5),
+                                spreadRadius: 3,
+                                blurRadius: 7,
+                                offset: Offset(0, 7), // changes position of
+                              )
+                            ],
+                            borderRadius: BorderRadius.circular(11),
+                            gradient: reqJoinAgencyContainerBG,
+                          ),
+                          child: Center(
+                            child: Text(
+                                style:
+                                    TextStyle(color: Colors.white, fontSize: 14),
+                                'join requests'.tr),
+                          ),
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          Get.toNamed( AppRoute.joinInvites);
+                        },
+                        child: Container(
+                          
+                          margin: const EdgeInsets.all(15),
+                          height: Utils.iphoneSize(50, height: false),
+                          width: MediaQuery.of(Get.context!).size.width / 2.5,
+                          decoration: BoxDecoration(
+                              boxShadow: [
+                              BoxShadow(
+                                color: const Color.fromARGB(255, 50, 50, 50).withOpacity(0.5),
+                                spreadRadius: 3,
+                                blurRadius: 7,
+                                offset: Offset(0, 7), // changes position of
+                              )
+                            ],
+                            borderRadius: BorderRadius.circular(11),
+                            gradient: reqJoinAgencyContainerBG,
+                          ),
+                          child: Center(
+                            child: Text(
+                                style:
+                                    TextStyle(color: Colors.white, fontSize: 14),
+                                'join invite'.tr),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(
-                    // height: Get.height/3,
-                    child: ListView.builder(
-                      controller: ScrollController(),
-                      shrinkWrap: true,
-                      itemCount: controller.myInvitesFromAdmin.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return _requestJoinContainer(
-                            invite: controller.myInvitesFromAdmin[index]);
-                      },
-                    ),
-                  ),
+
+                  // Obx(() {
+                  //   return  SizedBox(
+                  //     height: Get.height/3,
+                  //     child: ListView.builder(
+                  //       controller: ScrollController(),
+                  //       shrinkWrap: true,
+                  //       itemCount: controller.meRequests.length,
+                  //       itemBuilder: (BuildContext context, int index) {
+                  //         return _requestJoinContainer(
+                  //             request: controller.meRequests[index]);
+                  //       },
+                  //     ),
+                  //   );
+                  // }),
 
                   // _requestJoinContainer(),
                   // _requestJoinContainer(),
@@ -89,189 +143,7 @@ class AgencyScreen extends GetView<AgencyController> {
           ));
   }
 
-  _requestJoinContainer({required Invite? invite}) {
-    return Container(
-      height: Utils.iphoneSize(410, height: true),
-      margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(19),
-        color: const Color.fromRGBO(239, 239, 239, 1),
-      ),
-      child: Obx(
-        () => Column(
-          children: [
-            Container(
-              height: Utils.iphoneSize(170, height: true),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                image: DecorationImage(
-                    fit: BoxFit.cover,
-                    image: MyImage(
-                      path: invite?.agency?.background,
-                      defaultPath: 'assets/homecats/join-req-agency.png',
-                    ).myImageProvider()),
-              ),
-            ),
-            // _itemJoinRequest(),
-            Container(
-              height: Utils.iphoneSize(65, height: true),
-              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-              decoration: BoxDecoration(
-                color: const Color.fromRGBO(245, 245, 245, 1),
-                borderRadius: BorderRadius.circular(11),
-                border: Border.all(
-                    width: 1, color: const Color.fromRGBO(227, 227, 227, 1)),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Container(
-                    height: Utils.iphoneSize(51, height: true),
-                    width: Utils.iphoneSize(300, height: false),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: Colors.white,
-                      boxShadow: const [
-                        BoxShadow(
-                          offset: Offset(-1, 1),
-                          blurRadius: 5,
-                          color: Color.fromRGBO(0, 0, 0, 0.29),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        const SizedBox(
-                          width: 5,
-                        ),
-
-                        // _idNumber(),
-                        IdNumber(
-                          color: green,
-                        ),
-                        Expanded(
-                          child: SizedBox(
-                            height: Utils.iphoneSize(51, height: true),
-                            child: Center(
-                              child: Text(
-                                textAlign: TextAlign.start,
-                                style: numberReqJoin,
-                                '${invite?.agency?.uid}',
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(style: idJoinText, 'ID'),
-                      Text(
-                          style: idJoinText.copyWith(
-                              fontSize: 7, fontWeight: FontWeight.w400),
-                          'NUMBER'),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Checkbox(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5),
-                    side: const BorderSide(
-                      width: 2,
-                      color: Color.fromRGBO(199, 199, 199, 1),
-                    ),
-                  ),
-                  value: controller.agreedJoin[invite?.agency?.uid],
-                  onChanged: (_) {
-                    controller.agreedJoin[(invite?.agency?.uid)!] =
-                        !(controller.agreedJoin[(invite?.agency?.uid)!])!;
-                  },
-                ),
-                Flexible(
-                  child: FittedBox(
-                    child: Text(
-                        style: numberReqJoin.copyWith(
-                          fontSize: 15,
-                        ),
-                        'i am sure I want to announce the agency'.tr),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                MyElevatedButton(
-                    onPressed: () {
-                      //TODO add chat with owner of agency
-                      ChatsController chatCont = Get.find<ChatsController>();
-                      chatCont.openOuterChatButton(
-                          receiver: invite?.agency?.owner!);
-                    },
-                    height: Utils.iphoneSize(41, height: false),
-                    width: Utils.iphoneSize(170, height: false),
-                    borderRadius: BorderRadius.circular(11),
-                    gradient: reqButtonRightBG,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(size: 20, Icons.message),
-                        const SizedBox(
-                          width: 5,
-                        ),
-                        Flexible(
-                            child: FittedBox(
-                                child: Text(
-                                    style: buttonText, 'message request'.tr))),
-                      ],
-                    )),
-                MyElevatedButton(
-                  onPressed: () {
-                    controller.validateInviteUser(
-                        agencyUid: (invite?.agency?.uid)!);
-                  },
-                  height: Utils.iphoneSize(41, height: false),
-                  width: Utils.iphoneSize(170, height: false),
-                  borderRadius: BorderRadius.circular(11),
-                  gradient: reqButtonLeftBG,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Image(
-                        color: Colors.white,
-                        fit: BoxFit.fill,
-                        height: 20,
-                        width: 20,
-                        image: AssetImage('assets/homecats/follow-room.png'),
-                      ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      Flexible(
-                          child: FittedBox(
-                              child: Text(style: buttonText, 'join now'.tr))),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+ 
 
   _bestAgencies() {
     List<Agency?> agencies = controller.allAgencies;

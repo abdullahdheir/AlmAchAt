@@ -21,6 +21,7 @@ class GiftsBottomSheet extends GetView<GiftsRoomController> {
 
   @override
   Widget build(BuildContext context) {
+    controller.updateUser();
     return Obx(
       () => controller.isLoading.value
           ? const Center(
@@ -342,11 +343,12 @@ class GiftsBottomSheet extends GetView<GiftsRoomController> {
                     child: Column(
                       children: [
                         ProfileImageWithGifFrame(
-                          width: 20,
-                          height: 20,
+                          width: 45,
+                          height: 45,
                           user: roomChatCont.onMicUsers[index],
                           ifEdited: false,
                         ),
+                       
                       ],
                     ),
                   ),

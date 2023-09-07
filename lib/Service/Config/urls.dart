@@ -3,7 +3,7 @@
 import 'package:alma_chat/Service/Config/server.dart';
 
 const String server_url = 'http://199.192.16.129:8080';
-const String livekit_server = 'http://199.192.16.129:7880';
+const String livekit_server=  'http://199.192.16.129:7880';//"http://livekit.socket.alma-chat.com/"
 
 const String API_URL = isDebug
     ? 'https://test.alma-chat.com/api'
@@ -22,7 +22,7 @@ const String signupApi = '$API_URL/register';
 
 const String roomsApi = '$API_URL/rooms?type=live';
 
-const String requestmicApi = 'https://back.alma-chat.com/api/room-mic-requests';
+const String requestmicApi = '$API_URL/room-mic-requests';
 
 const String logoutApi = '$API_URL/logout';
 
@@ -82,12 +82,15 @@ const String unActiveProductFromBagApi = '$API_URL/product/unactive';
 
 const String getListOfAgenciesApi = '$API_URL/agencies';
 
+const String getHostparticipation = '$API_URL/host-participation';
 const String getAgencyDetails = '$API_URL/agency-host';
 
 const String getSearchAgency = '$API_URL/agencies/search';
 
 const String getMyInvitesApi = '$API_URL/agencies/invites/me';
-
+const String getSubscriptionApi = '$API_URL/room-lock-subscriptions';
+const String subscriptionApi = '$API_URL/room-lock-subscribe';
+const String getMyRequestsApi = '$API_URL/agencies/requests/me';
 const String sendInviteToUserApi = '$API_URL/agencies/invites/';
 
 const String sendRequestToAgencyApi = '$API_URL/agencies/requests/';

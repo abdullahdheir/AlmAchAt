@@ -54,6 +54,7 @@ class SecurityController extends GetxController {
         hashConverter.fromSha256toBase64(sh256AppKey);
 
     final config = TalsecConfig(
+      
       /// For Android
       androidConfig: AndroidConfig(
         packageName: 'com.alma.alma_chat',

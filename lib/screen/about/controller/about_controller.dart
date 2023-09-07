@@ -12,26 +12,30 @@ class AboutController extends GetxController {
   RxBool isLoading = RxBool(true);
   List<About?> aboutList = [];
   About? about;
-  getAbout() async {
-    Utils.openLoadingDialog();
-    final result = await authRepository.getAbout();
-    log(result);
-    result.fold((l) {
-      Get.back();
-      Utils.openSnackBar(title: 'all about'.tr);
-    }, (r) {
-      Get.back();
-      Utils.openSnackBar(title: 'error getting about'.tr, message: r.message!);
-    });
-  }
+  // getAbout() async {
+  //   Utils.openLoadingDialog();
+  //   final result = await authRepository.getAbout();
+  //   log(result);
+  //   result.fold((l) {
+  //     Get.back();
+  //     Utils.openSnackBar(title: 'all about'.tr);
+  //   }, (r) {
+  //     Get.back();
+  //     Utils.openSnackBar(title: 'error getting about'.tr, message: r.message!);
+  //   });
+  // }
 
   _getSetting() async {
     isLoading.value = true;
     final data = await authRepository.getAbout();
+ 
     data.fold((l) {
+     
       aboutList = l;
       _getAbout();
-    }, (r) => null);
+    }, (r) {
+   
+    });
     isLoading.value = false;
   }
 
@@ -41,6 +45,7 @@ class AboutController extends GetxController {
 
   @override
   void onInit() {
+    print("object");
     _getSetting();
     super.onInit();
   }

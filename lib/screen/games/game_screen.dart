@@ -2,7 +2,7 @@ import 'package:alma_chat/app_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../game/screens/gameScreen.dart';
+import '../boom_game/screens/gameScreen.dart';
 
 class GamesScreen extends StatelessWidget {
   GamesScreen({super.key});

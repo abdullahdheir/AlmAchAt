@@ -1,6 +1,7 @@
 import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
+import 'package:alma_chat/screen/room/widgets/room_settings_dialog.dart';
 import 'package:alma_chat/screen/room/widgets/share_room.dart';
 import 'package:alma_chat/screen/room/widgets/show_members.dart';
 import 'package:alma_chat/widgets/my_image.dart';
@@ -191,7 +192,8 @@ class RoomAppBar extends StatelessWidget {
                 controller.appController.user?.id,
             child: _iconButton(
                 onPressed: () {
-                  Get.toNamed(AppRoute.ROOM_SETTINGS);
+                  Get.dialog(RoomSettingsDialog());
+                  // Get.toNamed(AppRoute.ROOM_SETTINGS);
                 },
                 icon: FontAwesomeIcons.gear),
           ),

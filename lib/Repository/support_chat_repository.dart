@@ -11,13 +11,19 @@ class SupportChatRepository {
       {int? page = 1}) async {
     try {
       final result = await source.messages(page: page);
+      
       List<SupportChatMessage> list = [];
-      for (final item in result['data']['data']) {
+  if( result["data"].isNotEmpty){
+    // print((result["data"] as List).isNotEmpty);
+ for (final item in result['data']['data']) {
         SupportChatMessage message = SupportChatMessage.fromJson(item);
         list.add(message);
       }
+  }
+     
       return Left(list);
     } catch (e, stacktrace) {
+      print(e.toString());
       return Right(ExceptionHandler.handle(e, stacktrace));
     }
   }

@@ -8,6 +8,8 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
+import '../../../../../widgets/management_room.dart';
+
 class Party extends GetView<PartyController> {
   const Party({Key? key}) : super(key: key);
 
@@ -17,9 +19,7 @@ class Party extends GetView<PartyController> {
       () => SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(
-              height: 30,
-            ),
+           
             //const RoomTypeWidget(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -59,28 +59,11 @@ class Party extends GetView<PartyController> {
                             : Container(
                                 margin: const EdgeInsets.only(bottom: 60),
                                 child: SingleChildScrollView(
-                                  child: Column(
-                                    children: [
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
-                                      if (controller.adminRoomIndex.value !=
-                                          -1 ) ...[
-                                        PartyGridCard(
-                                          idx: controller.adminRoomIndex.value,
-                                          isAdminRoom: true,
-                                        ),
-                                        const SizedBox(
-                                          height: 20,
-                                        ),
-                                      ],
-                                      StaggeredGrid.count(
-                                        crossAxisCount: 2,
-                                        crossAxisSpacing: 4,
-                                        mainAxisSpacing: 4,
-                                        children: _getItems(),
-                                      ),
-                                    ],
+                                  child: StaggeredGrid.count(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 4,
+                                    mainAxisSpacing: 4,
+                                    children: _getItems(),
                                   ),
                                 ),
                               ),

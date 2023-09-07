@@ -98,19 +98,22 @@ class FriendsDetails extends GetView<ProfileController> {
     } else {
       list = listUser;
     }
+    print(list);
     return ListView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       padding: EdgeInsets.zero,
       itemCount: list.length,
       itemBuilder: (BuildContext context, index) {
+     
         return _friendInListDetails(list, index);
       },
     );
   }
 
   _friendInListDetails(List<User?> userList, int idx) {
-    return Container(
+    print(userList[idx]);
+    return userList[idx]!=null? Container(
       margin: const EdgeInsets.symmetric(vertical: 7),
       height: Get.height / 10,
       width: Get.width,
@@ -148,7 +151,7 @@ class FriendsDetails extends GetView<ProfileController> {
                         scale: 0.8,
                         child: ProfileImageWithGifFrame(
                           ifEdited: false,
-                          user: userList[idx]!,
+                          user: userList[idx],
                         ),
                       ),
                       // child: const ProfileImageWithGifFrame(),
@@ -222,7 +225,7 @@ class FriendsDetails extends GetView<ProfileController> {
           ],
         ),
       ),
-    );
+    ):SizedBox();
   }
 
   _followButton(int? id) {

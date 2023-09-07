@@ -1,9 +1,11 @@
 import 'package:alma_chat/Model/store_product.dart';
 import 'package:alma_chat/Repository/store_repository.dart';
 import 'package:alma_chat/app_controller.dart';
+import '../../../Model/notification.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../Repository/user_repository.dart';
 import '../../../Service/util.dart';
 import '../../user_profile/profile/controller/profile_controller.dart';
 import '../widgets/congrats_buy.dart';
@@ -108,7 +110,14 @@ class StoreController extends GetxController {
       ProfileController profileController = Get.find<ProfileController>();
       profileController.getUserById(userId: (appController.user?.id)!);
       appController.updateUser(newUser: profileController.user.value);
+    
+          final result = await UserRepository().sendNotification({
+            "message" :"تم شراء المنتج بنجاح",
+             "isRead":false,
+             "userId":appController.user!.id,
+           
 
+          });
       Get.back();
       // Utils.openSnackBar(title: 'success'.tr);
       Get.dialog(CongratsBuy(

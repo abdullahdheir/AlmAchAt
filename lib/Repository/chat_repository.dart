@@ -16,11 +16,15 @@ class ChatRepository extends BaseRepository {
   ChatRepository({this.source});
   Future<Either<List<OuterPrivateChat?>, Failure>> getOuterPrivateChatPaginate(
       {int? pageIdx}) async {
+         print("response");
     Failure failure = Failure();
     final Response? response;
+
     if (pageIdx != null) {
+      
       response = await ApiRequest.get('$getPrivateChatApi?page=$pageIdx',
           withAuth: true);
+      print(response);
     } else {
       response = await ApiRequest.get(getPrivateChatApi, withAuth: true);
     }

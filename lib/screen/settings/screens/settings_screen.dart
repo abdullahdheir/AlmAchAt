@@ -158,59 +158,59 @@ class SettingsScreen extends GetView<SettingsController> {
                       ),
                     ),
                   ),
-                  InkWell(
-                    onTap: () {
-                      showDialog(
-                          context: context,
-                          builder: (context) {
-                            return AlertDialog(
-                              title: Text(
-                                'delete account warning'.tr,
-                              ),
-                              content: Text(
-                                'are you sure you want to delete this account?'
-                                    .tr,
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () {
-                                    Get.back();
-                                  },
-                                  child: Text(
-                                    'No'.tr,
-                                    style: const TextStyle(
-                                      color: Colors.black38,
-                                    ),
-                                  ),
-                                ),
-                                TextButton(
-                                  onPressed: () {
-                                    controller.deleteAccount();
-                                  },
-                                  child: Text(
-                                    'Yes'.tr,
-                                    style: const TextStyle(
-                                      color: Colors.red,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            );
-                          });
-                    },
-                    child: ContainerWidget(
-                      _getAccount(
-                        'assets/images/trash_bin.png',
-                        'delete account'.tr,
-                        const Color.fromRGBO(
-                          234,
-                          0,
-                          0,
-                          1,
-                        ),
-                      ),
-                    ),
-                  ),
+                  // InkWell(
+                  //   onTap: () {
+                  //     showDialog(
+                  //         context: context,
+                  //         builder: (context) {
+                  //           return AlertDialog(
+                  //             title: Text(
+                  //               'delete account warning'.tr,
+                  //             ),
+                  //             content: Text(
+                  //               'are you sure you want to delete this account?'
+                  //                   .tr,
+                  //             ),
+                  //             actions: [
+                  //               TextButton(
+                  //                 onPressed: () {
+                  //                   Get.back();
+                  //                 },
+                  //                 child: Text(
+                  //                   'No'.tr,
+                  //                   style: const TextStyle(
+                  //                     color: Colors.black38,
+                  //                   ),
+                  //                 ),
+                  //               ),
+                  //               TextButton(
+                  //                 onPressed: () {
+                  //                   controller.deleteAccount();
+                  //                 },
+                  //                 child: Text(
+                  //                   'Yes'.tr,
+                  //                   style: const TextStyle(
+                  //                     color: Colors.red,
+                  //                   ),
+                  //                 ),
+                  //               ),
+                  //             ],
+                  //           );
+                  //         });
+                  //   },
+                  //   child: ContainerWidget(
+                  //     _getAccount(
+                  //       'assets/images/trash_bin.png',
+                  //       'delete account'.tr,
+                  //       const Color.fromRGBO(
+                  //         234,
+                  //         0,
+                  //         0,
+                  //         1,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),

@@ -219,7 +219,7 @@ class RoomDetalis extends GetView<RoomChatController> {
                 userListCont.loadingBlocked.value = true;
                 userListCont.getBlockedUsers();
 
-                Get.to(() => const RoomBlackListScreen());
+                Get.to(() =>  RoomBlackListScreen());
               },
             )
         ],

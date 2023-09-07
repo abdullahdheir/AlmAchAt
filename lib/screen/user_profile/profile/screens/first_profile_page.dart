@@ -4,7 +4,6 @@ import 'package:alma_chat/screen/user_profile/profile/controller/profile_control
 import 'package:alma_chat/screen/user_profile/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../../widgets/my_elevated_btn.dart';
 
 class FirstProfilePage extends GetView<ProfileController> {
@@ -12,6 +11,7 @@ class FirstProfilePage extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    controller.getAgencyDetails();
     return Obx(
       () => Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -68,31 +68,37 @@ class FirstProfilePage extends GetView<ProfileController> {
                 const SizedBox(
                   height: 10,
                 ),
+
+                SizedBox(height: 20,),
                 Row(
                   mainAxisAlignment: controller.user.value.isChargeAgent == 0
                       ? MainAxisAlignment.start
                       : MainAxisAlignment.spaceAround,
                   children: [
                     controller.user.value.isChargeAgent == 0
-                        ? const SizedBox()
-                        : _buttons(
-                            'charge system'.tr,
-                            FontAwesomeIcons.dollarSign,
-                            Get.height / 14,
-                            Get.width / 2.2,
-                            chargeSystemButton, () {
-                            Get.toNamed(AppRoute.CHARGE_SYSTEM);
-                          }),
+                    ? const SizedBox()
+                        :_buttons(
+                      'charge system'.tr,
+                      "assets/images/charge1.gif",
+                      Get.height / 15,
+                      Get.width / 2.5,
+                          [Color(0xFFFFC700), Color(0xffF1972D)],
+                      chargeSystemButton, () {
+                      Get.toNamed(AppRoute.CHARGE_SYSTEM);
+                      }),
+
                     Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal:
                             controller.user.value.isChargeAgent == 0 ? 12 : 0,
                       ),
-                      child: _buttons(
+                      child:
+                      _buttons(
                           'levels'.tr,
-                          FontAwesomeIcons.house,
-                          Get.height / 14,
-                          Get.width / 2.2,
+                          "assets/images/level.gif",
+                          Get.height / 15,
+                          Get.width / (controller.user.value.isChargeAgent== 0 ? 1.12 : 2.5),
+                            [Color(0xFF3F93E0), Color(0xff4BCDDF)],
                           levelSystemButton, () {
                         Get.toNamed(AppRoute.MainLevel);
                       }),
@@ -105,22 +111,25 @@ class FirstProfilePage extends GetView<ProfileController> {
           _divider('participating and presence'.tr),
           _buttons(
               'joining agencies'.tr,
-              FontAwesomeIcons.medal,
+              "assets/images/Group 89854.gif",
               Get.height / 15,
               Get.width / 1.12,
+    [Color(0xFFFF9A9E), Color(0xffFECFEF)],
               shareAndExistButtonProfile, () {
             Get.toNamed(AppRoute.Agency);
           }),
           _divider('diamonds system'.tr),
-          _buttons('room'.tr, FontAwesomeIcons.peopleRoof, Get.height / 15,
-              Get.width / 1.12, systemAlmaTwoButtonProfile, () {
+          _buttons('room'.tr, 'assets/mic-trophy/mic.gif', Get.height / 15,
+              Get.width / 1.12,
+    [Color(0xFF97EB6F), Color(0xff8D0EFC1)],systemAlmaTwoButtonProfile, () {
             Get.toNamed(AppRoute.CREATE_ROOM);
           }),
           SizedBox(
             height: Get.height / 84,
           ),
-          _buttons('settings'.tr, FontAwesomeIcons.gear, Get.height / 15,
-              Get.width / 1.12, systemAlmaOneButtonProfile, () {
+          _buttons('settings'.tr, "assets/images/privacy22.gif", Get.height / 15,
+              Get.width / 1.12,
+              [Color(0xFFE0C3FC), Color(0xff8EC5FC)],systemAlmaOneButtonProfile, () {
             Get.toNamed(AppRoute.SETTINGS);
           }),
           SizedBox(
@@ -128,20 +137,24 @@ class FirstProfilePage extends GetView<ProfileController> {
           ),
           _buttons(
               'privacy policy'.tr,
-              FontAwesomeIcons.shield,
+              "assets/images/privacynew2.gif",
               Get.height / 15,
               Get.width / 1.12,
+              [Color(0xFFFCCB90), Color(0xffD57EEB)],
               systemAlmaTwoButtonProfile, () {
             Get.toNamed(AppRoute.PRIVACY);
           }, true),
           SizedBox(
             height: Get.height / 84,
           ),
+
+
           _buttons(
               'terms and conditions'.tr,
-              FontAwesomeIcons.shield,
+              "assets/images/abu.gif",
               Get.height / 15,
               Get.width / 1.12,
+    [Color(0xFFFF8D9B), Color(0xffFFE3E7)],
               systemAlmaTwoButtonProfile, () {
             Get.toNamed(AppRoute.SERVICE);
           }),
@@ -226,59 +239,183 @@ class FirstProfilePage extends GetView<ProfileController> {
       onTap: () {
         Get.toNamed(AppRoute.MainHost);
       },
-      child: Stack(
-        children: [
-          Container(
-            height: Get.height / 8,
-            width: Get.width / 1.1,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child:
-                Image.asset(fit: BoxFit.fill, 'assets/homecats/guestMang.png'),
+      child:   //إدارة المضيفين
+      Container(
+        width: double.infinity,
+        height: 95,
+        decoration: BoxDecoration(
+          image: const DecorationImage(
+            image: AssetImage('assets/images/Rectangle.gif'),
+            fit: BoxFit.cover,
           ),
-          Positioned(
-            left: 8,
-            top: 15,
-            child: Column(
+          borderRadius: BorderRadius.circular(14.0),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 20,top: 15),
+              child: Text(
+                'host management'.tr,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20.0,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                    style: text_style_vvsmall.copyWith(fontSize: 25),
-                    'host management'.tr),
-                const SizedBox(
-                  height: 10,
+                  ' قائمة\nالمضيفين',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10.0,
+
+                  ),
+                ),
+                SizedBox(width: 5,),
+                Container(
+                  width: 35,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(5.0),
+                  ),
+                  child: Obx(() => Text(controller.hostsCount.value.toString(),style: TextStyle(color: Colors.red,fontSize: 11,fontWeight: FontWeight.bold),)),alignment: AlignmentDirectional.center,
+                ),
+                SizedBox(width: 10,),
+                Text(
+                  'معدل\nالنشاط',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10.0,
+
+                  ),
+                ),
+                SizedBox(width: 5,),
+                Container(
+                  width: 35,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(5.0),
+                  ),
+                  child: Text("100%",style: TextStyle(color: Colors.green,fontSize: 11,fontWeight: FontWeight.bold),),alignment: AlignmentDirectional.center,
+                ),
+                SizedBox(width: 10,),
+
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  _buttons(
+      String text,
+      String image,
+      double height,
+      double width,
+      List<Color> colors,
+      LinearGradient linearGradient,
+      void Function()? onPressed,
+      [bool needScale = false]
+      ) {
+    return
+      Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: colors,
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          ),
+          borderRadius: BorderRadius.circular(11),
+        ),
+        child:MyElevatedButton(
+          onPressed: onPressed,
+          gradient: linearGradient,
+          height: height,
+          width: width,
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(11),
+          child: Row(
+            children: [
+              Image.asset("$image",width: 35,height: 35,),
+              SizedBox(
+                width: Get.width / 41.4,
+              ),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '$text',
+                    style: text_style_vsmale_wieght,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        )
+      );
+  }
+
+  _buttonsPrivacy(
+      String text,
+      String image,
+      double height,
+      double width,
+      List<Color> colors,
+      LinearGradient linearGradient,
+      void Function()? onPressed,
+      [bool needScale = false]
+      ) {
+    return
+      Container(
+          width: width,
+          height: height,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: colors,
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+            ),
+            borderRadius: BorderRadius.circular(11),
+          ),
+          child:MyElevatedButton(
+            onPressed: onPressed,
+            gradient: linearGradient,
+            height: height,
+            width: width,
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(11),
+            child: Row(
+              children: [
+                Image.asset("$image",width: 60,height: 60,),
+                SizedBox(
+                  width: Get.width / 41.4,
+                ),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 30),
+                      child: Text(
+                        '$text',
+                        style: text_style_vsmale_wieght,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
-      ),
-    );
+          )
+      );
   }
-
-  _buttons(text, IconData icon, double height, double width,
-      LinearGradient linearGradient, void Function()? onPressed,
-      [bool needScale = false]) {
-    return MyElevatedButton(
-      onPressed: onPressed,
-      gradient: linearGradient,
-      height: height,
-      width: width,
-      borderRadius: BorderRadius.circular(11),
-      child: Row(
-        children: [
-          Icon(icon, size: 20, color: Colors.white),
-          SizedBox(
-            width: Get.width / 41.4,
-          ),
-          Flexible(
-              child: FittedBox(
-                  child: Text(style: text_style_vsmale_wieght, '$text'))),
-        ],
-      ),
-    );
-  }
-
   _divider(text) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 20),

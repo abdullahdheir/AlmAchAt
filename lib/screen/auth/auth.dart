@@ -4,6 +4,8 @@ import 'package:alma_chat/widgets/my_elevated_btn.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../Service/Router/routes.dart';
+
 class Auth extends GetView<AuthController> {
   const Auth({Key? key}) : super(key: key);
 
@@ -123,31 +125,40 @@ class Auth extends GetView<AuthController> {
                 SizedBox(
                   height: MediaQuery.of(context).size.height / 12,
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "privacy policy".tr,
-                      style: text_style_small,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Text(
-                        "|",
-                        style: text_style_big,
-                      ),
-                    ),
-                    Text(
-                      "user consent".tr,
-                      style: text_style_small,
-                    ),
-                  ],
-                )
+               Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Get.toNamed(AppRoute.PRIVACY);
+                  },
+                  child: Text(
+                    "privacy policy".tr,
+                    style: text_style_small,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    "|",
+                    style: text_style_big,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Get.toNamed(AppRoute.SERVICE);
+                  },
+                  child: Text(
+                    "user consent".tr,
+                    style: text_style_small,
+                  ),
+                ),
+              ],
+            )
               ],
             ),
           ),
         ),
       ),
     );
-  }
-}
+  }}

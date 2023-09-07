@@ -104,9 +104,7 @@ class MusicScreen extends GetView<MusicLibraryController> {
 
   Widget volumeButton() {
     return Obx(() {
-      return 
-              controller.music.isNotEmpty &&
-              controller.playingNow != null
+      return controller.music.isNotEmpty && controller.playingNow != null
           ? SizedBox(
               width: 120,
               child: Column(

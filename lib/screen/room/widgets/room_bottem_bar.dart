@@ -16,6 +16,7 @@ import 'package:svgaplayer_flutter/svgaplayer_flutter.dart';
 import '../../../Service/Debug/print.dart';
 import '../../../Service/Router/routes.dart';
 import '../../../widgets/profile_image_with_gif_fram.dart';
+import '../../boom_game/controller/game_controller.dart';
 import '../../vip/screens/vip_message.dart';
 import '../controller/vip_controller.dart';
 
@@ -91,6 +92,7 @@ class RoomBottomBar extends StatelessWidget {
                 GestureDetector(
                     onTap: () {
                       if (!dummy) {
+                      
                         showModalBottomSheet(
                             isScrollControlled: true,
                             backgroundColor: const Color.fromRGBO(40, 0, 60, 1)
@@ -129,166 +131,166 @@ class RoomBottomBar extends StatelessWidget {
         ));
   }
 
-  showMusicMenu() {
-    log("Is in mic: ${controller.onMic}");
-    if (!controller.onMic) {
-      // Get.showSnackbar(GetSnackBar(
-      //   message: 'only_on_mic_users_run_music'.tr,
-      // ));
-      Get.snackbar(
-        'sorry'.tr,
-        'only_on_mic_users_run_music'.tr,
-        snackPosition: SnackPosition.TOP,
-        borderRadius: 8.0,
-        backgroundColor: Colors.black.withOpacity(0.7),
-        colorText: Colors.white,
-        duration: const Duration(seconds: 2),
-      );
-      return;
-    }
-    return Get.dialog(const MusicLibrary());
-  }
+  // showMusicMenu() {
+  //   log("Is in mic: ${controller.onMic}");
+  //   if (!controller.onMic) {
+  //     // Get.showSnackbar(GetSnackBar(
+  //     //   message: 'only_on_mic_users_run_music'.tr,
+  //     // ));
+  //     Get.snackbar(
+  //       'sorry'.tr,
+  //       'only_on_mic_users_run_music'.tr,
+  //       snackPosition: SnackPosition.TOP,
+  //       borderRadius: 8.0,
+  //       backgroundColor: Colors.black.withOpacity(0.7),
+  //       colorText: Colors.white,
+  //       duration: const Duration(seconds: 2),
+  //     );
+  //     return;
+  //   }
+  //   return Get.dialog(const MusicLibrary());
+  // }
 
-  showBottomSheet(BuildContext context) {
-    final user = controller.room.value?.members
-        ?.firstWhereOrNull((element) => element.id == appController.user?.id);
+  // showBottomSheet(BuildContext context) {
+  //   final user = controller.room.value?.members
+  //       ?.firstWhereOrNull((element) => element.id == appController.user?.id);
 
-    return showModalBottomSheet(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height / 2.4,
-      ),
-      showDragHandle: true,
-      backgroundColor: const Color.fromRGBO(40, 0, 60, 1).withOpacity(0.7),
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(25.0))),
-      isScrollControlled: true,
-      context: Get.context!,
-      builder: (context) {
-        return GetBuilder<RoomChatController>(
-          builder: (controller) {
-            return Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: GridView.count(
-                crossAxisCount: 3, // Number of items in each row
-                crossAxisSpacing: 20, // Spacing between each item horizontally
-                mainAxisSpacing: 10,
-                // childAspectRatio: 1.5,
-                padding: EdgeInsets.all(0),
-                children: [
-                  if (!controller.showEditBox) _imageButton(controller),
-                  if (!controller.showEditBox)
-                    _effectBtn(context, controller),
-                  Column(
-                    children: [
-                      IconButton(
-                          onPressed: () {
-                            controller.sendDice(controller.appController,
-                                controller.room.value?.uID);
-                            Get.back();
-                          },
-                          icon: Image.asset("assets/rooms/dice/ic_dice.png",
-                              width: 50, height: 50)),
-                      Text('dice'.tr,
-                          style: const TextStyle(color: Colors.white))
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      IconButton(
-                          onPressed: () {
-                            controller.sendRoshambo(controller.appController,
-                                controller.room.value?.uID);
-                            Get.back();
-                          },
-                          icon: Image.asset(
-                              "assets/rooms/roshambo/ic_roshambo.png",
-                              width: 50,
-                              height: 50)),
-                      Text(
-                        'roshambo'.tr,
-                        style: const TextStyle(
-                          color: Colors.white,
-                        ),
-                      )
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      IconButton(
-                          onPressed: () {
-                            controller.sendLuckNumber(controller.appController,
-                                controller.room.value?.uID);
-                            Get.back();
-                          },
-                          icon: Image.asset(
-                              "assets/rooms/luck_num/ic_lucknumber.png",
-                              width: 50,
-                              height: 50)),
-                      Text('lucky numbers'.tr,
-                          style: const TextStyle(color: Colors.white))
-                    ],
-                  ),
-                  if (user != null &&
-                      (user.role == 'admin' || user.role == 'owner'))
-                    Column(
-                      children: [
-                        IconButton(
-                            onPressed: () {
-                              Get.back();
-                              showMusicMenu();
-                            },
-                            icon: Image.asset("assets/images/musical-note.png",
-                                width: 50, height: 50)),
-                        Text('music'.tr,
-                            style: const TextStyle(color: Colors.white))
-                      ],
-                    )
-                ],
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
+  //   return showModalBottomSheet(
+  //     constraints: BoxConstraints(
+  //       maxHeight: MediaQuery.of(context).size.height / 2.4,
+  //     ),
+  //     showDragHandle: true,
+  //     backgroundColor: const Color.fromRGBO(40, 0, 60, 1).withOpacity(0.7),
+  //     shape: const RoundedRectangleBorder(
+  //         borderRadius: BorderRadius.vertical(top: Radius.circular(25.0))),
+  //     isScrollControlled: true,
+  //     context: Get.context!,
+  //     builder: (context) {
+  //       return GetBuilder<RoomChatController>(
+  //         builder: (controller) {
+  //           return Padding(
+  //             padding: EdgeInsets.symmetric(horizontal: 20),
+  //             child: GridView.count(
+  //               crossAxisCount: 3, // Number of items in each row
+  //               crossAxisSpacing: 20, // Spacing between each item horizontally
+  //               mainAxisSpacing: 10,
+  //               // childAspectRatio: 1.5,
+  //               padding: EdgeInsets.all(0),
+  //               children: [
+  //                 if (!controller.showEditBox) _imageButton(controller),
+  //                 if (!controller.showEditBox)
+  //                   _effectBtn(context, controller),
+  //                 Column(
+  //                   children: [
+  //                     IconButton(
+  //                         onPressed: () {
+  //                           controller.sendDice(controller.appController,
+  //                               controller.room.value?.uID);
+  //                           Get.back();
+  //                         },
+  //                         icon: Image.asset("assets/rooms/dice/ic_dice.png",
+  //                             width: 50, height: 50)),
+  //                     Text('dice'.tr,
+  //                         style: const TextStyle(color: Colors.white))
+  //                   ],
+  //                 ),
+  //                 Column(
+  //                   children: [
+  //                     IconButton(
+  //                         onPressed: () {
+  //                           controller.sendRoshambo(controller.appController,
+  //                               controller.room.value?.uID);
+  //                           Get.back();
+  //                         },
+  //                         icon: Image.asset(
+  //                             "assets/rooms/roshambo/ic_roshambo.png",
+  //                             width: 50,
+  //                             height: 50)),
+  //                     Text(
+  //                       'roshambo'.tr,
+  //                       style: const TextStyle(
+  //                         color: Colors.white,
+  //                       ),
+  //                     )
+  //                   ],
+  //                 ),
+  //                 Column(
+  //                   children: [
+  //                     IconButton(
+  //                         onPressed: () {
+  //                           controller.sendLuckNumber(controller.appController,
+  //                               controller.room.value?.uID);
+  //                           Get.back();
+  //                         },
+  //                         icon: Image.asset(
+  //                             "assets/rooms/luck_num/ic_lucknumber.png",
+  //                             width: 50,
+  //                             height: 50)),
+  //                     Text('lucky numbers'.tr,
+  //                         style: const TextStyle(color: Colors.white))
+  //                   ],
+  //                 ),
+  //                 if (user != null &&
+  //                     (user.role == 'admin' || user.role == 'owner'))
+  //                   Column(
+  //                     children: [
+  //                       IconButton(
+  //                           onPressed: () {
+  //                             Get.back();
+  //                             showMusicMenu();
+  //                           },
+  //                           icon: Image.asset("assets/images/musical-note.png",
+  //                               width: 50, height: 50)),
+  //                       Text('music'.tr,
+  //                           style: const TextStyle(color: Colors.white))
+  //                     ],
+  //                   )
+  //               ],
+  //             ),
+  //           );
+  //         },
+  //       );
+  //     },
+  //   );
+  // }
 
-  _optionsButton(BuildContext context) {
-    return IconButton(
-      onPressed: () {
-        // _showMusicMenu();
-        showBottomSheet(context);
-      },
-      icon: const Icon(
-        FontAwesomeIcons.bars,
-        size: 20,
-        color: Colors.white70,
-      ),
-    );
-  }
+  // _optionsButton(BuildContext context) {
+  //   return IconButton(
+  //     onPressed: () {
+  //       // _showMusicMenu();
+  //       showBottomSheet(context);
+  //     },
+  //     icon: const Icon(
+  //       FontAwesomeIcons.bars,
+  //       size: 20,
+  //       color: Colors.white70,
+  //     ),
+  //   );
+  // }
 
-  _imageButton(controller) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(width: 1, color: Colors.grey)),
-      child: IconButton(
-        onPressed: () {
-          vipController.canSendImage()
-              ? {
-            log('send image'),
-            controller?.pickImage(),
-          }
-              : Get.dialog(VipMessage());
-        },
-        icon: const Icon(
-          FontAwesomeIcons.photoFilm,
-          color: Colors.white,
-          size: 27,
-        ),
-      ),
-    );
-  }
+  // _imageButton(controller) {
+  //   return Container(
+  //     margin: const EdgeInsets.symmetric(horizontal: 14),
+  //     decoration: BoxDecoration(
+  //         shape: BoxShape.circle,
+  //         border: Border.all(width: 1, color: Colors.grey)),
+  //     child: IconButton(
+  //       onPressed: () {
+  //         vipController.canSendImage()
+  //             ? {
+  //           log('send image'),
+  //           controller?.pickImage(),
+  //         }
+  //             : Get.dialog(VipMessage());
+  //       },
+  //       icon: const Icon(
+  //         FontAwesomeIcons.photoFilm,
+  //         color: Colors.white,
+  //         size: 27,
+  //       ),
+  //     ),
+  //   );
+  // }
 
   _getWidth(RoomChatController? controller) {
     double width = Get.width - 150;
@@ -518,7 +520,11 @@ Widget _buildCustemButton(
   );
 }
 _showEmojiButtomSheet(BuildContext context) {
-  return showModalBottomSheet(
+  BoomGameController boomGameController = Get.find<BoomGameController>();
+  if(boomGameController.isGameMode.value){
+    Utils.showUpperSnackBar("لا يمكن ارسال الايموجي اثناء اللعبة");
+  }else{
+    return showModalBottomSheet(
     constraints: BoxConstraints(
       maxHeight: MediaQuery.of(context).size.height / 2.4,
     ),
@@ -564,6 +570,8 @@ _showEmojiButtomSheet(BuildContext context) {
       );
     },
   );
+  }
+  
 }
 
 _effectBtn(BuildContext context, RoomChatController? controller) {

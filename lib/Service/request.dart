@@ -8,13 +8,19 @@ class ApiRequest {
     try {
       Dio dio = Dio();
       var headers = AppHeaders.headers();
+       
       if (withAuth != null) {
         headers = withAuth ? AppHeaders.authHeaders() : AppHeaders.headers();
+
       }
+      print(headers);
       Response response =
-          await dio.get(url, options: Options(headers: headers));
+          await dio.get(url ,options: Options(headers: headers));
+          
+          print(response);
       return response;
     } on DioError catch (e) {
+       print(e.message);
       return e.response;
     } catch (e) {
       if (kDebugMode) {
@@ -41,6 +47,7 @@ class ApiRequest {
           onSendProgress: onSendProgress);
       return response;
     } on DioError catch (e) {
+      print(e);
       return e.response;
     } catch (e) {
       if (kDebugMode) {

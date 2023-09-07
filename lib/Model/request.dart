@@ -1,3 +1,4 @@
+import 'package:alma_chat/Model/agency.dart';
 import 'package:alma_chat/Model/user.dart';
 import 'package:alma_chat/Service/util.dart';
 
@@ -9,10 +10,13 @@ class Request {
   String? status;
   String? createdAt;
   String? updatedAt;
+  Agency? agency;
   User? user;
 
   Request(
+
       {this.id,
+      this.agency,
       this.agencyId,
       this.userId,
       this.type,
@@ -23,6 +27,7 @@ class Request {
 
   Request.fromJson(Map<String, dynamic> json) {
     id = Utils.parse(json['id']);
+    agency = Agency.fromJson(json["agency"]);
     agencyId = Utils.parse(json['agency_id']);
     userId = Utils.parse(json['user_id']);
     type = json['type'];

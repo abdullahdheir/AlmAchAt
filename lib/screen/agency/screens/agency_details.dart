@@ -155,6 +155,8 @@ agencyDetails(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 IdNumber(
+                      label: "رقم الوكالة",
+                          labelen: "ID NUMBER",
                   color: gray,
                 ),
                 SizedBox(

@@ -25,7 +25,7 @@ micSettingDropDown({
   log('long press action Mic:$index');
   final adminOptions = [
     CustomMenuItem(
-      key: UniqueKey(),
+      key: ValueKey("zxcv"),
       onTap: () {
         // Utils.openSnackBar(title: 'select user to send invite');
         inviteMemberToMic(context, index);
@@ -42,7 +42,7 @@ micSettingDropDown({
   if (controller.mics[index].userUid == null) {
     adminOptions.add(
       CustomMenuItem(
-        key: UniqueKey(),
+        key:  ValueKey("bnm"),
         onTap: () {
           log('lock or open mic $index');
           if (controller.mics[index].userUid == null) {

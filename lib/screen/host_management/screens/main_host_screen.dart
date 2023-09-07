@@ -1,15 +1,16 @@
-import 'package:alma_chat/Model/host.dart';
-import 'package:alma_chat/screen/host_management/controllers/main_host_controller.dart';
-import 'package:alma_chat/screen/host_management/widgets/agency_info.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
+import '../../../Model/host.dart';
 import '../../../Service/Config/widgets.dart';
 import '../../../Service/Router/routes.dart';
 import '../../../Service/util.dart';
 import '../../../widgets/loading_screen.dart';
 import '../../store/widgets/app_bar.dart';
+import '../controllers/main_host_controller.dart';
+import '../widgets/agency_info.dart';
 import '../widgets/host_management_banner.dart';
 import 'package:intl/intl.dart' as intl;
 
@@ -54,9 +55,18 @@ class MainHostScreen extends GetView<MainHostController> {
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 15.0,
                                   ),
-                                  child: Image.asset(
-                                    'assets/images/host_banner.png',
+                                  child:   Container(
+                                    decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                          image: AssetImage('assets/images/host.gif'),
+                                          fit: BoxFit.cover,
+                                        ),
+                                        borderRadius: BorderRadius.circular(15)
+                                    ),
+                                    width: Get.width,
+                                    height: 150,
                                   ),
+
                                 ),
                                 const SizedBox(height: 10),
                                 Directionality(
@@ -208,7 +218,7 @@ class MainHostScreen extends GetView<MainHostController> {
           width: MediaQuery.of(Get.context!).size.width,
           height: Get.height / 2.2,
           decoration: BoxDecoration(
-            color: const Color.fromRGBO(25, 163, 247, 1),
+            color: const Color.fromRGBO(57, 145, 255, 1.0),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Padding(
