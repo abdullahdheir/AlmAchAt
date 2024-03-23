@@ -7,6 +7,7 @@ class StoreProduct {
   String? nameAr;
   String? nameEn;
   String? image;
+  String? categoryName;
   String? icon;
   double? price;
   int? period;
@@ -19,6 +20,7 @@ class StoreProduct {
       : id = Utils.parse(data['id']),
         categoryId = Utils.parse(data['store_category_id']),
         type = data['type'],
+        categoryName = data['category_name'],
         nameAr = data['name_ar'],
         nameEn = data['name_en'],
         image = Utils.addStorageUrl(link: data['image']),

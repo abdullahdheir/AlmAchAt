@@ -22,6 +22,7 @@ class RoomChatBinding extends Bindings {
     Get.put(MusicController(), permanent: true);
     Get.put(MusicLibraryController(sl<MusicLibraryRepository>()),
         permanent: true);
+        Get.delete<GiftsRoomController>(force: true);
     Get.put(GiftsRoomController(sl<RoomRepository>()), permanent: true);
 
     Get.put(RoomUserOperationsController(), permanent: true);

@@ -14,6 +14,7 @@ import 'package:alma_chat/screen/bag/binding/bag_binding.dart';
 import 'package:alma_chat/screen/bag/screen/bag_screen.dart';
 import 'package:alma_chat/screen/charge_system/bindings/charge_biniding.dart';
 import 'package:alma_chat/screen/charge_system/screens/charge_screen.dart';
+import 'package:alma_chat/screen/games/fruits_game/view/fruits_game_screen.dart';
 import 'package:alma_chat/screen/home/bindings/main_home_bind.dart';
 import 'package:alma_chat/screen/home/screens/home.dart';
 import 'package:alma_chat/screen/home/screens/party/screen/party.dart';
@@ -27,6 +28,8 @@ import 'package:alma_chat/screen/levels/screens/all_levels_screen.dart';
 import 'package:alma_chat/screen/levels/screens/main_level_screen.dart';
 import 'package:alma_chat/screen/notifications/binding/notifications_binding.dart';
 import 'package:alma_chat/screen/notifications/screens/no_notifications_screen.dart';
+import 'package:alma_chat/screen/posts/screen/add_post_screen.dart';
+import 'package:alma_chat/screen/posts/screen/posts_screen.dart';
 import 'package:alma_chat/screen/private_messages/outer/binding/chats_binding.dart';
 import 'package:alma_chat/screen/private_messages/outer/screens/no_chats_screen.dart';
 import 'package:alma_chat/screen/room/binding/room_chat_binding.dart';
@@ -65,8 +68,10 @@ import '../../screen/agency/screens/join_requests_screen.dart';
 import '../../screen/auth/auth_binding.dart';
 import '../../screen/auth/complete_info/complete_info_binding.dart';
 import '../../screen/auth/congrats/binding/congrats_binding.dart';
+import '../../screen/bannar/screen/bannar_screen.dart';
 import '../../screen/direct_support/bindings/direct_support_binding.dart';
 import '../../screen/direct_support/views/direct_support_view.dart';
+import '../../screen/games/fruits_game/binding/fruits_Game_binding.dart';
 import '../../screen/home/screens/party/binding/party_binding.dart';
 import '../../screen/host_management/binding/hosts_list_binding.dart';
 import '../../screen/host_management/binding/invite_host_binding.dart';
@@ -341,4 +346,27 @@ final pages = <GetPage>[
     page: () => const JoinRequestsScreen(),
     
   ),
+     GetPage(
+    name: AppRoute.posts,
+    page: () =>  PostsScreen(),
+    
+  ),
+   GetPage(
+    name: AppRoute.addPost,
+    page: () =>  const AddPostScreen(),
+    
+  ),
+  GetPage(
+    name: AppRoute.systemMessages,
+    binding: SystemMessagesBinding(),
+    page: () =>  const SystemMessagesScreen(),
+    
+  ),
+    GetPage(
+    name: AppRoute.fruitsGame,
+    binding: FruitsGameBinding(),
+    page: () =>  const FruitsGameScreen(),
+    
+  ),
+  
 ];

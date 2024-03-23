@@ -1,16 +1,13 @@
 import 'dart:io';
-
 import 'package:alma_chat/Service/Config/theme.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
-
 import '../Model/user.dart';
 import 'Config/urls.dart';
 import 'Debug/print.dart';
@@ -254,6 +251,7 @@ class Utils {
       barrierDismissible: false,
     );
   }
+  
 
   static ke(str) {
     return ValueKey('$str');

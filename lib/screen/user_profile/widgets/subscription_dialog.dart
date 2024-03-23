@@ -29,7 +29,7 @@ class SubscriptionDialog extends GetView<CreateRoomController> {
             shadowColor: Colors.white,
             child: Container(
               padding: const EdgeInsets.all(20),
-              height: Utils.mySize(context, 450, height: true),
+              height: Utils.mySize(context, 480, height: true),
               width: Utils.mySize(context, 380, height: false),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(32),
@@ -42,6 +42,17 @@ class SubscriptionDialog extends GetView<CreateRoomController> {
                     "subscription".tr,
                     style: const TextStyle(
                         fontSize: 17, fontWeight: FontWeight.w600),
+                  )),
+                   const SizedBox(
+                    height: 5,
+                  ),
+                   const Center(
+                      child: Text(
+
+                    "اذا كنت مشترك VIP لا تحتاج الى شراء باقة",
+                    textAlign: TextAlign.justify,
+                    style: TextStyle(
+                        fontSize: 13, fontWeight: FontWeight.w400),
                   )),
                   const SizedBox(
                     height: 5,
@@ -125,21 +136,21 @@ class SubscriptionDialog extends GetView<CreateRoomController> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              subscription.type == 1 ? "باقة شهرية" : "باقة اسبوعية",
+              subscription.type == 1 ? "Monthly subscription".tr : "Weekly subscription".tr,
               style:
                   TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
             ),
             const SizedBox(
               height: 20,
             ),
-            const Text(
-              "السعر",
+             Text(
+              "Price".tr,
               style: TextStyle(
                 color: Colors.white,
               ),
             ),
             Text(
-              "${subscription.price.toString()} كوينز",
+              "${subscription.price.toString()} ${"conis".tr}",
               style: const TextStyle(
                 color: Colors.white,
               ),
@@ -147,16 +158,16 @@ class SubscriptionDialog extends GetView<CreateRoomController> {
             const SizedBox(
               height: 20,
             ),
-            const Text(
-              "سعر مميز",
+             Text(
+              "Special price".tr,
               style: TextStyle(
                 color: Colors.white,
               ),
             ),
             Text(
               subscription.discount > 0
-                  ? "${subscription.priceAfterDiscount.toString()} كوينز"
-                  : "لا يوجد حاليا",
+                  ? "${subscription.priceAfterDiscount.toString()} ${"conis".tr}"
+                  : "It's not available".tr,
               style: const TextStyle(
                 color: Colors.white,
               ),
@@ -164,14 +175,14 @@ class SubscriptionDialog extends GetView<CreateRoomController> {
             const SizedBox(
               height: 20,
             ),
-            const Text(
-              "الايام  المتبقة للعرض",
+             Text(
+              "Days left".tr,
               style: TextStyle(color: Colors.white, fontSize: 10),
             ),
             Text(
               subscription.discount > 0
-                  ? " ${subscription.expiredAt} يوم"
-                  : "لا يوجد عرض",
+                  ? " ${subscription.expiredAt} ${"day".tr}"
+                  : "no offer".tr,
               style: TextStyle(
                 color: Colors.white,
               ),

@@ -5,7 +5,6 @@ import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/screen/boom_game/controller/game_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../Service/Debug/print.dart';
 import '../app_controller.dart';
 import '../screen/room/controller/room_chat_controller.dart';
 import '../screen/user_profile/profile/binding/visit_profile_binding.dart';
@@ -16,6 +15,7 @@ import 'my_image.dart';
 class ProfileImageWithGifFrame extends GetView<ProfileController> {
   final User? user;
   final bool ifEdited;
+  final bool addPostsButton;
   final bool findRoomController;
   final String? productFrame;
   final double? width;
@@ -24,6 +24,7 @@ class ProfileImageWithGifFrame extends GetView<ProfileController> {
       {this.findRoomController = false,
       required this.user,
       required this.ifEdited,
+      this.addPostsButton = false,
       this.width,
       this.height,
       this.productFrame,
@@ -78,6 +79,13 @@ class ProfileImageWithGifFrame extends GetView<ProfileController> {
               ),
             ),
           ),
+      // if(addPostsButton)    Positioned(
+      //       bottom: -16,
+      //       left: -16,
+      //       child: IconButton(onPressed: (){
+            
+             
+      //       }, icon: const Icon(Icons.add_circle, color: Colors.white,size: 30,))),
           Positioned(
             top: -12,
             bottom: -9,

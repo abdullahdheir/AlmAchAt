@@ -58,5 +58,8 @@ class AppRoute {
   static String seatReservation = '/seatReservation';
     static String joinRequsts = '/joinRequsts';
   static String joinInvites = '/joinInvites';
-  
+  static String posts = '/posts';
+  static String addPost = '/addPost';
+   static String systemMessages = '/systemMessages';
+   static String fruitsGame = '/fruits_game';
 }

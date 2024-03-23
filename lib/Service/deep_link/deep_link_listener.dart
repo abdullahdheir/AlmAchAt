@@ -4,12 +4,9 @@ import 'dart:developer';
 import 'package:alma_chat/Service/util.dart';
 import 'package:flutter_branch_sdk/flutter_branch_sdk.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-
 import '../../Model/room.dart';
 import '../../Repository/room_repo.dart';
 import '../../screen/home/screens/party/controller/party_controller.dart';
-import '../Router/routes.dart';
 
 class DeepLinkListener extends GetxController {
   StreamSubscription<Map>? streamSubscription;

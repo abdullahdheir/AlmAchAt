@@ -45,11 +45,14 @@ class ApiRequest {
             headers: headers,
           ),
           onSendProgress: onSendProgress);
+          
       return response;
+
     } on DioError catch (e) {
       print(e);
       return e.response;
     } catch (e) {
+      
       if (kDebugMode) {
         print(e);
       }

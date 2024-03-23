@@ -1,5 +1,8 @@
+import 'package:alma_chat/Model/bag_product.dart';
+import 'package:alma_chat/Model/store_product.dart';
 import 'package:alma_chat/Repository/user_repository.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
+import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/injections.dart';
 import 'package:alma_chat/screen/auth/auth_controller.dart';
@@ -12,13 +15,27 @@ import 'package:get/get.dart';
 
 import '../../../Model/room.dart';
 import '../../../Repository/room_repo.dart';
+import '../../posts/controller/posts_controller.dart';
+import '../screens/party/controller/party_controller.dart';
+import '../widgets/daily_attendance_dialog.dart';
 
 class HomeController extends GetxController
     with GetSingleTickerProviderStateMixin, GetTickerProviderStateMixin {
   RxInt selectedTab = 1.obs;
   final appController = Get.find<AppController>();
+  final postsController = Get.find<PostsController>();
   final authController = Get.find<AuthController>();
-
+ 
+ RxBool isPostsView = false.obs;
+ bool isCoins = true;
+ bool isDailyCheckDone = false;
+ String days = "0";
+ RxInt roomType = 1.obs;
+  RxBool check = false.obs;
+  RxBool prizeLoading = false.obs;
+  String imgPath =  "assets/images/daily_coin.png";
+  String prizeTitle = "0";
+  String prizeCategory= "0";
   final roomRepository = sl<RoomRepository>();
   final userRepository = sl<UserRepository>();
   late TabController tabController;
@@ -55,6 +72,20 @@ class HomeController extends GetxController
   void onInit() {
     tabController = TabController(length: 2, vsync: this);
     getMyRoom();
+    getDailyCheck().then((value) {
+        print("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+         print("wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww");
+         print(isDailyCheckDone);
+if(!isDailyCheckDone){
+   _showDailyComing();
+ }
+
+    });
+
+
+
+
+
     getUnreadMessagesCount();
     super.onInit();
   }
@@ -94,5 +125,56 @@ class HomeController extends GetxController
         isLoading.value = false;
       },
     );
+  }
+
+ Future getDailyCheck()async{
+ 
+  
+
+    final response = await userRepository.getdailyCheck();
+    response.fold(
+      (l)  {
+
+     
+
+     days = l["daily_user_login_day"].toString();
+     isDailyCheckDone = l["is_daily_check_done"];
+
+      },
+      (r)  {
+      Utils.showUpperSnackBar(r.message??"server Error");
+       
+      },
+    );
+
+  }
+  getdailyPrize() async {
+   
+    prizeLoading .value=true;
+    final response = await userRepository.getdailyPrize();
+    response.fold(
+      (l)  {
+       if(l is num){
+        isCoins = true;
+        prizeTitle = "${l.toString()} كوينز";
+       }else if (l is StoreProduct){
+        imgPath = l.image!;
+        
+        prizeTitle = l.nameAr!;
+         isCoins = false;
+         prizeCategory=l.categoryName!;
+       }
+       check.value =true;
+         prizeLoading .value=false;
+      },
+      (r)  {
+      Utils.showUpperSnackBar(r.message??"server Error");
+       prizeLoading .value=false;
+      },
+    );
+
+  }
+  _showDailyComing(){
+    Get.dialog(DailyAttendanceDialog());
   }
 }

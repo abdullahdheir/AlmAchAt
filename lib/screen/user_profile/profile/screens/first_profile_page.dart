@@ -4,6 +4,7 @@ import 'package:alma_chat/screen/user_profile/profile/controller/profile_control
 import 'package:alma_chat/screen/user_profile/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../widgets/my_elevated_btn.dart';
 
 class FirstProfilePage extends GetView<ProfileController> {
@@ -84,7 +85,8 @@ class FirstProfilePage extends GetView<ProfileController> {
                       Get.width / 2.5,
                           [Color(0xFFFFC700), Color(0xffF1972D)],
                       chargeSystemButton, () {
-                      Get.toNamed(AppRoute.CHARGE_SYSTEM);
+                      // Get.toNamed(AppRoute.CHARGE_SYSTEM);
+                      launchUrl(Uri.parse("https://back.alma-chat.com/charge-agent"));
                       }),
 
                     Padding(

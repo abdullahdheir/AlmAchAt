@@ -24,6 +24,7 @@ import 'package:upgrader/upgrader.dart';
 
 import '../../../Model/user.dart';
 import '../../../Service/Router/routes.dart';
+import '../../../widgets/enter_number_dialog.dart';
 import '../../../widgets/my_image.dart';
 import '../../boom_game/controller/game_controller.dart';
 import '../../home/screens/party/controller/party_controller.dart';
@@ -51,6 +52,7 @@ class RoomChatView extends StatefulWidget {
 }
 
 class _RoomChatViewState extends State<RoomChatView> {
+   
   RoomChatController controller = Get.find<RoomChatController>();
   BoomGameController boomGameController = Get.find<BoomGameController>();
   // late final ScrollController scrollController;
@@ -102,6 +104,7 @@ class _RoomChatViewState extends State<RoomChatView> {
 
   @override
   Widget build(BuildContext context) {
+   
     sw = MediaQuery.of(context).size.width;
     sh = MediaQuery.of(context).size.height;
     SystemChrome.setPreferredOrientations([
@@ -349,7 +352,7 @@ class _RoomChatViewState extends State<RoomChatView> {
                                                       ),
                                                     ),
                                                     Container(
-                                                      width: 20.33,
+                                                      width: 7.33,
                                                       height: 1.33,
                                                       decoration: BoxDecoration(
                                                           color: Color(
@@ -410,7 +413,7 @@ class _RoomChatViewState extends State<RoomChatView> {
                                     ),
 
                                     Positioned(
-                                        left: 55,
+                                        left: 45,
                                         bottom: 225,
                                         child: Obx(() {
                                           return CircleAvatar(
@@ -451,7 +454,6 @@ class _RoomChatViewState extends State<RoomChatView> {
                                           boomGameController
                                               .showGamesContainer.value = false;
                                           controller.showOptionsContainer();
-                                     
                                         },
                                         fromLeft: 0,
                                         frombottom: 50,
@@ -504,7 +506,16 @@ class _RoomChatViewState extends State<RoomChatView> {
             child: _buildCustemContainer(
                 InkWell(
                   onTap: () {
-                    Get.dialog(BoomGameDialog());
+                    Get.dialog(EnterNumberDialog(
+                      title: "start game".tr,
+                      subTitle: "enter coins".tr,
+                      textEditingController:
+                          boomGameController.coinsCountTextController,
+                      hintText: "100",
+                      onPressed: () {
+                        boomGameController.startBoomGame();
+                      },
+                    ));
                   },
                   child: Image.asset("assets/images/boom.png"),
                 ),
@@ -766,7 +777,7 @@ class _RoomChatViewState extends State<RoomChatView> {
                   ),
                 ),
                 Container(
-                  width: 20.33,
+                  width: 7.33,
                   height: 1.33,
                   decoration: BoxDecoration(color: Color(0xFFDA55B4)),
                 ),
@@ -900,7 +911,7 @@ class _RoomChatViewState extends State<RoomChatView> {
             height: 30,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(11),
-              color: Color(0xff3C0E61).withOpacity(0.92),
+              color: Color(0xff3C0E61).withOpacity(0.12),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

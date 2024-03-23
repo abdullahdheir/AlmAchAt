@@ -32,7 +32,7 @@ class EditProfile extends GetView<ProfileController> {
       return WillPopScope(
         onWillPop: () async {
           if (bottomController.selectedIndex.value == 5) {
-            bottomController.selectedIndex.value = 4;
+            bottomController.selectedIndex.value = 1;
             return false;
           } else {
             return true;
@@ -372,21 +372,61 @@ class EditProfile extends GetView<ProfileController> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                      style: text_style_medium_black,
-                                      '${controller.user.value.phone}'),
-                                  GestureDetector(
-                                    onTap: () {
-                                      Utils.showToast(
-                                          'cannot change phone number'.tr);
-                                    },
-                                    child: SizedBox(
-                                      height: Get.height / 28,
-                                      width: Get.width / 13,
-                                      child: const Image(
-                                          color: Colors.black,
-                                          image: AssetImage(
-                                              'assets/homecats/question-profile.png')),
+                                   controller.editPhone.value
+                                            ? Expanded(
+                                                child: FittedBox(
+                                                  child: MyTextField(
+
+                                                    submittedFun: (_) {
+                                                      controller.editPhone
+                                                          .value = false;
+                                                    },
+                                                    hint: "05**********",
+                                                    textStyle: TextStyle(fontSize: 22),
+                                                    cont: controller
+                                                        .phoneController,
+                                                    textInputType:
+                                                        TextInputType.number,
+                                                    width: Get.width / 0.75,
+                                                    height: 3,
+                                                  ),
+                                                ),
+                                              )
+                                            : Text(
+                                                style: text_style_medium_black,
+                                                controller
+                                                        .phoneController
+                                                        .text
+                                                        .isEmpty
+                                                    ? (controller.user.value
+                                                            .phone.toString() 
+                                                        )
+                                                    : controller
+                                                        .phoneController
+                                                        .text,
+                                              ),
+                                  Container(
+                                    width: 70,
+                                    child: GestureDetector(
+                                      onTap: () {
+                                       controller.editPhone.value = !controller.editPhone.value;
+                                      },
+                                      child:  Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        const Image(
+                                            image: AssetImage(
+                                                'assets/homecats/editBio.png')),
+                                        const SizedBox(
+                                          height: 10,
+                                        ),
+                                        Text(
+                                            style: text_style_vsmall_black
+                                                .copyWith(fontSize: 7),
+                                            'edit text'.tr),
+                                      ],
+                                      ),
                                     ),
                                   ),
                                 ],

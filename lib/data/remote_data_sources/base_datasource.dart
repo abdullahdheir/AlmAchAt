@@ -97,6 +97,7 @@ log('dio error, ${e.response?.data}');
         throw NetworkException();
       }
       log('dio error');
+       log( e.response?.data);
       throw ResponseException(
           message: e.response?.data['message'] ?? 'server error');
     } catch (e) {

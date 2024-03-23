@@ -1,12 +1,13 @@
 import 'dart:convert';
 
+
 import 'package:alma_chat/Model/frequent_gifts.dart';
 import 'package:alma_chat/Model/friends.dart';
 import 'package:alma_chat/Repository/agency_repository.dart';
 import 'package:alma_chat/Repository/user_repository.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
 import 'package:alma_chat/Service/util.dart';
-import 'package:alma_chat/screen/host_management/controllers/main_host_controller.dart';
+
 import 'package:alma_chat/screen/user_profile/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -43,7 +44,7 @@ class ProfileController extends GetxController {
   final RxBool editNickName = false.obs;
   final RxBool editFirstName = false.obs;
   final RxBool editLastName = false.obs;
-
+final RxBool editPhone = false.obs;
   final RxList<Country?> countries = <Country?>[].obs;
   final Rx<Country?> selectedCountry = Country().obs;
   Rx<int> selectedCountryId = 1.obs;
@@ -52,6 +53,7 @@ class ProfileController extends GetxController {
   final nicknameFieldController = TextEditingController();
   final firstnameFieldController = TextEditingController();
   final lastnameFieldController = TextEditingController();
+  final phoneController = TextEditingController();
   final bioFieldController = TextEditingController();
   final Rx<DatePicker> datePicker = DatePicker().obs;
   RxBool isLoading = true.obs;
@@ -402,6 +404,10 @@ if(appController.user!.hasAgency??false){
     }
     if (lastnameFieldController.text != '') {
       user.value.lastName = lastnameFieldController.text;
+    }
+     if (phoneController.text != '') {
+     
+      user.value.phone = int.parse(phoneController.text);
     }
     if (firstnameFieldController.text != '') {
       user.value.firstName = firstnameFieldController.text;

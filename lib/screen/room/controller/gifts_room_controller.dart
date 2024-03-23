@@ -19,7 +19,8 @@ class GiftsRoomController extends GetxController
 
   final RxInt giftsCounter = 1.obs;
   AppController appController = Get.find<AppController>();
-  RoomChatController roomController = Get.find<RoomChatController>();
+  RoomChatController? roomController;
+  final bool isPostsGifts;
   final RxList<RoomGiftCategory?> giftsCategories = <RoomGiftCategory?>[].obs;
   final RxInt selectedCategory = 0.obs;
   final RxList<RoomGifts?> allGifts = <RoomGifts?>[].obs;
@@ -33,10 +34,11 @@ class GiftsRoomController extends GetxController
   late SVGAAnimationController animationController;
   RxBool disabledGifs = false.obs;
 
-  GiftsRoomController(this.repository);
+  GiftsRoomController(this.repository, {this.isPostsGifts = false});
 
   @override
   void onInit() {
+    roomController = isPostsGifts ? null : Get.find<RoomChatController>();
     _initGifAnimationController();
     _initListeners();
     getRoomGiftsCategories();
@@ -65,7 +67,6 @@ class GiftsRoomController extends GetxController
       required List<int?> acceptorsUid,
       required int giftId,
       required int quantity}) {
-        print(quantity);
     appController.client.emit('room_gift', {
       'room_uid': roomUid,
       'acceptor_uid': acceptorsUid,
@@ -75,17 +76,17 @@ class GiftsRoomController extends GetxController
   }
 
   _onSendRoomGiftHandler(data) async {
+    roomController = Get.find<RoomChatController>();
     User? donor = User.fromJson(data['donor']);
     User? acceptor = User.fromJson(data['acceptor']);
     RoomGifts? gift = RoomGifts.fromJson(data['gift']);
     int quantity = data['quantity'];
 
-
     double total =
-        (gift.price! * quantity) + (roomController.room.value?.coins ?? 0);
-    roomController.room.value?.coins = total;
+        (gift.price! * quantity) + (roomController!.room.value?.coins ?? 0);
+    roomController!.room.value?.coins = total;
     log('new room coins $total');
-    roomController.addSystemMessage(
+    roomController!.addSystemMessage(
         msg:
             '${donor.firstName ?? ''} ${donor.lastName ?? ''} ${"send gift".tr} '
             '${Utils.crossLang(ar: gift.nameAr, en: gift.nameEn)}'
@@ -135,7 +136,7 @@ class GiftsRoomController extends GetxController
   sendGift() {
     if (checkIfCanShowSend() && checkIfCanSend()) {
       _sendRoomGift(
-          roomUid: (roomController.room.value?.uID)!,
+          roomUid: (roomController!.room.value?.uID)!,
           acceptorsUid: selectedUsersUid,
           giftId: (selectedGift.value?.id)!,
           quantity: giftsCounter.value);
@@ -188,8 +189,8 @@ class GiftsRoomController extends GetxController
   }
 
   selectAllUsers() {
-    for (int i = 0; i < roomController.onMicUsers.length; i++) {
-      int? uid = Utils.parse(roomController.onMicUsers[i].uID);
+    for (int i = 0; i < roomController!.onMicUsers.length; i++) {
+      int? uid = Utils.parse(roomController!.onMicUsers[i].uID);
       if (uid != null) {
         selectedUsersUid.add(uid);
       }
@@ -286,8 +287,9 @@ class GiftsRoomController extends GetxController
     super.onClose();
   }
 
-  updateUser() {
+  updateUser()async {
+
     final AppController appController = Get.find<AppController>();
-    appController.updateUserFromDataBase();
+   await appController.updateUserFromDataBase();
   }
 }

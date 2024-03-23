@@ -1,6 +1,7 @@
 import 'package:alma_chat/Model/frequent_gifts.dart';
 import 'package:alma_chat/Model/friends.dart';
 import 'package:alma_chat/Model/notification.dart';
+import 'package:alma_chat/Model/store_product.dart';
 import 'package:alma_chat/Model/user_settings.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:alma_chat/data/remote_data_sources/user_datasource.dart';
@@ -9,6 +10,7 @@ import 'package:dio/dio.dart' as di;
 import 'package:get/get.dart';
 
 import '../Model/adds_banner.dart';
+import '../Model/bag_product.dart';
 import '../Model/blocked_user.dart';
 import '../Model/full_profile.dart';
 import '../Model/room.dart';
@@ -28,6 +30,7 @@ class UserRepository extends BaseRepository {
     Failure failure = Failure();
     Map<String, dynamic> map = {
       'bio': user.bio,
+      'phone': user.phone,
       'birth': user.birth,
       'country_id': user.countryId,
       'gender': user.gender,
@@ -106,6 +109,7 @@ class UserRepository extends BaseRepository {
 
   Future<Either<FullProfile, Failure>> getUserByID(id) async {
     var response = await ApiRequest.get('$userApi/$id', withAuth: true);
+
     Failure failure = Failure();
 
     if (response == null) {
@@ -119,7 +123,8 @@ class UserRepository extends BaseRepository {
     }
     if (response.data['status'] == 'success') {
       FullProfile fullProfile = FullProfile.fromJson(response.data['data']);
-
+     
+      
       return Left(fullProfile);
     }
     failure = Failure(
@@ -529,6 +534,49 @@ Future<Either<List<Notification?>, Failure>> sendNotification(Map data) async {
     if (response.data['status'] == 'success') {
       var count = response.data['data']['unreadMessagesCount'];
       return Left(count);
+    }
+    failure = Failure(
+        type: FailureType.response,
+        message: response.data['message'] ?? 'server error');
+    return Right(failure);
+  }
+   Future<Either<dynamic, Failure>> getdailyPrize() async {
+    Failure failure = Failure();
+    final response =
+        await ApiRequest.post(getDailyPrize,{} ,withAuth: true);
+    if (response == null) {
+      failure = Failure(message: 'network error', type: FailureType.network);
+      return Right(failure);
+    }
+    if (response.data['status'] == 'success') {
+      var type = response.data['data']["gift_data"]["type"];
+      if(type=="coins"){
+         return Left(response.data['data']["gift_data"]["gift"]);
+      }else{
+    
+         return Left(StoreProduct.fromJson(response.data['data']["gift_data"]["gift"]));
+      }
+     
+    }
+    failure = Failure(
+        type: FailureType.response,
+        message: response.data['message'] ?? 'server error');
+    return Right(failure);
+  }
+  Future<Either<dynamic, Failure>> getdailyCheck() async {
+    Failure failure = Failure();
+    final response =
+        await ApiRequest.get(getDailyCheck,withAuth: true);
+
+          
+    if (response == null) {
+      failure = Failure(message: 'network error', type: FailureType.network);
+      return Right(failure);
+    }
+    if (response.data['status'] == 'success') {
+    
+     return Left(response.data['data']);
+     
     }
     failure = Failure(
         type: FailureType.response,

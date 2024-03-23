@@ -5,8 +5,6 @@ import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:freerasp/freerasp.dart';
 import 'package:get/get.dart';
 
-import '../screen/security_screen.dart';
-
 class SecurityController extends GetxController {
   RxList checktexts = [].obs;
   final commonNote = "access denied".tr;
@@ -19,9 +17,7 @@ class SecurityController extends GetxController {
     initDetector();
     super.onInit();
     checktexts.listen((p0) {
-      if (checkIfAppInMaxThreats()) {
-        log("SecurityController: $p0");
-        print("SecurityController: $p0");
+      if (checkIfAppInMaxThreats()) {  
         goToAccessDeniedPage();
       }
     });

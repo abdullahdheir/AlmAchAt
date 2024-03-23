@@ -132,7 +132,8 @@ const String getTopRoomsTrophy = '$API_URL/top-rooms-list';
 const String getTopBeautyTrophy = '$API_URL/beauty-list';
 
 const String getTopHeroesTrophy = '$API_URL/heroes-list';
-
+const String getDailyPrize = '$API_URL/daily-user-login';
+const String getDailyCheck = '$API_URL/daily-check';
 const String musicUrl = '$API_URL/music';
 const String getRoomBlackListUrl = '$API_URL/room-blacklist';
 const String getRoomAdminsUrl = '$API_URL/room-admins';
@@ -142,12 +143,16 @@ const String hostDetailsUrl = '$API_URL/host';
 const String getAddsBannerUrl = '$API_URL/banners';
 const String getHostsRecordsUrl = '$API_URL/agency-records';
 const String getRoomTransactions = '$API_URL/room-log';
+const String getBannarImage = '$API_URL/splash';
 const String getUserMetricsUrl = '$API_URL/user-metrics';
 const String markAllAsReadUrl = '$API_URL/chat/mark-read';
 const String getPrivilegesUrl = '$API_URL/vip/privileges';
 const String supportChatMessagesUrl = '$API_URL/support-chats/messages';
 const String createPaymentUrl = '$API_URL/payment';
+const String postsApi = '$API_URL/posts';
 
+const String commentsApi = '$API_URL/comments';
+const String topPostsApi = '$API_URL/posts/topPosts?posts_count=10';
 abstract class Constants {
   static const String langKey = 'lang';
   static const String userId = 'id';

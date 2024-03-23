@@ -19,6 +19,7 @@ import '../../../../../Service/Debug/print.dart';
 import '../../../../../Service/Router/routes.dart';
 import '../../../../../Service/util.dart';
 import '../../../../../app_controller.dart';
+import '../../../../../widgets/enter_number_dialog.dart';
 import '../../../../room/controller/room_chat_controller.dart';
 import '../../../../room/screens/chat_view.dart';
 
@@ -26,13 +27,15 @@ class PartyController extends GetxController {
   final Rx<RoomType?> selectedRoomType = RoomType().obs;
   final roomRepository = sl<RoomRepository>();
   Rx<int> selectedRoomTypeId = 0.obs;
-   Rx<bool> maximaizeMangementRoom = false.obs;
-  RxList allRoomTypes = <RoomType?>[].obs;
 
+  RxList allRoomTypes = <RoomType?>[].obs;
+  RxDouble gridHight = 0.0.obs;
+  RxDouble followingListViewHight = 0.0.obs;
+  RxBool isLive = true.obs;
   Rx<Country?> selectedCountryVal = Country().obs;
 
   final Rx<int> selectedCountryId = 0.obs;
- final passContoller = TextEditingController();
+  final passContoller = TextEditingController();
   final AppController appController = Get.find<AppController>();
   final HomeController homeController = Get.find<HomeController>();
 
@@ -94,6 +97,9 @@ class PartyController extends GetxController {
     } else {
       allRoomTypes.value = appController.allRoomTypes;
     }
+    print("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+     print("xxxxxxwwwweeeeeeeeeeeeeettg");
+     print(allRoomTypes);
     selectRoomType(selectedRoomTypeId.value.toString());
     fetchAddsBanner();
     getLiveRoomPagination();
@@ -101,8 +107,8 @@ class PartyController extends GetxController {
   }
 
   RxInt pageNumber = 1.obs;
-   String roomPassword = "";
-   Room? lockedRoom ;
+  String roomPassword = "";
+  Room? lockedRoom;
   Rx<RefreshController> refreshController = RefreshController().obs;
 
   fetchAddsBanner() async {
@@ -132,7 +138,6 @@ class PartyController extends GetxController {
   }
 
   joinToRoom({required Room? room}) async {
-    
     AppController appCont = Get.find<AppController>();
     appCont.room = room;
     if (selectedRoom.value?.uID == room?.uID && appCont.activeRoom) {
@@ -142,38 +147,58 @@ class PartyController extends GetxController {
         );
       }
     } else {
-     if(room!.password==null){
-      
-    }else{
-  roomPassword= room.password!;
-  lockedRoom = room;
- Get.dialog(RoomPasswordDialog());
-    }
-     }
-  }
-  checkPassword(){
-    if(passContoller.text==roomPassword){
-      Get.back();
-      _joinRoom(lockedRoom);
-    }else{
-      Utils.showToast("كلمة مرور خاطئة");
+      if (room!.password == null) {
+        _joinRoom(room);
+      } else {
+        if (appController.user!.id == room.ownerId) {
+          _joinRoom(room);
+        } else {
+          roomPassword = room.password!;
+          lockedRoom = room;
+          Get.dialog(EnterNumberDialog(
+            title: "room enter".tr,
+            isPasswordDialog: true,
+            subTitle: "roomPassHint".tr,
+            textEditingController: passContoller,
+            hintText: "****",
+            onPressed: () {
+              checkPassword();
+            },
+          ));
+        }
+      }
     }
   }
 
-  _joinRoom(room)async {
+  checkPassword() {
+    if (passContoller.text == roomPassword) {
+      Get.back();
+      _joinRoom(lockedRoom);
+    } else {
+      Utils.showToast("wrongPass".tr);
+    }
+  }
+
+  _joinRoom(room) async {
     if (selectedRoom.value?.uID != null) {
-        try {
-          log('join to new room');
-          RoomChatController oldRoomCont = Get.find<RoomChatController>();
-          await oldRoomCont.leave();
-        } catch (e) {
-          log('no old room $e');
-        }
+      try {
+        log('join to new room');
+        RoomChatController oldRoomCont = Get.find<RoomChatController>();
+        await oldRoomCont.leave();
+      } catch (e) {
+        log('no old room $e');
       }
-      _joinRoom(room);
+    }
+    selectedRoom.value = room;
+    if (Get.currentRoute != AppRoute.ROOM_CHAT) {
+      Get.toNamed(AppRoute.ROOM_CHAT);
+    } else {
+      Get.offNamed(AppRoute.ROOM_CHAT);
+    }
   }
 
   getLiveRoomPagination() async {
+    
     final res = await roomRepository.getLiveRooms(
         pageIdx: pageNumber.value,
         roomTypeId:
@@ -190,12 +215,18 @@ class PartyController extends GetxController {
 
           liveRooms.addAll(l);
           // adminRoom.value = liveRooms.firstWhere((item) => item!.uID == 111, orElse: () => -1);
-          log(adminRoom);
+
           adminRoomIndex.value =
               liveRooms.indexWhere((item) => item!.uID == 111);
+          adminRoom.value =
+              liveRooms.firstWhere((element) => element!.uID == 111);
 
+          liveRooms.removeWhere((element) => element!.uID == 111);
+
+          gridHight.value = ((liveRooms.length / 2).round() * 150);
           pageNumber.value++;
           refreshController.value.loadComplete();
+           refreshController.value.refreshCompleted();
         }
       },
       (r) {
@@ -268,6 +299,8 @@ class PartyController extends GetxController {
     }
     res.fold((l) {
       followingRooms.value = l;
+
+      followingListViewHight.value = ((followingRooms.length) * 150);
     }, (r) {
       _errorMessage.value = r.message!;
       Utils.showToast(

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -243,15 +242,14 @@ Widget getSpecsCard(spec) {
     // width: 70,
     height: 25,
     alignment: Alignment.center,
-    padding: const EdgeInsets.only(right: 10,left: 10,bottom: 5),
+    padding: const EdgeInsets.only(right: 10, left: 10, bottom: 5),
     decoration: const BoxDecoration(
       image: DecorationImage(
           fit: BoxFit.fill, image: AssetImage("assets/images/specs_back.png")),
     ),
     child: Text(
       '$spec',
-      style:
-          const TextStyle(fontSize: 13, color: Colors.white),
+      style: const TextStyle(fontSize: 13, color: Colors.white),
     ),
   );
 }
@@ -282,66 +280,70 @@ Widget getCoinW(double count) {
 
 Widget followOptionButton({required int? roomId}) {
   PartyController controller = Get.find<PartyController>();
-  return   controller.isFollowedRoom(roomId)
-      ?GestureDetector(
-      onTap: () {
-        Get.back();
-        controller.unFollowRoom(roomId);
-      },
-      child: Container(
-        width: 54,
-        height: 22,
-        decoration: ShapeDecoration(
-          color: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-        ),
-        child: Center(
-          child: Text(
-            'unfollow'.tr,
-            style: const TextStyle(fontSize: 9,color: Colors.red, fontFamily: 'Tajawal',
+  return controller.isFollowedRoom(roomId)
+      ? GestureDetector(
+          onTap: () {
+            Get.back();
+            controller.unFollowRoom(roomId);
+          },
+          child: Container(
+            width: 54,
+            height: 22,
+            decoration: ShapeDecoration(
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5)),
+            ),
+            child: Center(
+              child: Text(
+                'unfollow'.tr,
+                style: const TextStyle(
+                  fontSize: 9,
+                  color: Colors.red,
+                  fontFamily: 'Tajawal',
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 1,
               ),
-            textAlign: TextAlign.center,
-            maxLines: 1,
+            ),
           ),
-        ),
-      ),
-    )
-      :  GestureDetector(
-        onTap: () {
-          Get.back();
-          controller.followRoom(roomId);
-        },
-        child: Container(
-         
-          alignment: Alignment.center,
-          width: 54,
-          height: 24,
-          padding: EdgeInsets.only(bottom: 3),
-          decoration: ShapeDecoration(
-            color: Color(0xFF369427),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-          ),
-          child: Text(
-            
-            'follow room'.tr,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12,color: Colors.white, fontFamily: 'Tajawal',
-              fontWeight: FontWeight.w600,),
-           
-          ),
-        ));
-
+        )
+      : GestureDetector(
+          onTap: () {
+            Get.back();
+            controller.followRoom(roomId);
+          },
+          child: Container(
+            alignment: Alignment.center,
+            width: 54,
+            height: 24,
+            padding: EdgeInsets.only(bottom: 3),
+            decoration: ShapeDecoration(
+              color: Color(0xFF369427),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5)),
+            ),
+            child: Text(
+              'follow room'.tr,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Colors.white,
+                fontFamily: 'Tajawal',
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ));
 }
 
-Widget getRoomAvatars(numberOfMics, List<User>? list, int? count) {
+Widget getRoomAvatars(numberOfMics, List<User>? list, int? count, {bool isManagmentRoom = false}) {
   int idx;
   if ((list?.length ?? 0) > 3) {
     idx = 3;
   } else {
     idx = list?.length ?? 0;
   }
-  return Row(
-      children: [
+  return isManagmentRoom? Row(children: [
     Text(
       '${count ?? 0}',
       style: const TextStyle(
@@ -389,6 +391,74 @@ Widget getRoomAvatars(numberOfMics, List<User>? list, int? count) {
       image: AssetImage(
         'assets/homecats/mic.png',
       ),
+    )
+  ]): Column(
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+    Container(
+      padding: EdgeInsets.symmetric(horizontal: 3,vertical: 1),
+
+      decoration: BoxDecoration(
+         border: Border.all(width: 1,color: Colors.white),
+        color: const Color.fromARGB(255, 120, 218, 123),
+        borderRadius: BorderRadius.circular(5)
+      ),
+      child: Row(
+        children: [
+          Text(
+            numberOfMics,
+            style: const TextStyle(
+                fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
+          ),
+          const SizedBox(width: 5,),
+          const Image(
+            height: 15,
+            width: 10,
+            image: AssetImage(
+              'assets/homecats/mic.png',
+            ),
+          )
+        ],
+      ),
+    ),
+    
+    SizedBox(
+      height:5,
+    ),
+    Row(
+      children: [Text(
+      '${count ?? 0}',
+      style: const TextStyle(
+          fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
+    ),
+    SizedBox(
+      width: Get.width / 50,
+    ),
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (int i = 0; i < idx; i++)
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 0),
+              child: Align(
+                widthFactor: 0.6,
+                child: CircleAvatar(
+                  radius: 10,
+                  backgroundColor: Colors.white,
+                  child: CircleAvatar(
+                    radius: 9,
+                    backgroundImage: MyImage(
+                      path: list?[i].profileImage,
+                    ).myImageProvider(),
+                  ),
+                ),
+              ),
+            )
+        ],
+      ),
+    ),],
     )
   ]);
 }

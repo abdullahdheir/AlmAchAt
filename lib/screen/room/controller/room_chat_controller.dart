@@ -745,9 +745,8 @@ await leave();
       jumpOnMic(micIndex: micIndex);
     } else {
       if (onMic) {
-        Get.dialog(InfoDialog(
-          text: "غادر المايك الحالي اولا",
-        ));
+          Utils.showToast("غادر المايك الحالي اولا");
+     
       } else {
         if (!isMicRequestSend.value) {
           Utils.openLoadingDialog();
@@ -758,9 +757,7 @@ await leave();
           }
 //  Get.dialog(InfoDialog(text: "requestsent".tr,));
         } else {
-          Get.dialog(InfoDialog(
-            text: "تم ارسال طلب مسبقا ",
-          ));
+          Utils.showToast("تم ارسال طلب مسبقا ");
         }
       }
     }

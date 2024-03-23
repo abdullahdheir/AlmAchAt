@@ -122,6 +122,7 @@ _elevatedButton(BuildContext context, bool ifYes) {
         ifYes
             ? {
                 await giftsRoomController.sendGift(),
+                Get.back()
               }
             : Get.back();
       },

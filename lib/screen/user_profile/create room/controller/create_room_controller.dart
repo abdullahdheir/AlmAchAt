@@ -1,6 +1,7 @@
 import 'package:alma_chat/Model/room_type.dart';
 import 'package:alma_chat/Repository/room_repo.dart';
 import 'package:alma_chat/Service/Debug/print.dart';
+import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
 import 'package:flutter/material.dart';
@@ -116,8 +117,21 @@ class CreateRoomController extends GetxController {
   }
 
   updateRoom() async {
-    if (!validate()) return;
-    Utils.openLoadingDialog();
+      _updateRoom();
+    //  if (!validate()) return;
+    // final priority = appController.user!.vip?.priority ?? 0;
+    // if ((room.value!.password != null || room.value!.password != "") &&
+    //     (priority > 3 || appController.user!.islockedRoomSubscribed == true)) {
+    //  _updateRoom();
+    // } else if (room.value!.password == null || room.value!.password == "") {
+    //    _updateRoom();
+    // } else {
+    //   Utils.showToast("vip4".tr);
+    // }
+    
+  }
+_updateRoom()async{
+  Utils.openLoadingDialog();
     final result = await RoomRepository().updateRoom(
         room.value!, room.value!.id!, newImage.value, newBgImage.value);
     Get.back();
@@ -128,7 +142,7 @@ class CreateRoomController extends GetxController {
       }
       try {
         final partyController = Get.find<PartyController>();
-        final roomChatController = Get.find<RoomChatController>();
+
         if (partyController.initialized) {
           partyController.selectedRoom.value =
               partyController.selectedRoom.value?.copyWith(
@@ -143,12 +157,15 @@ class CreateRoomController extends GetxController {
           );
           partyController.update();
         }
-        if (roomChatController.initialized) {
-          if ((selectedMics.value - 1) != previousMicsCount.value) {
-            roomChatController.updateRoomMics(l?.mics ?? 0);
+        if (Get.currentRoute == AppRoute.ROOM_SETTINGS) {
+          final roomChatController = Get.find<RoomChatController>();
+          if (roomChatController.initialized) {
+            if ((selectedMics.value - 1) != previousMicsCount.value) {
+              roomChatController.updateRoomMics(l?.mics ?? 0);
+            }
+            roomChatController.resetEmptyMics();
+            roomChatController.update();
           }
-          roomChatController.resetEmptyMics();
-          roomChatController.update();
         }
       } on Exception catch (_, stacktrace) {}
 
@@ -181,19 +198,19 @@ class CreateRoomController extends GetxController {
     }, (r) {
       Utils.openSnackBar(title: r.message!);
     });
-  }
-
+}
   createRoom() async {
-    if (!validate()) return;
-    final priority = appController.user!.vip?.priority ?? 0;
-    if ((room.value!.password != null || room.value!.password != "") &&
-        (priority > 3 || appController.user!.islockedRoomSubscribed == true)) {
-      _createRoom();
-    } else if (room.value!.password == null || room.value!.password == "") {
-      _createRoom();
-    } else {
-      Utils.showToast("vip4".tr);
-    }
+     _createRoom();
+    // if (!validate()) return;
+    // final priority = appController.user!.vip?.priority ?? 0;
+    // if ((room.value!.password != null || room.value!.password != "") &&
+    //     (priority > 3 || appController.user!.islockedRoomSubscribed == true)) {
+    //   _createRoom();
+    // } else if (room.value!.password == null || room.value!.password == "") {
+    //   _createRoom();
+    // } else {
+    //   Utils.showToast("vip4".tr);
+    // }
   }
 
   _createRoom() async {
@@ -303,7 +320,7 @@ class CreateRoomController extends GetxController {
       }
       try {
         final partyController = Get.find<PartyController>();
-        final roomChatController = Get.find<RoomChatController>();
+
         if (partyController.initialized) {
           partyController.selectedRoom.value =
               partyController.selectedRoom.value?.copyWith(
@@ -318,12 +335,15 @@ class CreateRoomController extends GetxController {
           );
           partyController.update();
         }
-        if (roomChatController.initialized) {
-          if ((selectedMics.value - 1) != previousMicsCount.value) {
-            roomChatController.updateRoomMics(l?.mics ?? 0);
+        if (Get.currentRoute == AppRoute.ROOM_SETTINGS) {
+          final roomChatController = Get.find<RoomChatController>();
+          if (roomChatController.initialized) {
+            if ((selectedMics.value - 1) != previousMicsCount.value) {
+              roomChatController.updateRoomMics(l?.mics ?? 0);
+            }
+            roomChatController.resetEmptyMics();
+            roomChatController.update();
           }
-          roomChatController.resetEmptyMics();
-          roomChatController.update();
         }
         // ignore: unused_catch_stack
       } on Exception catch (_, stacktrace) {}
@@ -354,7 +374,7 @@ class CreateRoomController extends GetxController {
             );
           });
     }, (r) {
-      Utils.openSnackBar(title: r.message!);
+      Utils.showToast(r.message!);
     });
   }
 

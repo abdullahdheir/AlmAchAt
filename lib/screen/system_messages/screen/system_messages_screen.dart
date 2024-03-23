@@ -6,9 +6,10 @@ import 'package:get/get.dart';
 
 class SystemMessagesScreen extends GetView<SystemMessagesController> {
   const SystemMessagesScreen({Key? key}) : super(key: key);
-
+   
   @override
   Widget build(BuildContext context) {
+   
     return Scaffold(
       appBar: systemMessageAppBar(context),
       body: Directionality(

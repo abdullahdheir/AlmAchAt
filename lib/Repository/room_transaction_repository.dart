@@ -16,9 +16,11 @@ class RoomTransactionRepository extends BaseRepository {
       response = await ApiRequest.get(
           '$getRoomTransactions/$roomId?type=$type&page=$page',
           withAuth: true);
+          
     } else {
       response = await ApiRequest.get('$getRoomTransactions/$roomId?type=$type',
           withAuth: true);
+         
     }
 
     failure = ResponseReader.checkResponse(response);
@@ -27,6 +29,7 @@ class RoomTransactionRepository extends BaseRepository {
     }
     List<RoomTransaction> list = [];
     for (var item in response?.data['data']['data']) {
+     
       RoomTransaction trans = RoomTransaction.fromJson(item);
       list.add(trans);
     }

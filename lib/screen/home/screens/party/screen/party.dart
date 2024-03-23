@@ -16,61 +16,47 @@ class Party extends GetView<PartyController> {
   @override
   Widget build(BuildContext context) {
     return Obx(
-      () => SingleChildScrollView(
-        child: Column(
-          children: [
-           
-            //const RoomTypeWidget(),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              height: MediaQuery.of(context).size.height - 335,
-              child: Directionality(
-                textDirection: TextDirection.rtl,
-                child: controller.isLoadingLiveRoom
-                    ? Center(
-                        child: CircularProgressIndicator(
-                          color: pink,
-                        ),
-                      )
-                    : SmartRefresher(
-                        controller: controller.refreshController.value,
-                        enablePullUp: true,
-                        enablePullDown: true,
-                        onLoading: controller.getLiveRoomPagination,
-                        onRefresh: () async {
-                          controller.pageNumber.value = 1;
-                          controller.isLoadingLiveRooms = true;
-                          controller.getLiveRoomPagination();
-                        },
-                        footer: CustomFooter(
-                          builder: (context, mode) {
-                            return const SizedBox(
-                              height: 50,
-                            );
-                          },
-                        ),
-                        child: controller.liveRooms.isEmpty
-                            ? Center(
-                                child: Text(
-                                  'no live rooms'.tr,
-                                  style: text_style_page_title_black,
-                                ),
-                              )
-                            : Container(
-                                margin: const EdgeInsets.only(bottom: 60),
-                                child: SingleChildScrollView(
-                                  child: StaggeredGrid.count(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: 4,
-                                    mainAxisSpacing: 4,
-                                    children: _getItems(),
-                                  ),
-                                ),
-                              ),
+      () => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        height: controller.gridHight.value,
+        child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: controller.isLoadingLiveRoom
+              ? Center(
+                  child: CircularProgressIndicator(
+                    color: pink,
+                  ),
+                )
+              : controller.liveRooms.isEmpty
+                  ? Center(
+                      child: Text(
+                        'no live rooms'.tr,
+                        style: text_style_page_title_black,
                       ),
-              ),
-            ),
-          ],
+                    )
+                  : SingleChildScrollView(
+                    child: GridView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      // controller: controller.followingController,
+                      padding: EdgeInsets.zero,
+                      itemCount: controller.liveRooms.length,
+                      itemBuilder: (context, index) {
+                        return PartyGridCard(
+                          key: UniqueKey(),
+                          idx: index,
+                        );
+                      },
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        childAspectRatio: 4 / 3,
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 4,
+                        mainAxisSpacing: 4,
+                      ),
+                      // children: _getItems(),
+                    ),
+                  ),
         ),
       ),
     );
@@ -81,13 +67,9 @@ class Party extends GetView<PartyController> {
     for (int i = 1; i < controller.liveRooms.length; i++) {
       int count = 1;
       // if (i == 0) count = 2;
-      list.add(StaggeredGridTile.count(
-        crossAxisCellCount: count,
-        mainAxisCellCount: count,
-        child: PartyGridCard(
-          key: UniqueKey(),
-          idx: i,
-        ),
+      list.add(PartyGridCard(
+        key: UniqueKey(),
+        idx: i,
       ));
     }
     return list;

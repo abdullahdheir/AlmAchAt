@@ -36,9 +36,11 @@ class User {
   Country? country;
   bool? hasAgency;
   bool? islockedRoomSubscribed;
+  bool? isDailyCheckDone;
   List<SocialAccount>? socialAccounts;
   int? visitors;
   int? followers;
+  int? dailyUserLoginDay;
   int? followings;
   String? password;
   int? live = 0;
@@ -48,10 +50,13 @@ class User {
   List<UserSetting>? settings;
   String? status;
   Agency? agency;
+  String? sessionId;
   int? unreadMessagesCount;
 
   User.fromJson(Map json) {
+    dailyUserLoginDay =  json["daily_user_login_day"];
     islockedRoomSubscribed = json["is_locked_room_subscribed"];
+    sessionId = json['session_id'];
     id = Utils.parse(json['id']);
     firstName = json['first_name'];
     lastName = json['last_name'];
@@ -70,6 +75,7 @@ class User {
         json['country'] != null ? Country.fromJson(json['country']) : null;
     birth = json['birth'];
     nickname = json['nickname'];
+    isDailyCheckDone = json["is_daily_check_done"];
     bio = json['bio'];
     gender = json['gender'];
     joinAgencyDate = json['join_agency_date'];
@@ -106,7 +112,9 @@ class User {
   User(
       {this.islockedRoomSubscribed,
       this.id,
+      this.dailyUserLoginDay,
       this.firstName,
+      this.isDailyCheckDone,
       this.lastName,
       this.accessToken,
       this.coins,
@@ -141,6 +149,7 @@ class User {
       this.attractionProgress,
       this.agency,
       this.status,
+      this.sessionId,
       this.joinAgencyDate});
 
   Map<String, dynamic> toJson() {
@@ -152,6 +161,7 @@ class User {
     data['coins'] = coins;
     data['UID'] = uID;
     data['phone'] = phone;
+    data['session_id'] = sessionId;
     data['country_id'] = countryId;
     data['gender'] = gender;
     data['profile_image'] = profileImage;
@@ -176,6 +186,8 @@ class User {
     data['followers'] = followers;
     data['followings'] = followings;
     data['hasAgency'] = hasAgency;
+      data["daily_user_login_day"]=   dailyUserLoginDay;
+  data["is_locked_room_subscribed"]=  islockedRoomSubscribed ;
     data['agency'] = agency?.toJson();
     if (settings != null) {
       data['settings'] = settings?.map((v) => v.toJson()).toList();
@@ -203,6 +215,9 @@ class User {
 
   User deepCopy({User? newUser}) {
     return User(
+        dailyUserLoginDay: newUser?.dailyUserLoginDay,
+        isDailyCheckDone: newUser?.isDailyCheckDone,
+        sessionId:newUser?.sessionId ,
         id: newUser?.id,
         firstName: newUser?.firstName,
         lastName: newUser?.lastName,
@@ -239,6 +254,7 @@ class User {
         attractionProgress: newUser?.attractionProgress,
         status: newUser?.status,
         vip: newUser?.vip,
+        
         agency: agency);
   }
 

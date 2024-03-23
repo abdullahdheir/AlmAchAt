@@ -1,12 +1,16 @@
 import 'package:alma_chat/Service/Router/routes.dart';
+import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/screen/home/screens/party/controller/party_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class RoomTypeWidget extends GetView<PartyController> {
-  const RoomTypeWidget({Key? key}) : super(key: key);
+import '../controller/home_controller.dart';
+import 'custem_button.dart';
 
+class RoomTypeWidget extends GetView<PartyController> {
+   RoomTypeWidget({Key? key}) : super(key: key);
+  final homeController = Get.find<HomeController>();
   @override
   Widget build(BuildContext context) {
     return Obx(
@@ -21,14 +25,56 @@ class RoomTypeWidget extends GetView<PartyController> {
           borderRadius: BorderRadius.circular(30),
         ),
         child: Row(
-          //mainAxisAlignment: MainAxisAlignment.spaceAround,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             //const SizedBox(width: 2,),
 
-           
-            _categories(),
-           
+            _categories(context),
+            GetBuilder<HomeController>(
+              builder: (homeController) {
+                return Row(
+                  children: [
+                    CustomButton(
+                       fontSize: 11,
+                      txt: 'agencys'.tr,
+                      isRoomFiltter: false,
+                      onTap: () {
+                        //Get.to(()=>const Party());
+                   controller.homeController.roomType .value=1;
+                        Get.toNamed(AppRoute.Agency);
+                      },
+                    ),
+                    CustomButton(
+                      fontSize: 11,
+                      txt: "المنشورات",
+                      onTap: () {
+                         controller.homeController.roomType .value=2;
+                         homeController.isPostsView.value= true;
+                        //  Utils.showToast("قريبا سيتم اضافتها");
+                         
+                        //Get.to(()=>const Follow());
+ 
+                        // homeController.btnColorSelect(1);
+                        // homeController.tabController.index = 1;
+                      },
+                      isRoomFiltter: false,
+                    ),
+                  ],
+                );
+              },
+            ),
+            InkWell(
+              onTap: () {
+                Get.toNamed(
+                  AppRoute.NOTIFICATIONS,
+                );
+              },
+              child: Image.asset(
+                'assets/images/notifi.gif',
+                width: MediaQuery.of(context).size.width / 11,
+                height: MediaQuery.of(context).size.width / 11,
+              ),
+            ),
             _search()
           ],
         ),
@@ -68,10 +114,10 @@ class RoomTypeWidget extends GetView<PartyController> {
         borderRadius: BorderRadius.circular(11));
   }
 
-  _categories() {
+  _categories(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(5),
-      width: 130,
+      width: MediaQuery.of(context).size.width/3.1,
       height: 60,
       // decoration: BoxDecoration(
       //   border: Border.all(width: 1,color: Color(0xffCF2AA1))
@@ -146,6 +192,34 @@ class RoomTypeWidget extends GetView<PartyController> {
         'choose type'.tr,
         style: const TextStyle(
             color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
+      ),
+    );
+  }
+}
+
+class AppBarCustomButton extends StatelessWidget {
+  final String txt;
+  void Function()? onTap;
+  final Color btnColor;
+
+  AppBarCustomButton({required this.txt, required this.btnColor, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5),
+        width: 60,
+        height: 30,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+            color: btnColor, borderRadius: BorderRadius.circular(15)),
+        child: Text(
+          txt,
+          style: const TextStyle(
+              color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+        ),
       ),
     );
   }

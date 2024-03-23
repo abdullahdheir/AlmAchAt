@@ -1,6 +1,4 @@
 import 'package:alma_chat/Service/util.dart';
-import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

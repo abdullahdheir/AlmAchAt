@@ -22,13 +22,13 @@ Widget exitAppDialog(bool backPressed) {
         child: Container(
           // height: Utils.iphoneSize(83, height: false),
           width: Utils.iphoneSize(83, height: false),
-          constraints: BoxConstraints(
+          constraints: const BoxConstraints(
             maxHeight: 83,
           ),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             image: DecorationImage(
-              image: MyImage(
+              image: const MyImage(
                 path: null,
               ).myImageProvider(),
             ),
@@ -137,7 +137,9 @@ _elevatedButton(BuildContext context, bool ifYes) {
             await roomChatController.leave();
           }
           SystemNavigator.pop();
-        } on Exception catch (_, stacktrace) {}
+        } on Exception catch (_, stacktrace) {
+          
+        }
       },
       child: Text(
         ifYes ? 'yes exit'.tr : 'stay here'.tr,

@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 Widget addsBanner() {
+  
   PartyController partyController = Get.find<PartyController>();
-  return partyController.allAddsBanner.isNotEmpty
+  
+  return Obx(() => partyController.allAddsBanner.isNotEmpty
       ? Container(
-        height: 180,
+        height: 120,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(15)
         ),
@@ -39,5 +41,5 @@ Widget addsBanner() {
             ),
           ),
       )
-      : const SizedBox();
+      : const SizedBox());
 }

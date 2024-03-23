@@ -44,6 +44,7 @@ class RoomTransactionController extends GetxController {
 
     result.fold(
       (l) {
+      
         if (l.isEmpty) {
           refreshController.value.loadNoData();
         } else {

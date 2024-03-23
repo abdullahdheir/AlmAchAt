@@ -1,7 +1,7 @@
 
 import 'package:alma_chat/screen/home/widgets/my_clipper.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_custom_clippers/flutter_custom_clippers.dart';
+
 import 'package:get/get.dart';
 
 import '../../../Model/user.dart';

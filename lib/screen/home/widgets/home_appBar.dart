@@ -21,7 +21,7 @@ import 'adds_banner_widget.dart';
 homeAppBar(BuildContext context, User user) {
   HomeController homeController = Get.put(HomeController());
   return PreferredSize(
-    preferredSize: const Size.fromHeight(270),
+    preferredSize: const Size.fromHeight(230),
     child: AppBar(
       foregroundColor: Colors.white,
       backgroundColor: Colors.transparent,
@@ -89,6 +89,7 @@ homeAppBar(BuildContext context, User user) {
                           shape: BoxShape.circle,
                         ),
                         child: ProfileImageWithGifFrame(
+                          addPostsButton: true,
                           width: 60,
                           height: 60,
                           user: user,
@@ -103,11 +104,11 @@ homeAppBar(BuildContext context, User user) {
                           ),
                           Container(
                             constraints: const BoxConstraints(
-                              maxWidth: 105,
+                              maxWidth: 155,
                             ),
                             child: Text(
                               Utils.fullName(user: user),
-                              style: TextStyle(
+                              style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700),
@@ -151,77 +152,72 @@ homeAppBar(BuildContext context, User user) {
                       // const Spacer(),
                     ],
                   ),
-                  GetBuilder<HomeController>(
-                    builder: (homeController) {
-                      return Expanded(
-                        child: Column(
-                          children: [
-                            const SizedBox(
-                              height: 40,
-                            ),
-                            AppBarCustomButton(
-                              txt: 'agencys'.tr,
-                              onTap: () {
-                                //Get.to(()=>const Party());
-
-                                Get.toNamed(AppRoute.Agency);
-                              },
-                              btnColor: homeController.btnColors[0],
-                            ),
-                            const SizedBox(
-                              height: 5,
-                            ),
-                            AppBarCustomButton(
-                              txt: 'family'.tr,
-                              onTap: () {
-                                //Get.to(()=>const Follow());
-
-                                homeController.btnColorSelect(1);
-                                homeController.tabController.index = 1;
-                              },
-                              btnColor: homeController.btnColors[1],
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+               
                   Container(
                     height: 90,
                     margin: const EdgeInsets.symmetric(vertical: 20),
                     child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.35,
+                        width: MediaQuery.of(context).size.width /2.2,
+                        
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
+                            // Flexible(
+                            //   flex: 1,
+                            //   child: InkWell(
+                            //     onTap: () {
+                            //       Get.toNamed(
+                            //         AppRoute.NOTIFICATIONS,
+                            //       );
+                            //     },
+                            //     child: Column(
+                            //       mainAxisAlignment: MainAxisAlignment.center,
+                            //       children: [
+                            //         Image.asset(
+                            //           'assets/images/notifi.gif',
+                            //           width: MediaQuery.of(context).size.width /
+                            //               10.4,
+                            //           height:
+                            //               MediaQuery.of(context).size.width /
+                            //                   10.4,
+                            //         ),
+                            //         Text(
+                            //           'الاشعارات'.tr,
+                            //           textAlign: TextAlign.center,
+                            //           style: const TextStyle(
+                            //             color: Colors.white,
+                            //             fontSize: 7,
+                            //           ),
+                            //         ),
+                            //       ],
+                            //     ),
+                            //   ),
+                            // ),
                             Flexible(
-                              flex: 1,
                               child: InkWell(
                                 onTap: () {
-                                  Get.toNamed(
-                                    AppRoute.NOTIFICATIONS,
-                                  );
+                                  Get.toNamed(AppRoute.addPost);
                                 },
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Image.asset(
-                                      'assets/images/notifi.gif',
+                                      'assets/images/add_post.gif',
                                       width: MediaQuery.of(context).size.width /
                                           10.4,
                                       height:
                                           MediaQuery.of(context).size.width /
                                               10.4,
                                     ),
-                                    Text(
-                                      'الاشعارات'.tr,
+                                    const Text(
+                                      "اضف منشور",
                                       textAlign: TextAlign.center,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 7,
+                                        fontSize: 9,
                                       ),
                                     ),
                                   ],
@@ -256,35 +252,35 @@ homeAppBar(BuildContext context, User user) {
                                 ),
                               ),
                             ),
-                            // Flexible(
-                            //   child: FittedBox(
-                            //     child: InkWell(
-                            //       onTap: () {
-                            //         Get.toNamed(AppRoute.Trophy);
-                            //       },
-                            //       child: Column(
-                            //         children: [
-                            //           Image.asset(
-                            //             'assets/mic-trophy/كأس.gif',
-                            //             width:
-                            //                 MediaQuery.of(context).size.width /
-                            //                     10.4,
-                            //             height:
-                            //                 MediaQuery.of(context).size.width /
-                            //                     10.4,
-                            //           ),
-                            //           Text(
-                            //             'trophy'.tr,
-                            //             style: const TextStyle(
-                            //               color: Colors.white,
-                            //               fontSize: 9,
-                            //             ),
-                            //           ),
-                            //         ],
-                            //       ),
-                            //     ),
-                            //   ),
-                            // ),
+                            Flexible(
+                              child: FittedBox(
+                                child: InkWell(
+                                  onTap: () {
+                                    Get.toNamed(AppRoute.Trophy);
+                                  },
+                                  child: Column(
+                                    children: [
+                                      Image.asset(
+                                        'assets/mic-trophy/كأس.gif',
+                                        width:
+                                            MediaQuery.of(context).size.width /
+                                                10.4,
+                                        height:
+                                            MediaQuery.of(context).size.width /
+                                                10.4,
+                                      ),
+                                      Text(
+                                        'trophy'.tr,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 9,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
                             Flexible(
                               child: FittedBox(
                                 child: InkWell(
@@ -338,33 +334,7 @@ homeAppBar(BuildContext context, User user) {
   );
 }
 
-class AppBarCustomButton extends StatelessWidget {
-  final String txt;
-  void Function()? onTap;
-  final Color btnColor;
 
-  AppBarCustomButton({required this.txt, required this.btnColor, this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 10),
-        width: 82,
-        height: 30,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-            color: btnColor, borderRadius: BorderRadius.circular(15)),
-        child: Text(
-          txt,
-          style: const TextStyle(
-              color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
-        ),
-      ),
-    );
-  }
-}
 
 homeAppBar1(BuildContext context, User user) {
   final height = Get.height;

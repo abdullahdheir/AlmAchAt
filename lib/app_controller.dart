@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-
 import 'package:alma_chat/Model/country.dart';
 import 'package:alma_chat/Model/room_type.dart';
 import 'package:alma_chat/Model/user.dart';
@@ -15,7 +14,6 @@ import 'package:get/get.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
-
 import 'Model/room.dart';
 import 'Model/support_chat_message.dart';
 import 'Repository/room_repo.dart';

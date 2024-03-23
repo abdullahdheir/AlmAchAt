@@ -1,11 +1,10 @@
-import 'package:alma_chat/Service/Router/routes.dart';
+
 import 'package:alma_chat/Service/util.dart';
 import 'package:alma_chat/app_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../screen/settings/style.dart';
-import '../screen/splash/controller/splash_controller.dart';
 import 'curved_container.dart';
 
 Widget internetNotAvailable() {

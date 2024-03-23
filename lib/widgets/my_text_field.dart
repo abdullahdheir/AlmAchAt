@@ -4,14 +4,22 @@ class MyTextField extends StatelessWidget {
   final TextEditingController? cont;
   final double? width;
   final double? height;
+   final double? borderWidth;
   final String? hint;
   final String? initial;
   final bool? isPassword;
+  final bool? isPostField;
   final TextInputType? textInputType;
   final TextInputAction? textInputAction;
   final Widget? icon;
+  final bool? underLineBorder;
   final bool? readOnly;
+  final double? fontSize;
+  final FocusNode? focusNode;
+  final FontWeight? fontWeight;
   final Color color;
+  final bool? filled ;
+  final Color? textColor ;
   final Color side;
   final double borderredu;
   final void Function(String)? submittedFun;
@@ -20,6 +28,14 @@ class MyTextField extends StatelessWidget {
   const MyTextField(
       {Key? key,
       this.textStyle,
+      this.borderWidth,
+      this.fontSize,
+      this.focusNode,
+      this.fontWeight,
+      this.underLineBorder,
+      this.textColor,
+      this.filled=false,
+      this.isPostField = false,
       this.cont,
         this.color = Colors.white,
         this.side = Colors.black,
@@ -40,11 +56,14 @@ class MyTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: width ?? width,
+   
       //height: height,
       child: TextField(
+        focusNode: focusNode,
         readOnly: readOnly ?? false,
         obscureText: isPassword!,
         obscuringCharacter: '*',
+        maxLines: isPostField??false? height?.toInt():1,
         controller: cont,
         keyboardType: textInputType,
         textInputAction: textInputAction,
@@ -54,25 +73,32 @@ class MyTextField extends StatelessWidget {
         decoration: InputDecoration(
           alignLabelWithHint: true,
           suffixIcon: Padding(
-            padding: EdgeInsets.only(right: 8,left: 8),
+            padding: const EdgeInsets.only(right: 8,left: 8),
             child: icon ?? icon,
           ),
        fillColor: color,
+       filled: filled,
           hintText: hint ?? '',
-          hintStyle: const TextStyle(
-            color: Colors.grey,
-            fontSize: 15,
-            fontWeight: FontWeight.w400,
+          hintStyle:  TextStyle(
+            color:textColor?? Colors.grey,
+            fontSize: fontSize?? 15,
+            fontWeight: fontWeight??FontWeight.w400,
             fontStyle: FontStyle.normal,
           ),
 
-          border: OutlineInputBorder(
+          border: underLineBorder??false?UnderlineInputBorder(
+           borderSide: BorderSide(color: Colors.black,width: 1),
+            borderRadius: BorderRadius.circular(0),
+          ): OutlineInputBorder(
             borderSide: BorderSide(color: side),
             borderRadius: BorderRadius.circular(borderredu),
           ),
-          focusedBorder: OutlineInputBorder(
+          focusedBorder:underLineBorder??false?UnderlineInputBorder(
+            borderSide: BorderSide(color: Colors.black,width: 1),
+            borderRadius: BorderRadius.circular(0),
+          ): OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderredu),
-            borderSide: BorderSide(color: side),
+            borderSide: BorderSide(color: side ,),
           ),
 
         ),

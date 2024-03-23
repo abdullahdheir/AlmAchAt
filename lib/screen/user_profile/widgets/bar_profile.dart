@@ -1,5 +1,4 @@
 import 'package:alma_chat/Service/Config/widgets.dart';
-import 'package:alma_chat/screen/room/widgets/user_badges.dart';
 import 'package:alma_chat/screen/user_profile/profile/controller/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,7 +8,7 @@ import '../../../Service/util.dart';
 import '../../../app_controller.dart';
 import '../../../widgets/profile_image_with_gif_fram.dart';
 import '../../home/controller/bottom_bar_controller.dart';
-import '../../wallet/style.dart';
+
 
 class BarProfile extends GetView<ProfileController> {
   final bottomController = Get.find<BottomController>();
@@ -58,7 +57,7 @@ class BarProfile extends GetView<ProfileController> {
                               onTap: () {
                                 // Get.toNamed(AppRoute.EDIT_PROFILE);
                                 Get.back();
-                                bottomController.selectedIndex.value = 5;
+                                bottomController.selectedIndex.value = 4;
                               },
                               child: Text(
                                   overflow: TextOverflow.fade,
@@ -70,7 +69,7 @@ class BarProfile extends GetView<ProfileController> {
                               onTap: () {
                                 // Get.toNamed(AppRoute.EDIT_PROFILE);
                                 Get.back();
-                                bottomController.selectedIndex.value = 5;
+                                bottomController.selectedIndex.value = 4;
                               },
                               child: SizedBox(
                                 height: Utils.iphoneSize(30, height: true),
@@ -120,7 +119,7 @@ class BarProfile extends GetView<ProfileController> {
                           width: 59.64,
                           height: 21,
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
+                            gradient: const LinearGradient(
                               begin: Alignment(0.71, -0.71),
                               end: Alignment(-0.71, 0.71),
                               colors: [Color(0xFFFFE5FB), Color(0xFFFA75E6)],
@@ -131,14 +130,14 @@ class BarProfile extends GetView<ProfileController> {
                               diamonds:
                                   controller.appController.user?.diamonds ?? 0),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: 10,
                         ),
                         Container(
                             width: 71.39,
                             height: 21,
                             decoration: BoxDecoration(
-                              gradient: LinearGradient(
+                              gradient: const LinearGradient(
                                 begin: Alignment(0.80, -0.10),
                                 end: Alignment(-0.10, 0.80),
                                 colors: [

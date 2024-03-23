@@ -19,7 +19,7 @@ class StorageController {
   String get accessToken => _accessToken.val;
 
   String get user => _user.val;
-int get userId => _userId.val;
+  int get userId => _userId.val;
   String get langName => _lang.val;
 
   // String get langCode => langName;

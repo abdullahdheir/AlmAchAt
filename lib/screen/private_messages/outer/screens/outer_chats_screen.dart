@@ -21,6 +21,8 @@ class OuterChatsScreen extends GetView<ChatsController> {
     controller.getListChatPagination();
     return Scaffold(
       appBar: outerAppBar(context),
+     
+    
       body: SizedBox(
         height: Get.height,
         width: Get.width,

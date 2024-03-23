@@ -32,14 +32,16 @@ class UserDataSource extends BaseDataSource {
     final mac = await getDeviceId();
 
     final result = await postWithoutAuth(
-        loginApi, {'phone': phone, 'password': password, 'device_id': mac});
+        loginApi, {'phone': phone, 'password': password, 'device_id': mac})
+        ;   
     final user = User.fromJson(result['data']['user']['profile_with_rooms']);
+  
     user.accessToken = result['data']['token'];
     storageController.user =
         jsonEncode(result['data']['user']['profile_with_rooms']);
     storageController.accessToken = result['data']['token'];
 
-    print(user);
+
 
     return user;
   }

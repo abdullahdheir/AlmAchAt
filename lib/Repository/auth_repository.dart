@@ -23,7 +23,7 @@ class AuthRepository extends BaseRepository {
   Future<Either<User, Failure>> login(phone, password) async {
     try {
       final user = await source!.login(phone, password);
-
+ 
       return Left(user);
     } catch (e, stacktrace) {
       return Right(ExceptionHandler.handle(e, stacktrace));
@@ -186,6 +186,7 @@ class AuthRepository extends BaseRepository {
       final result = await source!.refreshToken();
       log('Token refresh: ${result['data']['token']}');
       localSource.setToken(result['data']['token']);
+     
       return Left(result);
     } catch (e, stacktrace) {
       return Right(ExceptionHandler.handle(e, stacktrace));

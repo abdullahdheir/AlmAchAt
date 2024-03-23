@@ -217,6 +217,7 @@ class RoomRepository extends BaseRepository {
 
   Future<Either<Room?, Failure>> updateRoom(
       Room room, int id, bool newImage, bool newCover) async {
+
     Failure failure = Failure();
     Map<String, dynamic> map = {
       'name': room.name,
@@ -240,7 +241,9 @@ class RoomRepository extends BaseRepository {
     if (room.cover != null && newCover) {
       map.addAll({'cover': await MultipartFile.fromFile(room.cover!)});
     }
+   
     FormData formData = FormData.fromMap(map);
+     print(map["image"]);
     final response =
         await ApiRequest.post('$createRoomApi/$id', formData, withAuth: true);
     if (response == null) {

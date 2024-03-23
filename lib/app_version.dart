@@ -1,3 +1,3 @@
 class AppVersion {
-  static const appVersion = "v1.5.0";
+  static const appVersion = "v1.5.6";
 }

@@ -4,6 +4,6 @@ import 'package:get/get.dart';
 class SystemMessagesBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut(() => SystemMessagesController());
+     Get.put( SystemMessagesController());
   }
 }

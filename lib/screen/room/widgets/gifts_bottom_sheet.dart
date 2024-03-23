@@ -1,8 +1,11 @@
 // ignore_for_file: must_be_immutable
 
+import 'package:alma_chat/Service/Router/routes.dart';
 import 'package:alma_chat/Service/util.dart';
+import 'package:alma_chat/screen/posts/controller/posts_controller.dart';
 import 'package:alma_chat/screen/room/controller/gifts_room_controller.dart';
 import 'package:alma_chat/screen/room/controller/room_chat_controller.dart';
+import 'package:alma_chat/screen/room/widgets/custom_dialog.dart';
 import 'package:alma_chat/widgets/profile_image_with_gif_fram.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,8 +19,8 @@ import 'confirm_send_gift.dart';
 
 class GiftsBottomSheet extends GetView<GiftsRoomController> {
   bool? singleUser;
-
-  GiftsBottomSheet({this.singleUser, super.key});
+  bool? isPostGifts;
+  GiftsBottomSheet({this.singleUser, this.isPostGifts = false, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +42,7 @@ class GiftsBottomSheet extends GetView<GiftsRoomController> {
                   //current coins
                   _getAppBar(),
                   //users listView
-                  _getUsersList(),
+                  if (!isPostGifts!) _getUsersList(),
                   SizedBox(
                     height: Utils.iphoneSize(10, height: true),
                   ),
@@ -211,85 +214,90 @@ class GiftsBottomSheet extends GetView<GiftsRoomController> {
               ),
             ),
           ),
-          GestureDetector(
-            onTap: () {
-              controller.roomController.onMicUsers.refresh();
-              if (controller.selectedUsersUid.isNotEmpty) {
-                controller.unSelectAllUsers();
-              } else {
-                controller.selectAllUsers();
-              }
-            },
-            child: Column(
-              children: [
-                Container(
-                  width: Utils.iphoneSize(50, height: false),
-                  height: Utils.iphoneSize(50, height: true),
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage('assets/images/all_members.png'),
+          if (!isPostGifts!)
+            GestureDetector(
+              onTap: () {
+                controller.roomController!.onMicUsers.refresh();
+                if (controller.selectedUsersUid.isNotEmpty) {
+                  controller.unSelectAllUsers();
+                } else {
+                  controller.selectAllUsers();
+                }
+              },
+              child: Column(
+                children: [
+                  Container(
+                    width: Utils.iphoneSize(50, height: false),
+                    height: Utils.iphoneSize(50, height: true),
+                    decoration: const BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage('assets/images/all_members.png'),
+                      ),
                     ),
                   ),
-                ),
-                Text(
-                  'all'.tr,
-                  style: const TextStyle(color: Colors.white, fontSize: 8),
-                )
-              ],
+                  Text(
+                    'all'.tr,
+                    style: const TextStyle(color: Colors.white, fontSize: 8),
+                  )
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );
   }
 
   _getCoinsContainer() {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 5,
-      ),
-      width: Utils.iphoneSize(167, height: false),
-      height: Utils.iphoneSize(40, height: true),
-      decoration: BoxDecoration(
-        color: const Color(0xffF8B300),
-        borderRadius: BorderRadius.circular(25),
-        border: Border.all(color: Colors.white, width: 4),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Container(
-            width: Utils.iphoneSize(70, height: false),
-            height: Utils.iphoneSize(16, height: true),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: FittedBox(
-              child: Obx(
-                () {
+    return InkWell(
+      onTap: () {
+        Get.toNamed(AppRoute.WALLET);
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 5,
+        ),
+        width: Utils.iphoneSize(167, height: false),
+        height: Utils.iphoneSize(40, height: true),
+        decoration: BoxDecoration(
+          color: const Color(0xffF8B300),
+          borderRadius: BorderRadius.circular(25),
+          border: Border.all(color: Colors.white, width: 4),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Container(
+              width: Utils.iphoneSize(70, height: false),
+              height: Utils.iphoneSize(16, height: true),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: FittedBox(
+                child: Obx(() {
                   return Text(
-                    Utils.moneyFormatter(controller.appController.user?.coins ?? 0),
+                    Utils.moneyFormatter(
+                        controller.appController.user?.coins ?? 0),
                     style: const TextStyle(
                       color: Color(0xffB55F11),
                     ),
                   );
-                }
+                }),
               ),
             ),
-          ),
-          SizedBox(
-            width: Utils.iphoneSize(6, height: false),
-          ),
-          Flexible(
-            child: FittedBox(
-              child: Text(
-                'current balance'.tr,
-                style: const TextStyle(color: Color(0xffB55F11)),
+            SizedBox(
+              width: Utils.iphoneSize(6, height: false),
+            ),
+            Flexible(
+              child: FittedBox(
+                child: Text(
+                  'current balance'.tr,
+                  style: const TextStyle(color: Color(0xffB55F11)),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -348,7 +356,6 @@ class GiftsBottomSheet extends GetView<GiftsRoomController> {
                           user: roomChatCont.onMicUsers[index],
                           ifEdited: false,
                         ),
-                       
                       ],
                     ),
                   ),
@@ -420,8 +427,12 @@ class GiftsBottomSheet extends GetView<GiftsRoomController> {
   }
 
   _getBottomBar() {
-    RoomChatController roomChatCont = Get.find<RoomChatController>();
-    return controller.checkIfCanShowSend()
+    final bool = !isPostGifts! ? controller.checkIfCanShowSend() : true;
+    RoomChatController? roomChatCont =
+        !isPostGifts! ? Get.find<RoomChatController>() : null;
+    PostsController? postsController =
+        !isPostGifts! ? null : Get.find<PostsController>();
+    return bool
         ? Container(
             // width: Utils.iphoneSize(381, height: false),
             height: Utils.iphoneSize(50, height: true),
@@ -596,7 +607,19 @@ class GiftsBottomSheet extends GetView<GiftsRoomController> {
                   ),
                   InkWell(
                     onTap: () {
-                      Get.dialog(confirmSendGift(roomChatCont.room.value));
+                      Get.dialog(isPostGifts!
+                          ? InfoDialog(
+                              makeButtons: true,
+                              onPressed: ()async {
+                                controller.isLoading.value=true;
+                            await    postsController!.sendGift(
+                                    controller.selectedGift.value!.id!,
+                                    controller.giftsCounter.value);
+                               await     controller.updateUser();
+                                      controller.isLoading.value=false;
+                              },
+                              text: "هل انتا متأكد من ارسال الهدية")
+                          : confirmSendGift(roomChatCont!.room.value));
                     },
                     child: Container(
                       width: MediaQuery.of(Get.context!).size.width / 11,
