@@ -58,8 +58,7 @@ class BoomGameDialog extends GetView<BoomGameController> {
                       OutlinedButton(
                           style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20)),
-                            primary: const Color.fromARGB(255, 172, 80, 190),
+                                borderRadius: BorderRadius.circular(20)), backgroundColor: const Color.fromARGB(255, 172, 80, 190),
                           ),
                           onPressed: () {
                             Get.back();
@@ -73,7 +72,7 @@ class BoomGameDialog extends GetView<BoomGameController> {
                       ),
                       ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            primary: const Color.fromARGB(255, 172, 80, 190),
+                            backgroundColor: const Color.fromARGB(255, 172, 80, 190),
                           ),
                           onPressed: () {
                             controller.startBoomGame();

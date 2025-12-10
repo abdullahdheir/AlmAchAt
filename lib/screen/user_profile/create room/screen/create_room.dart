@@ -715,8 +715,7 @@ class CreateRoom extends GetView<CreateRoomController> {
                                   ),
                                   child: ElevatedButton(
                                     style: ElevatedButton.styleFrom(
-                                      primary: Colors.transparent,
-                                      onPrimary: Colors.white,
+                                      foregroundColor: Colors.white, backgroundColor: Colors.transparent,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(11),
                                       ),

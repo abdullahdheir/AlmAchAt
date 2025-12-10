@@ -14,7 +14,7 @@ class LevelProgressBar extends StatelessWidget {
   
     // int progressPercentage = user!.attractionProgress == null ? 1 : (user!.attractionProgress!.progress ?? 0) / 100 ~/ (user!.attractionProgress!.attractionLevel?.step ?? 1);
     
-    double progressPercentage = ((user!.attractionProgress!.progress! / user!.attractionProgress!.attractionLevel!.step!) * 100).round().toDouble();
+    double progressPercentage = ((user!.attractionProgress!.progress! / user!.attractionProgress!.attractionLevel!.step!) * 100).round().toDouble().abs();
      log((user!.attractionProgress!.progress! / user!.attractionProgress!.attractionLevel!.step!) * 100);
      log(user!.attractionProgress!.attractionLevel?.step ?? 1);
      log(user!.attractionProgress!.attractionLevel);
@@ -71,18 +71,20 @@ class LevelProgressBar extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: Container(
-                  height: Utils.iphoneSize(20, height: true),
+                  padding: const EdgeInsets.symmetric(horizontal:  5,vertical: 5),
+                  height: Utils.iphoneSize(30, height: true),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Expanded(
                     
                         child: Slider(
-                          value: progressPercentage.round().toDouble(),
+                          value: progressPercentage.round().toDouble().abs(),
                           onChanged: (v) {},
                           min:0,
                           max: 100,

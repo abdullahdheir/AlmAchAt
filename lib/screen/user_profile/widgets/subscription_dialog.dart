@@ -73,8 +73,7 @@ class SubscriptionDialog extends GetView<CreateRoomController> {
                         OutlinedButton(
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(20)),
-                              primary: const Color.fromARGB(255, 172, 80, 190),
+                                  borderRadius: BorderRadius.circular(20)), backgroundColor: const Color.fromARGB(255, 172, 80, 190),
                             ),
                             onPressed: () {
                               Get.back();
@@ -88,7 +87,7 @@ class SubscriptionDialog extends GetView<CreateRoomController> {
                         ),
                         ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              primary: const Color.fromARGB(255, 172, 80, 190),
+                              backgroundColor: const Color.fromARGB(255, 172, 80, 190),
                             ),
                             onPressed: () {},
                             child: Text(

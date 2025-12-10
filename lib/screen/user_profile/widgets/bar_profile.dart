@@ -198,7 +198,7 @@ class BarProfile extends GetView<ProfileController> {
                                           ],
                                           begin: Alignment.bottomLeft,
                                           end: Alignment.topRight)),
-                                          child: Text("LV ${appcontroller.user!.attractionProgress?.attractionLevel?.id}",style: const TextStyle(color: Colors.white,fontSize: 7,fontWeight: FontWeight.bold),),
+                                          child: Text("LV ${appcontroller.user!.attractionProgress?.currentLevel}",style: const TextStyle(color: Colors.white,fontSize: 7,fontWeight: FontWeight.bold),),
                                 ),
                               ],
                             ),

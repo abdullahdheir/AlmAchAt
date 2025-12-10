@@ -240,10 +240,9 @@ class MusicScreen extends GetView<MusicLibraryController> {
           controller.pickMp3();
         },
         style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 15),
+          padding: const EdgeInsets.symmetric(horizontal: 15), backgroundColor: const Color(0xffCF2AA1),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-          primary: const Color(0xffCF2AA1),
           elevation: 0.0,
         ),
         child: Text(

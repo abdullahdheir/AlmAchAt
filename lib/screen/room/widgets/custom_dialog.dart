@@ -51,7 +51,7 @@ class InfoDialog extends StatelessWidget {
                   ),
                 if (makeButtons==null )   ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        primary: const Color.fromARGB(255, 172, 80, 190),
+                        backgroundColor: const Color.fromARGB(255, 172, 80, 190),
                       ),
                       onPressed: () {},
                       child: Text(
@@ -64,8 +64,7 @@ class InfoDialog extends StatelessWidget {
                         OutlinedButton(
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(20)),
-                              primary: const Color.fromARGB(255, 172, 80, 190),
+                                  borderRadius: BorderRadius.circular(20)), backgroundColor: const Color.fromARGB(255, 172, 80, 190),
                             ),
                             onPressed: () {
                               Get.back();
@@ -77,7 +76,7 @@ class InfoDialog extends StatelessWidget {
                             SizedBox(width: 5,),
                         ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              primary: const Color.fromARGB(255, 172, 80, 190),
+                              backgroundColor: const Color.fromARGB(255, 172, 80, 190),
                             ),
                             onPressed: onPressed,
                             child: Text(

@@ -277,7 +277,7 @@ class MyAppBar extends GetView<AppController> {
                                   child: Column(
                                     children: [
                                       Image.asset(
-                                        'assets/mic-trophy/كأس.gif',
+                                        'assets/mic-trophy/cup.gif',
                                         width:
                                             MediaQuery.of(context).size.width /
                                                 10.4,
